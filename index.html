@@ -59,6 +59,17 @@ textarea{width:100%;min-height:60px;resize:vertical}
 .compass{width:64px;height:64px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .leaflet-popup-content{font:14px/1.45 Barlow,sans-serif}
 .pdetail{font-size:14px;margin-top:8px}
+#uacList{display:grid;gap:6px;margin:8px 0}
+#uacList h4{margin:10px 0 2px;font:700 15px "Barlow Condensed",sans-serif}
+.uacr{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font:14px Barlow,sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
+.uacr:hover{border-color:var(--ink)}
+#refPanel{position:absolute;z-index:650;left:12px;bottom:28px;width:min(330px,calc(100% - 24px));max-height:calc(100% - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px;display:none}
+#refPanel.big{width:min(620px,calc(100% - 24px))}
+#refPanel img{width:100%;height:auto;display:block;border-radius:6px;cursor:zoom-in;background:#eee}
+#refPanel.big img{cursor:zoom-out}
+#refPanel .top{display:flex;gap:8px;align-items:flex-start}
+#refPanel .x{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mute);padding:2px 6px}
+@media(max-width:760px){#refPanel{bottom:auto;top:60px;max-height:55%}}
 #alpList label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:14.5px;color:var(--ink)}
 #alpList input{width:20px;height:20px;margin-top:2px;flex:none}
 #alpList .k{font:700 17px "Barlow Condensed",sans-serif;width:16px;flex:none}
@@ -332,12 +343,8 @@ textarea{width:100%;min-height:60px;resize:vertical}
 
   <h3>UAC route ratings, central Wasatch</h3>
   <p>UAC rates selected out-and-back routes on ten terrain factors from the ATES technical model: slope steepness, slope shape, forest density, terrain traps, avalanche frequency, start zone density, run-out characteristics, path interaction, route options and exposure time. The ratings use colours rather than ATES class names, and they cover the route itself, not terrain beside it.</p>
-  <div class="legend" style="grid-template-columns:auto 1fr;gap:6px 10px">
-   <span class="chip" style="background:#d32f2f"></span><span><b>Red</b>: Alta to Superior · Argenta Slide Path to Kessler Peak · Porter Fork to Gobbler's Knob</span>
-   <span class="chip" style="background:#f39c12"></span><span><b>Orange</b>: White Pine to White Pine Lake · Alta to Flagstaff · Alta to Cardiff Pass · Mill B North to Lake Blanche · Silver Fork · Butler East to Dog Lake · Butler East to Butler Basin · Butler West to Raymond/Gobbler's Divide</span>
-   <span class="chip" style="background:#f4d03f"></span><span><b>Yellow</b>: Circle Awl · White Pine to Maybird Gulch · White Pine to Red Pine Lake · Grizzly Gulch to Patsy Marley · Grizzly Gulch to Twin Lakes Pass · Donut Falls · Guardsman Road to 10,420' · Mill F to Park City Ridgeline · Beartrap · White Fir Pass · Mill Creek to 8,600'</span>
-   <span class="chip" style="background:#4caf50"></span><span><b>Green</b>: USA Bowl · Willow Heights · Mill D North toward Lake Desolation · Mill D North to Powder Park · Mill D North to Reynolds Peak · Main Porter to 6,500' · Mill D North to Dog Lake · Mill Creek to Elbow Fork</span>
-  </div>
+  <p class="sub">Tap a route to zoom to it and open UAC's route map. The pins on the map show the same routes (turn them on or off in the layer menu).</p>
+  <div id="uacList"></div>
   <a class="res" href="https://utahavalanchecenter.org/education/selected-routes" target="_blank" rel="noopener"><b>UAC: Avalanche route ratings for selected touring routes</b><span>Each route's page has its trailhead and full rating.</span><span class="url">utahavalanchecenter.org</span></a>
   <a class="res" href="https://onxmaps.com/backcountry/app/features/avalanche-terrain-exposure-scale" target="_blank" rel="noopener"><b>onX Backcountry ATES layer</b><span>ATES map layer in the onX app (subscription).</span><span class="url">onxmaps.com</span></a>
  </div>
@@ -361,7 +368,7 @@ textarea{width:100%;min-height:60px;resize:vertical}
    <b>onX Backcountry</b><span>Great for slope and aspect shading, with satellite and topo views.</span><span class="url">onxmaps.com</span></a>
  </div>
 </aside>
-<div id="mapwrap"><div id="map"></div><div id="hint">Zoom in to see slope shading</div><div id="focusTag" role="button" tabindex="0"></div><div id="drawTag"><span id="drawTagText"></span><button id="drawDone">Done</button></div></div>
+<div id="mapwrap"><div id="map"></div><div id="hint">Zoom in to see slope shading</div><div id="focusTag" role="button" tabindex="0"></div><div id="refPanel" role="dialog" aria-label="UAC route map"></div><div id="drawTag"><span id="drawTagText"></span><button id="drawDone">Done</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -647,7 +654,7 @@ const Overlay=L.GridLayer.extend({
  }
 });
 const overlay=new Overlay({opacity,maxZoom:17,zIndex:5}).addTo(map);
-L.control.layers(bases,{'Avalanche terrain shading':overlay},{collapsed:true}).addTo(map);
+const lc=L.control.layers(bases,{'Avalanche terrain shading':overlay},{collapsed:true}).addTo(map);
 L.control.scale({imperial:true,metric:false,position:'bottomleft'}).addTo(map);
 function refresh(){overlay.redraw();if(typeof analyze==='function')analyze()}
 function hint(){$('hint').style.display=map.getZoom()<11&&map.hasLayer(overlay)?'block':'none'}
@@ -1127,6 +1134,41 @@ ${hz.length?`<Folder><name>Hazard sections</name>${hz.join('\n')}</Folder>`:''}
 `;
  downloadFile(`planned-route-${day}.kml`,kml,'application/vnd.google-earth.kml+xml');
 });
+const UAC_ROUTES=[{"name": "Alta to Superior", "rating": "Red", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/Superior200.jpg", "url": "https://utahavalanchecenter.org/route/alta-superior-route-rating", "lat": 40.5921, "lng": -111.667, "approx": false, "canyon": "LCC"}, {"name": "Argenta Slide Path to Kessler Peak", "rating": "Red", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/ArgentatoKessler200.jpg", "url": "https://utahavalanchecenter.org/route/argenta-slide-path-kessler-peak-route-rating", "lat": 40.6251, "lng": -111.6688, "approx": false, "canyon": "BCC"}, {"name": "Porter Fork to Gobbler's Knob", "rating": "Red", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/PortertoGobblerKnob200.jpg", "url": "https://utahavalanchecenter.org/route/porter-fork-gobblers-knob-route-rating", "lat": 40.6707, "lng": -111.6828, "approx": false, "canyon": "Mill Creek"}, {"name": "White Pine to White Pine Lake", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/WhitePine200.jpg", "url": "https://utahavalanchecenter.org/route/white-pine-white-pine-lake-route-rating", "lat": 40.5414, "lng": -111.6794, "approx": false, "canyon": "LCC"}, {"name": "Alta to Flagstaff", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/Flagstaff200.jpg", "url": "https://utahavalanchecenter.org/route/alta-flagstaff-route-rating", "lat": 40.6008, "lng": -111.646, "approx": false, "canyon": "LCC"}, {"name": "Alta to Cardiff Pass", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/Cardiff200.jpg", "url": "https://utahavalanchecenter.org/route/alta-cardiff-pass-route-rating", "lat": 40.596, "lng": -111.6514, "approx": false, "canyon": "LCC"}, {"name": "Mill B North to Lake Blanche", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/LakeBlanche200.jpg", "url": "https://utahavalanchecenter.org/route/mill-b-north-lake-blanche-route-rating", "lat": 40.6058, "lng": -111.6934, "approx": false, "canyon": "BCC"}, {"name": "Silver Fork", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/SilverFork200.jpg", "url": "https://utahavalanchecenter.org/route/silver-fork-route-rating", "lat": 40.6165, "lng": -111.6208, "approx": true, "canyon": "BCC"}, {"name": "Butler East to Dog Lake", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/ButlerEasttoDogLake200.jpg", "url": "https://utahavalanchecenter.org/route/butler-east-dog-lake-route-rating", "lat": 40.6673, "lng": -111.6396, "approx": false, "canyon": "BCC"}, {"name": "Butler East to Butler Basin", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/ButlerEasttoButlerBasin200.jpg", "url": "https://utahavalanchecenter.org/route/butler-east-butler-basin-route-rating", "lat": 40.6656, "lng": -111.6609, "approx": true, "canyon": "BCC"}, {"name": "Butler West to Raymond/Gobbler's Divide", "rating": "Orange", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/ButlertoRaymondGobble200.jpg", "url": "https://utahavalanchecenter.org/route/butler-west-raymond/gobblers-divide-route-rating", "lat": 40.6586, "lng": -111.7021, "approx": true, "canyon": "BCC"}, {"name": "Circle Awl", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/CircleAwl200.jpg", "url": "https://utahavalanchecenter.org/route/circle-awl-route-rating", "lat": 40.6534, "lng": -111.674, "approx": false, "canyon": "BCC"}, {"name": "White Pine to Maybird Gulch", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/WhitePinetoMaybird200.jpg", "url": "https://utahavalanchecenter.org/route/white-pine-maybird-gulch-route-rating", "lat": 40.54, "lng": -111.706, "approx": true, "canyon": "LCC"}, {"name": "White Pine to Red Pine Lake", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/WhitePinetoRedPine200.jpg", "url": "https://utahavalanchecenter.org/route/white-pine-red-pine-lake-route-rating", "lat": 40.543, "lng": -111.693, "approx": false, "canyon": "LCC"}, {"name": "Grizzly Gulch to Patsy Marley", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/GrizzlyGulch200_0.jpg", "url": "https://utahavalanchecenter.org/route/grizzly-gulch-patsy-marley-route-rating", "lat": 40.5885, "lng": -111.6087, "approx": false, "canyon": "LCC"}, {"name": "Grizzly Gulch to Twin Lakes Pass", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/GrizzlyGulch200.jpg", "url": "https://utahavalanchecenter.org/route/grizzly-gulch-twin-lakes-pass-route-rating", "lat": 40.5946, "lng": -111.6092, "approx": false, "canyon": "LCC"}, {"name": "Donut Falls", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/DoughnutFalls200.jpg", "url": "https://utahavalanchecenter.org/route/donut-falls-route-rating", "lat": 40.6309, "lng": -111.6545, "approx": false, "canyon": "BCC"}, {"name": "Guardsman Road to 10,420'", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/Peak10420_200.jpg", "url": "https://utahavalanchecenter.org/route/guardsman-road-10420-route-rating-0", "lat": 40.6067, "lng": -111.5549, "approx": true, "canyon": "BCC"}, {"name": "Mill F to Park City Ridgeline", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/MillFtoWillows200.jpg", "url": "https://utahavalanchecenter.org/route/mill-f-park-city-ridgeline-route-rating", "lat": 40.6065, "lng": -111.5985, "approx": true, "canyon": "BCC"}, {"name": "Beartrap", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/Beartrap200.jpg", "url": "https://utahavalanchecenter.org/route/beartrap-route-rating", "lat": 40.6481, "lng": -111.6097, "approx": true, "canyon": "BCC"}, {"name": "White Fir Pass", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/WhiteFirPass200.jpg", "url": "https://utahavalanchecenter.org/route/white-fir-pass-route-rating", "lat": 40.6892, "lng": -111.7005, "approx": false, "canyon": "Mill Creek"}, {"name": "Mill Creek to 8,600'", "rating": "Yellow", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/MillCreek200.jpg", "url": "https://utahavalanchecenter.org/route/mill-creek-8600-route-rating", "lat": 40.6843, "lng": -111.6469, "approx": true, "canyon": "Mill Creek"}, {"name": "USA Bowl", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/USABowl200.jpg", "url": "https://utahavalanchecenter.org/route/usa-bowl-route-rating", "lat": null, "lng": null, "approx": true, "canyon": "BCC"}, {"name": "Willow Heights", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/WillowHeights200.jpg", "url": "https://utahavalanchecenter.org/route/willow-heights-route-rating", "lat": 40.637, "lng": -111.5972, "approx": false, "canyon": "BCC"}, {"name": "Mill D North toward Lake Desolation", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/MillDNtoLakeD200.jpg", "url": "https://utahavalanchecenter.org/route/mill-d-north-toward-lake-desolation-route-rating", "lat": 40.6595, "lng": -111.6025, "approx": false, "canyon": "BCC"}, {"name": "Mill D North to Powder Park", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/MillDNtoPowderP200.jpg", "url": "https://utahavalanchecenter.org/route/mill-d-north-powder-park-route-rating", "lat": 40.6615, "lng": -111.619, "approx": true, "canyon": "BCC"}, {"name": "Mill D North to Reynolds Peak", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/ReynoldsPeak200.jpg", "url": "https://utahavalanchecenter.org/route/mill-d-north-reynolds-peak-route-rating", "lat": 40.6621, "lng": -111.6457, "approx": false, "canyon": "BCC"}, {"name": "Main Porter to 6,500'", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/MainPorterFork200.jpg", "url": "https://utahavalanchecenter.org/route/main-porter-6500-route-rating", "lat": 40.6867, "lng": -111.7099, "approx": true, "canyon": "Mill Creek"}, {"name": "Mill D North to Dog Lake", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/MillDNorthtoDogLake200.jpg", "url": "https://utahavalanchecenter.org/route/mill-d-north-dog-lake-route-rating", "lat": 40.6673, "lng": -111.6396, "approx": false, "canyon": "BCC"}, {"name": "Mill Creek to Elbow Fork", "rating": "Green", "img": "https://utahavalanchecenter.org/sites/default/files/sites/default/files/images/route_maps/MillCreektoElbowFork200.jpg", "url": "https://utahavalanchecenter.org/route/mill-creek-elbow-fork-route-rating", "lat": 40.7067, "lng": -111.6898, "approx": false, "canyon": "Mill Creek"}];
+
+// ---------- UAC rated routes ----------
+const RCOL={Red:'#d32f2f',Orange:'#f39c12',Yellow:'#f4d03f',Green:'#4caf50'};
+const CANYON={LCC:[40.575,-111.66],BCC:[40.635,-111.64],'Mill Creek':[40.69,-111.69]};
+const uacLayer=L.layerGroup().addTo(map);
+UAC_ROUTES.forEach((r,i)=>{
+ if(r.lat==null)return;
+ L.circleMarker([r.lat,r.lng],{radius:8,color:'#17222b',weight:2,fillColor:RCOL[r.rating],fillOpacity:.95})
+  .bindTooltip(`${r.name} (${r.rating})${r.approx?' · approximate':''}`,{direction:'top'})
+  .on('click',ev=>{L.DomEvent.stop(ev);if(dmode!=='off')return;openUacRoute(i)}).addTo(uacLayer);
+});
+lc.addOverlay(uacLayer,'UAC rated routes');
+$('uacList').innerHTML=['Red','Orange','Yellow','Green'].map(c=>`<h4>${c}</h4>`+UAC_ROUTES.map((r,i)=>r.rating===c?`<button class="uacr" data-i="${i}"><span class="chip" style="background:${RCOL[c]}"></span>${esc(r.name)}</button>`:'').join('')).join('');
+$('uacList').addEventListener('click',e=>{const b=e.target.closest('.uacr');if(b)openUacRoute(+b.dataset.i)});
+let refRoute=null;
+function openUacRoute(i){
+ const r=UAC_ROUTES[i];refRoute=i;
+ if(r.lat!=null)map.setView([r.lat,r.lng],14);else map.setView(CANYON[r.canyon],13);
+ const p=$('refPanel');p.classList.remove('big');
+ p.innerHTML=`<div class="top"><span class="chip" style="background:${RCOL[r.rating]};margin-top:4px"></span><div><b>${esc(r.name)}</b><div class="sub">UAC rating: ${r.rating}${r.lat==null?' · no pin: find it on UAC’s map':r.approx?' · pin is approximate':''}</div></div><button class="x" id="refClose" aria-label="Close">×</button></div>
+  <img id="refImg" src="${esc(r.img)}" alt="UAC route map for ${esc(r.name)}" style="margin-top:8px">
+  <div class="sub" style="margin-top:4px">Tap the map image to enlarge it. The route is the red line.</div>
+  <div class="row"><button class="btn dark" id="refTrace">Trace this route</button><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">UAC description</a></div>
+  <p class="sub" style="margin-top:6px">Tracing replaces your current route. Follow the red line using the place names and contours, then tap Done.</p>`;
+ p.style.display='block';
+ $('refClose').onclick=()=>{p.style.display='none';refRoute=null};
+ $('refImg').onclick=()=>p.classList.toggle('big');
+ $('refTrace').onclick=()=>{
+  if(route.length)setRoute([]);
+  ates.src=`UAC route rating: ${r.rating}, ${r.name}`;saveAtes();drawAtes();
+  p.classList.remove('big');setDraw('free');
+  $('drawTagText').textContent='Tracing '+r.name;
+ };
+}
 syncEdit();drawAll();checkLive();analyze();drawAtes();drawAlp();loadToday(true);
 }
 </script>
