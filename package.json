@@ -1,0 +1,7 @@
+{
+  "name": "avy-map",
+  "private": true,
+  "type": "module",
+  "scripts": { "forecast": "node scripts/fetch-forecast.mjs" },
+  "dependencies": { "cheerio": "1.0.0", "pngjs": "7.0.0" }
+}

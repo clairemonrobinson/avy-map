@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasatch Avalanche Terrain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/*
+VOICE: a field tool, calm and exact, like a guide's marked-up topo
+IDEA: the forecast rose is the key; the map wears its colours
+PICTURE: CalTopo topo with steep slopes tinted by today's rose
+COLOUR and TYPE: snow white panel, granite ink, official danger colours; Barlow
+LAYOUT: map fills the screen, panel on the left, a bottom sheet on phones
+*/
+:root{--bg:#f7f8f6;--ink:#17222b;--mute:#5b6770;--line:#d9ddd8;--card:#fff;--acc:#1f5f8b;--warn:#fff4d6;--warnline:#e5b94a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif;display:grid;grid-template-columns:370px minmax(0,1fr);overflow:hidden}
+#panel{height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding:18px 18px 28px}
+#map{height:100vh;background:#dfe3dc}
+h1{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px}
+h2{font:700 18px/1.2 "Barlow Condensed",sans-serif;margin:22px 0 8px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px}
+.big{font:700 22px/1.1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:10px}
+.chip{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.25);flex:none}
+.card p{margin:8px 0 0;font-size:14px}
+a{color:var(--acc)}
+#live{display:none;background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}
+#live.ok{background:#eef6ec;border-color:#9fcf96}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{flex:1 1 auto;border:0;background:none;padding:9px 10px;font:600 14px Barlow,sans-serif;color:var(--ink);cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#rose{width:100%;max-width:300px;display:block;margin:6px auto 0}
+#rose path{stroke:#fff;stroke-width:1.5;cursor:pointer}
+#rose path.sel{stroke:var(--ink);stroke-width:3}
+#rose path.dim{opacity:.3}
+#rose text{font:600 13px Barlow,sans-serif;fill:var(--ink);pointer-events:none}
+.brush{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.brush button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 10px;font:500 13px Barlow,sans-serif;cursor:pointer;min-height:34px;color:var(--ink)}
+.brush button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+label{font-size:14px;color:var(--mute)}
+select,input,textarea{font:16px Barlow,sans-serif;color:var(--ink)}
+select,textarea,input[type=text]{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+textarea{width:100%;min-height:60px;resize:vertical}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:8px 10px;font:500 14px Barlow,sans-serif;cursor:pointer;color:var(--ink);min-height:38px}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:13px;align-items:center}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px}
+#hint,#focusTag{position:absolute;z-index:500;left:50%;transform:translateX(-50%);background:rgba(23,34,43,.88);color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;display:none;white-space:nowrap}
+#hint{top:12px;pointer-events:none}
+#focusTag{bottom:28px;cursor:pointer}
+#mapwrap{position:relative}
+#toggle{display:none}
+.compass{width:64px;height:64px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.leaflet-popup-content{font:14px/1.45 Barlow,sans-serif}
+.pdetail{font-size:14px;margin-top:8px}
+#uacRose figure{margin:10px 0 0;display:flex;gap:10px;align-items:center}
+#uacRose img{width:110px;height:auto;flex:none;border-radius:6px;background:#f0f0f0}
+#uacRose figcaption{font-size:13px;color:var(--mute)}
+.warnline{color:#b3261e;font-size:13.5px;margin-top:6px}
+.pimg{width:90px;height:90px;float:right;margin:0 0 6px 10px;border-radius:6px}
+.hzl{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid;font:700 12px Barlow,sans-serif;color:var(--ink)}
+.hzb span{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid;font:700 12px Barlow,sans-serif;color:#17222b;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.stretch .hzl{margin-top:1px}
+.guide h3{font:700 16px/1.25 "Barlow Condensed",sans-serif;margin:18px 0 4px}
+.guide p,.guide li{font-size:14.5px}
+.guide p{margin:6px 0}
+.guide ol{padding-left:20px;margin:6px 0}
+.guide li{margin:4px 0}
+.guide .legend{margin:8px 0}
+.atl{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:var(--ink);color:#fff;font:700 14px Barlow,sans-serif}
+#atesChecks label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);margin:6px 0;font-size:14.5px}
+#atesChecks input{margin-top:4px;width:18px;height:18px;flex:none}
+.res{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;text-decoration:none;color:var(--ink)}
+.res:hover,.res:focus-visible{border-color:var(--ink)}
+.res b{font-size:16px;color:var(--acc)}
+.res span{font-size:14px}
+.res .url{color:var(--mute);font-size:13px}
+.fig{position:relative;height:150px;margin-top:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#profSvg text{font:12px Barlow,sans-serif;fill:var(--mute)}
+#rStats{font-size:14px;margin-top:10px}
+#rStats b{font-weight:600}
+.stretch{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;margin-top:6px;font:14px/1.4 Barlow,sans-serif;color:var(--ink);cursor:pointer}
+.stretch:hover{border-color:var(--ink)}
+.stretch .chip{margin-top:3px}
+#drawTag{position:absolute;z-index:600;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 8px 8px 14px;border-radius:24px;font-size:14px;display:none;align-items:center;gap:10px;white-space:nowrap}
+#drawTag button{border:0;border-radius:16px;background:#fff;color:var(--ink);font:600 14px Barlow,sans-serif;padding:6px 12px;cursor:pointer}
+@media(max-width:760px){
+ body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ #mapwrap{grid-row:1}#map{height:100%}
+ #panel{grid-row:2;height:auto;max-height:48vh;border-right:0;border-top:1px solid var(--line);position:relative}
+ #panel.min{max-height:64px;overflow:hidden}
+ #toggle{display:block;position:absolute;right:14px;top:14px}
+ .compass{width:52px;height:52px}
+}
+@media (prefers-reduced-motion:no-preference){#panel{transition:max-height .25s}}
+</style>
+</head>
+<body>
+<aside id="panel">
+ <button id="toggle" class="btn" aria-expanded="true">Hide</button>
+ <h1>Wasatch avalanche terrain</h1>
+ <p class="sub">Salt Lake area mountains · CalTopo base map, slopes tinted by the UAC forecast rose</p>
+ <div class="seg" id="tabs" style="margin-top:14px" role="tablist">
+  <button data-tab="tabMap" aria-pressed="true" role="tab">Map tools</button>
+  <button data-tab="tabGuide" aria-pressed="false" role="tab">Guide</button>
+  <button data-tab="tabAtes" aria-pressed="false" role="tab">ATES</button>
+  <button data-tab="tabRes" aria-pressed="false" role="tab">Resources</button>
+ </div>
+ <div id="tabMap">
+
+ <div class="card">
+  <div class="big"><span class="chip" id="ovChip"></span><span id="ovText"></span></div>
+  <p class="sub" id="issued"></p>
+  <p id="summary"></p>
+  <p><a href="https://utahavalanchecenter.org/forecast/salt-lake" target="_blank" rel="noopener">Read the full forecast at utahavalanchecenter.org</a></p>
+  <div id="uacRose"></div>
+  <div class="row"><button class="btn dark" id="loadToday">Load today's forecast</button><button class="btn" id="startUpdate">Update by hand</button></div>
+  <p class="sub" id="loadMsg" aria-live="polite"></p>
+ </div>
+ <div id="live"></div>
+
+ <h2>Shade the map by</h2>
+ <div class="seg" id="mode"></div>
+ <div id="pinfo" class="pdetail"></div>
+
+ <div class="card">
+  <div style="font-weight:600" id="roseTitle"></div>
+  <div class="seg" id="tapMode" style="margin-top:8px">
+   <button data-t="focus" aria-pressed="true">Tap to focus</button>
+   <button data-t="edit" aria-pressed="false">Tap to edit</button>
+  </div>
+  <svg id="rose" viewBox="-145 -142 290 284" role="img" aria-label="Danger rose by aspect and elevation"></svg>
+  <div class="sub" style="text-align:center">Outer ring below 8,000 ft · middle 8,000 to 9,500 ft · inner above 9,500 ft</div>
+  <div id="focusBox">
+   <p class="sub" style="margin-top:8px">Tap sectors to show only those aspects and elevations on the map. Tap again to remove one.</p>
+   <div class="row"><button class="btn" id="clearFocus">Show all sectors</button></div>
+  </div>
+  <div id="editBox" hidden>
+   <div id="howTo" class="pdetail" style="background:var(--warn);border:1px solid var(--warnline);border-radius:8px;padding:10px 12px">
+    <b>Updating to a new forecast</b>
+    <ol style="margin:6px 0 0;padding-left:20px">
+     <li>Open <a href="https://utahavalanchecenter.org/forecast/salt-lake" target="_blank" rel="noopener">today's forecast</a> beside this page.</li>
+     <li><b>Danger rose:</b> make sure <i>Danger rating</i> is selected above. Pick a colour below, then tap each sector to match. Tip: pick Low, tap <i>Paint all sectors</i>, then repaint just the sectors that differ.</li>
+     <li><b>Avalanche problems:</b> tap each problem's button above the rose, set its type, likelihood and size, and paint its rose. Remove problems that are gone, and add new ones.</li>
+     <li>Set the overall rating, issued line and bottom line at the bottom, then tap <i>Done: I've matched today's forecast</i>.</li>
+    </ol>
+   </div>
+   <p class="sub" style="margin-top:8px">Pick a colour, then tap sectors:</p>
+   <div class="brush" id="brush"></div>
+   <div class="row"><button class="btn" id="fillAll">Paint all sectors</button></div>
+   <div id="probEdit"></div>
+   <div class="row">
+    <button class="btn" id="addProb">Add avalanche problem</button>
+    <button class="btn" id="reset">Reset to built-in forecast</button>
+   </div>
+   <div class="row"><label for="overallSel">Overall rating</label><select id="overallSel"></select></div>
+   <div class="row"><label for="issuedIn" style="width:100%">Issued line</label><input id="issuedIn" type="text" style="flex:1"></div>
+   <div class="row"><label for="sumIn" style="width:100%">Bottom line (optional)</label><textarea id="sumIn" placeholder="Paste or summarise the forecast's bottom line"></textarea></div>
+   <div class="row"><button class="btn dark" id="markToday">Done: I've matched today's forecast</button></div>
+   <p id="doneMsg" class="pdetail" style="color:#b3261e"></p>
+  </div>
+ </div>
+
+ <h2>Planned route</h2>
+ <div class="card">
+  <div class="seg" id="drawMode">
+   <button data-d="free" aria-pressed="false">Draw freehand</button>
+   <button data-d="tap" aria-pressed="false">Tap points</button>
+   <button data-d="off" aria-pressed="true">Done</button>
+  </div>
+  <p class="sub" id="drawHelp" style="margin-top:8px">Draw your skin track or descent on the map. The page checks it against slope angle and today's rose.</p>
+  <div class="row">
+   <button class="btn" id="rUndo">Undo</button>
+   <button class="btn" id="rClear">Clear</button>
+   <button class="btn" id="rExport">Export GPX</button>
+   <button class="btn" id="rImportBtn">Import GPX</button>
+   <input type="file" id="rImport" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+  </div>
+  <div id="rStats"></div>
+  <div class="fig" id="prof" hidden><svg id="profSvg" aria-label="Elevation profile of the planned route"></svg></div>
+  <div class="row"><label><input type="checkbox" id="showHaz" checked> Trace avalanche paths and terrain traps</label></div>
+  <div class="legend" style="margin-top:8px">
+   <span class="hzl" style="border-color:#b3261e">A</span><span>Each lettered section groups nearby hazards. Its ring shows the most serious one: red for a terrain trap, orange for below a path, black for on steep terrain, purple for alongside a start zone.</span>
+   <span class="chip" style="background:#c47f17;height:4px;border:0"></span><span>Orange arrow: the path debris would follow from a start zone to your route. The tan area is its run-out.</span>
+   <span class="chip" style="background:repeating-linear-gradient(90deg,#6b4fa0 0 3px,transparent 3px 8px);height:5px;border:0"></span><span>Purple dots: route passes within about 25 m of a start zone.</span>
+   <svg width="22" height="20" viewBox="0 0 24 22" aria-hidden="true"><path d="M12,1 L23,21 L1,21Z" fill="#fff" stroke="#b3261e" stroke-width="2.4" stroke-linejoin="round"/><text x="12" y="18.5" text-anchor="middle" font-weight="700" font-size="12" fill="#b3261e">!</text></svg><span>Terrain trap inside a path: gully, creek bed or base of cliffs.</span>
+  </div>
+  <div id="rAtes" class="pdetail"></div>
+  <div id="rList"></div>
+  <details class="pdetail" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Choosing margin for the problem</summary>
+   <p>Choose margin that fits the problem. Avoid drifted features for a wind-slab concern. For persistent problems, do not rely on a quiet slope or shallow observation to remove the concern. For wet problems, timing and warming matter, but the whole path and runout still count. Keep cornice and glide exposure out of the route when identified. Greater consequence or uncertainty requires broader terrain margins.</p>
+  </details>
+ </div>
+
+ <h2>Terrain settings</h2>
+ <div class="row"><label for="minSlope">Shade slopes steeper than</label>
+  <select id="minSlope"><option value="25">25°</option><option value="30" selected>30°</option><option value="35">35°</option></select></div>
+ <div class="row"><label for="minLevel">Show ratings</label>
+  <select id="minLevel"><option value="1" selected>Low and up</option><option value="2">Moderate and up</option><option value="3">Considerable and up</option></select></div>
+ <div class="row"><label for="op">Opacity</label><input id="op" type="range" min="20" max="90" value="65" style="flex:1"></div>
+ <div class="row"><label><input type="checkbox" id="unrated" checked> Show unrated sectors in grey</label></div>
+
+ <h2>Legend</h2>
+ <div class="legend" id="legend"></div>
+
+ <p class="note">Tap anywhere on the map to read elevation, slope, aspect and what applies there. Slope and aspect come from public elevation data at about 5 m to 60 m per pixel depending on zoom, so small cliffs, gullies and wind pockets will be missed. Shading covers the slope itself, not the runout below it. This is a planning aid, not a substitute for the forecast, your own observations or avalanche training.</p>
+ </div>
+
+ <div id="tabGuide" class="guide" hidden>
+  <h2>What this map does</h2>
+  <p>It lays the Utah Avalanche Center's Salt Lake forecast over a CalTopo topo map. Every slope is measured for steepness, the direction it faces and its elevation, then coloured by the rating the forecast gives that combination. The point is to see on the map which slopes the forecast is talking about.</p>
+
+  <h3>Reading the shading</h3>
+  <div class="legend" id="guideLegend"></div>
+  <p>Only slopes steeper than your cutoff are shaded (30° by default, since most avalanches start on slopes of 30° to 45°). Colour strength also tells you steepness: lighter for 30° to 38°, stronger for 38° to 45°, solid above 45°.</p>
+  <p>Grey means the forecast gives no rating for that aspect and elevation, usually because there is too little snow. It does not mean safe.</p>
+  <p>Unshaded ground is under the cutoff. It can still be hit by a slide from steeper terrain above or beside it.</p>
+
+  <h3>The danger rose</h3>
+  <p>The rose has 24 sectors: 8 directions a slope can face, and 3 elevation bands. The outer ring is below 8,000 ft, the middle ring 8,000 to 9,500 ft, and the inner ring above 9,500 ft. These are UAC's bands for the Salt Lake zone.</p>
+  <ol>
+   <li><b>Tap to focus</b> shows only the sectors you tap. For example, tap north at the upper and middle rings to see just those slopes. Tap the label at the bottom of the map, or Show all sectors, to clear it.</li>
+   <li><b>Tap to edit</b> repaints the rose to match a new forecast. Pick a colour, then tap sectors.</li>
+  </ol>
+
+  <h3>Danger rating and avalanche problems</h3>
+  <p><b>Danger rating</b> shows the overall rose. Each avalanche problem in the forecast (wind slab, persistent weak layer, wet snow and so on) gets its own button and colour, and its own rose showing where that problem exists. Choose one to see only its terrain, with its likelihood, size and notes below. On busy days, check each problem: the danger rose can be Moderate everywhere while one problem sits on only a few aspects.</p>
+
+  <h3>Tap the map</h3>
+  <p>Tap anywhere for elevation, slope angle, the direction it faces, its elevation band, its rating and any problems listed there. While you are drawing a route, tapping adds route points instead.</p>
+
+  <h3>Planned route</h3>
+  <ol>
+   <li><b>Draw freehand</b>: drag a finger, mouse or trackpad along your line. The map stops panning while you draw. Lift and drag again to keep going from the last point.</li>
+   <li><b>Tap points</b>: tap to drop points one at a time. Panning and zooming still work.</li>
+   <li><b>Done</b>, in the panel or on the black pill at the top of the map, returns to normal map use.</li>
+  </ol>
+  <p>The check lists distance, gain, high point and steepest slope, then every stretch steeper than your cutoff with where it starts, its length, angle, aspect, elevation band, rating and problems. Tap a stretch to zoom to it. Undo, Clear, Export GPX and Import GPX (from CalTopo, Gaia or a watch) are under the route buttons. The route is saved in this browser.</p>
+
+  <h3>Hazards along your route</h3>
+  <p>Once a route is drawn, the page looks at the terrain around it (about 1.2 km on each side). Hazards that sit close together are grouped into one lettered section, in order along the route, and each section lists what it contains:</p>
+  <ol>
+   <li><b>On steep terrain</b>: the route itself crosses slopes steeper than your cutoff. The line is drawn in that slope's rating colour.</li>
+   <li><b>Alongside a start zone</b>: the route stays on gentler ground but passes within about 25 m of steep terrain in the forecast's danger or problem sectors, like a ridge beside a loaded slope. Shown as a purple dotted line.</li>
+   <li><b>Below an avalanche path</b>: debris from a start zone above could reach the route. The orange arrow follows the path downhill to where it meets you, and the list gives the start zone's angle, aspect, elevation and height above you.</li>
+   <li><b>Terrain traps</b> (red triangles): places inside a path where debris piles deep or carries you into something, such as gullies, creek beds and the base of cliffs.</li>
+  </ol>
+  <p>Start zones follow the current view: with Danger rating selected, every rated slope at or above your "Show ratings" level counts. With a problem selected, only that problem's sectors count. Switching to a problem is the quickest way to see which hazards matter most today.</p>
+  <p>Paths are traced by following the steepest way downhill from each start zone. A path stops once the angle back up to its start falls below 20°, a common rule of thumb for how far debris runs. Large avalanches can run farther and small ones stop sooner. On long routes the tracing uses coarser elevation data. Treat every path and trap as an estimate, and look for the real ones on the ground.</p>
+
+  <h3>Choosing margin for the problem</h3>
+  <p>Choose margin that fits the problem. Avoid drifted features for a wind-slab concern. For persistent problems, do not rely on a quiet slope or shallow observation to remove the concern. For wet problems, timing and warming matter, but the whole path and runout still count. Keep cornice and glide exposure out of the route when identified. Greater consequence or uncertainty requires broader terrain margins.</p>
+
+  <h3>Keeping it current</h3>
+  <p>The map does not download the rose itself. UAC's data feed needs an API key, so you match the rose by hand. It takes about a minute. Do it each morning before you head out:</p>
+  <ol>
+   <li><b>Look at the banner</b> under the forecast summary. Green means the rose matches the latest Salt Lake forecast on avalanche.org. Yellow means there is a newer forecast or a different overall rating. If it says it could not check, assume the rose is out of date.</li>
+   <li><b>Open the full forecast</b> with the link at the top.</li>
+   <li><b>Switch the rose to Tap to edit</b> and repaint all 24 sectors to match the forecast's rose. Paint all sectors is a quick start when most sectors share a rating.</li>
+   <li><b>Update the problems</b>: open each problem button, set its type, likelihood and size, and paint its rose. Remove problems that are gone, and use Add avalanche problem for new ones.</li>
+   <li><b>Set the overall rating and issued line</b> at the bottom of the edit section.</li>
+   <li><b>Tap I've matched today's forecast.</b> The banner should turn green.</li>
+  </ol>
+  <p>Forecasts are issued early each morning and can be updated during the day when storms arrive. If conditions change while you are out, the map does not know.</p>
+
+  <h3>Good practice</h3>
+  <ol>
+   <li><b>Read the whole forecast.</b> The rose is a summary. The bottom line, problem descriptions and recent avalanches carry the detail the colours cannot.</li>
+   <li><b>Think about what is above you.</b> Shading covers the slopes where avalanches start, not the runout zones and terrain traps below them.</li>
+   <li><b>Trust your eyes over the map.</b> Slope angles come from elevation data at about 5 to 60 m per pixel. Small rolls, gullies, cliff bands and wind-loaded pockets will be missed or smoothed out. Check angles in the field with an inclinometer.</li>
+   <li><b>Elevation bands are lines on a map.</b> Conditions change gradually near 8,000 and 9,500 ft, so treat terrain near a boundary as being in the worse band.</li>
+   <li><b>Use it to plan, not to decide in the moment.</b> Signs of instability on the snow (recent avalanches, cracking, collapsing) outrank the map.</li>
+  </ol>
+  <p class="note">The forecast comes from the Utah Avalanche Center. Base map from CalTopo, elevation data from AWS Terrain Tiles, and the overall-rating check from avalanche.org. This page doesn't replace avalanche training, rescue gear, or a partner who has both.</p>
+ </div>
+
+
+ <div id="tabAtes" class="guide" hidden>
+  <h2>Avalanche Terrain Exposure Scale</h2>
+  <p>ATES rates how much avalanche terrain a route or area exposes you to. It describes the terrain and does not change with the weather. The forecast describes today's conditions. Use both.</p>
+  <div class="legend" style="grid-template-columns:auto 1fr;gap:8px 10px">
+   <span class="atl">0</span><span><b>Non-avalanche</b>: essentially no exposure to avalanches.</span>
+   <span class="atl">1</span><span><b>Simple</b>: low-angle or mostly forested terrain. Some openings may sit in the run-out of infrequent avalanches.</span>
+   <span class="atl">2</span><span><b>Challenging</b>: well-defined avalanche paths, start zones or terrain traps. Careful route-finding can reduce or avoid exposure.</span>
+   <span class="atl">3</span><span><b>Complex</b>: multiple overlapping paths or large areas of steep open terrain, with frequent exposure to start zones and traps.</span>
+   <span class="atl">4</span><span><b>Extreme</b>: very steep faces, cliffs, spines, couloirs or sustained overhead hazard.</span>
+  </div>
+
+  <h3>Why there's no ATES layer on this map</h3>
+  <p>There's no public ATES map for the Wasatch that this page can load. onX Backcountry has an ATES layer in its paid app, and UAC rates selected routes (below). This page doesn't estimate ATES from slope alone. A real rating also weighs forest density, avalanche frequency, path interaction and route options, and a slope-only guess would look more official than it is. The hazard sections on your route aren't an ATES rating.</p>
+
+  <h3>Your route's rating</h3>
+  <p class="sub">Enter the rating from onX, UAC or a guidebook. It shows with your route check.</p>
+  <div class="row"><label for="atesCls">ATES class</label>
+   <select id="atesCls"><option value="">Not set</option><option value="0">0 Non-avalanche</option><option value="1">1 Simple</option><option value="2">2 Challenging</option><option value="3">3 Complex</option><option value="4">4 Extreme</option></select></div>
+  <div class="row"><label for="atesSrc" style="width:100%">Source, and what area or route it covers</label><input id="atesSrc" type="text" style="flex:1" placeholder="For example: onX ATES layer, Mill D North to Dog Lake"></div>
+
+  <h3>Before you commit</h3>
+  <div id="atesChecks"></div>
+  <p class="note" id="atesNote"></p>
+
+  <h3>Connect terrain with current conditions</h3>
+  <p>ATES describes terrain; the public avalanche forecast describes current conditions. A storm can increase avalanche danger while a route's ATES rating remains unchanged. A Simple rating can still include avalanche exposure. Combine the rating with the forecast problem, observations, and group capability before choosing the route.</p>
+  <h3>Use the rating on the whole route</h3>
+  <p>Confirm what area or route the rating covers, then trace the approach, descent, and return. Identify where you can avoid exposure or turn around. Unrated terrain, or an uncolored area on a map, does not establish Class 0. Use the map legend and verify terrain in the field.</p>
+  <h3>Preserve a usable alternative</h3>
+  <p>Prefer terrain whose boundaries you can identify and that gives room to stop or change course before commitment. Consider whether the return remains appropriate if conditions worsen. An option that fits at the trailhead can need revision later.</p>
+
+  <h3>UAC route ratings, central Wasatch</h3>
+  <p>UAC rates selected out-and-back routes on ten terrain factors from the ATES technical model: slope steepness, slope shape, forest density, terrain traps, avalanche frequency, start zone density, run-out characteristics, path interaction, route options and exposure time. The ratings use colours rather than ATES class names, and they cover the route itself, not terrain beside it.</p>
+  <div class="legend" style="grid-template-columns:auto 1fr;gap:6px 10px">
+   <span class="chip" style="background:#d32f2f"></span><span><b>Red</b>: Alta to Superior · Argenta Slide Path to Kessler Peak · Porter Fork to Gobbler's Knob</span>
+   <span class="chip" style="background:#f39c12"></span><span><b>Orange</b>: White Pine to White Pine Lake · Alta to Flagstaff · Alta to Cardiff Pass · Mill B North to Lake Blanche · Silver Fork · Butler East to Dog Lake · Butler East to Butler Basin · Butler West to Raymond/Gobbler's Divide</span>
+   <span class="chip" style="background:#f4d03f"></span><span><b>Yellow</b>: Circle Awl · White Pine to Maybird Gulch · White Pine to Red Pine Lake · Grizzly Gulch to Patsy Marley · Grizzly Gulch to Twin Lakes Pass · Donut Falls · Guardsman Road to 10,420' · Mill F to Park City Ridgeline · Beartrap · White Fir Pass · Mill Creek to 8,600'</span>
+   <span class="chip" style="background:#4caf50"></span><span><b>Green</b>: USA Bowl · Willow Heights · Mill D North toward Lake Desolation · Mill D North to Powder Park · Mill D North to Reynolds Peak · Main Porter to 6,500' · Mill D North to Dog Lake · Mill Creek to Elbow Fork</span>
+  </div>
+  <a class="res" href="https://utahavalanchecenter.org/education/selected-routes" target="_blank" rel="noopener"><b>UAC: Avalanche route ratings for selected touring routes</b><span>Each route's page has its trailhead and full rating.</span><span class="url">utahavalanchecenter.org</span></a>
+  <a class="res" href="https://onxmaps.com/backcountry/app/features/avalanche-terrain-exposure-scale" target="_blank" rel="noopener"><b>onX Backcountry ATES layer</b><span>ATES map layer in the onX app (subscription).</span><span class="url">onxmaps.com</span></a>
+ </div>
+
+ <div id="tabRes" class="guide" hidden>
+  <h2>Plan your tour</h2>
+  <p>Use these to go deeper before you commit to a route.</p>
+  <a class="res" href="https://ccweather.com/" target="_blank" rel="noopener">
+   <b>CC Weather Dashboard</b><span>Weather and road conditions for the Cottonwood Canyons: station temperatures, wind and snow depth, forecasts, radar and webcams.</span><span class="url">ccweather.com</span></a>
+  <a class="res" href="https://utahavalanchecenter.org/forecast/salt-lake" target="_blank" rel="noopener">
+   <b>Utah Avalanche Center: Salt Lake forecast</b><span>Read the full forecast every morning and match the rose on this map to it.</span><span class="url">utahavalanchecenter.org</span></a>
+  <a class="res" href="https://utahavalanchecenter.org/observations-explorer#/avalanches/list?dateType=relative&amp;relativeDate=past-week&amp;region=Salt%20Lake" target="_blank" rel="noopener">
+   <b>UAC recent observations and avalanches</b><span>The past week's field reports and avalanches in the Salt Lake zone.</span><span class="url">utahavalanchecenter.org</span></a>
+
+  <h2>Maps to use</h2>
+  <a class="res" href="https://wbskiing.com/desktop.php" target="_blank" rel="noopener">
+   <b>Wasatch Backcountry Skiing Map</b><span>A map of backcountry touring terrain across the Wasatch Range.</span><span class="url">wbskiing.com</span></a>
+  <a class="res" href="https://caltopo.com/map.html" target="_blank" rel="noopener">
+   <b>CalTopo</b><span>Best for detailed slope angle shading.</span><span class="url">caltopo.com</span></a>
+  <a class="res" href="https://www.onxmaps.com/backcountry/app" target="_blank" rel="noopener">
+   <b>onX Backcountry</b><span>Great for slope and aspect shading, with satellite and topo views.</span><span class="url">onxmaps.com</span></a>
+ </div>
+</aside>
+<div id="mapwrap"><div id="map"></div><div id="hint">Zoom in to see slope shading</div><div id="focusTag" role="button" tabindex="0"></div><div id="drawTag"><span id="drawTagText"></span><button id="drawDone">Done</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const LEVELS=[
+ {n:'No rating',c:'#b9bdb8'},{n:'Low',c:'#50b848'},{n:'Moderate',c:'#fff200'},
+ {n:'Considerable',c:'#f7941e'},{n:'High',c:'#ed1c24'},{n:'Extreme',c:'#231f20'}];
+const PTYPES=['New snow','Storm slab','Wind drifted snow','Persistent weak layer','Deep persistent slab','Wet snow','Loose dry snow','Loose wet snow','Wet slab','Cornice','Glide'];
+const LIKE=['Unlikely','Possible','Likely','Very likely','Certain'];
+const SIZE=['Small','Medium','Large','Very large','Historic'];
+const PCOL=['#2f86d6','#8e44ad','#0fa3a3','#c2185b','#6d4c41','#3949ab'];
+const OFF='#d8dcd6';
+const ASP=['N','NE','E','SE','S','SW','W','NW'];
+const BANDS=['Above 9,500 ft','8,000 to 9,500 ft','Below 8,000 ft'];
+const FT=0.3048, B_LOW=8000*FT, B_HIGH=9500*FT;
+
+// Forecast issued Thursday morning, Dec 3, 2026 by Drew Hardesty (UAC, Salt Lake)
+// rose rows: [upper, mid, lower]; columns: N NE E SE S SW W NW
+const FORECAST={
+ date:'2026-12-04',
+ issued:'Issued Friday morning, December 4, 2026 by Greg Gagne',
+ overall:2,
+ summary:'Danger rises to Moderate at the upper elevations and on mid-elevation north-facing slopes, where new snow and moderate to strong south winds are building sensitive soft slabs about 4 to 8 inches deep, deeper along upper ridgelines. Watch for cracking, especially during heavy snowfall or drifting. Other slopes are Low. Up to 6 inches of dense snow by sunset, with storm totals of 12 to 18 inches by Saturday evening. The deep persistent weak layer is mostly stable but could still be triggered in thin, steep, rocky, wind-loaded northerly terrain.',
+ danger:[[2,2,2,2,2,2,2,2],[2,2,1,1,1,1,1,2],[1,1,1,0,0,0,1,1]],
+ problems:[
+  {type:'New snow',like:1,size:1,
+   note:'Soft slabs of storm snow and wind-drifted snow, 4 to 8 inches deep, deeper along upper ridgelines. Watch for cracking and use quick hand pits to check bonding.',
+   rose:[[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0]]},
+  {type:'Persistent weak layer',like:0,size:1,
+   note:'Faceted snow near the ground, mostly stable. Most likely to be triggered where the snowpack is thin: steep, rocky, northerly terrain that has been recently wind-loaded.',
+   rose:[[1,1,1,0,0,0,1,1],[1,1,1,0,0,0,1,1],[0,0,0,0,0,0,0,0]]}]
+};
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+const KEY='avyrose3';
+let st=clone(FORECAST);
+// a saved rose wins only if it is for a newer day, or was edited on top of this same built-in forecast
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.danger&&s.problems&&((s.date||'')>FORECAST.date||s.base===FORECAST.issued))st=s}catch(e){}
+let dirty=false;
+const save=()=>{dirty=true;st.base=FORECAST.issued;st.auto=false;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let mode='danger', tap='focus', brush=1, minSlope=30, minLevel=1, opacity=.65, showUnrated=true;
+let focus=new Set(); // "b-i" keys
+const $=id=>document.getElementById(id);
+const pcol=i=>PCOL[i%PCOL.length];
+const curGrid=()=>mode==='danger'?st.danger:st.problems[+mode.slice(1)].rose;
+
+// ---------- header ----------
+function drawHeader(){
+ $('ovChip').style.background=LEVELS[st.overall].c;
+ $('ovText').textContent=(st.overall?LEVELS[st.overall].n:'No')+' avalanche danger';
+ $('issued').textContent=st.issued;
+ $('summary').textContent=st.summary||(st.date===FORECAST.date?FORECAST.summary:'Read the full forecast for the details.');
+ $('uacRose').innerHTML=st.roseImage?`<figure><img src="${esc(st.roseImage)}" alt="UAC's danger rose for ${esc(st.date)}"><figcaption>UAC's own rose for this forecast. The map's rose below should match it sector for sector.${st.dangerUnsure?`<div class="warnline">${st.dangerUnsure} sector${st.dangerUnsure>1?'s were':' was'} hard to read and ${st.dangerUnsure>1?'were':'was'} set to the higher rating. Check against this image.</div>`:''}</figcaption></figure>`:'';
+}
+
+// ---------- mode buttons ----------
+function drawModes(){
+ if(mode!=='danger'&&!st.problems[+mode.slice(1)])mode='danger';
+ let s=`<button data-m="danger" aria-pressed="${mode==='danger'}">Danger rating</button>`;
+ st.problems.forEach((p,i)=>{s+=`<button data-m="p${i}" aria-pressed="${mode==='p'+i}"><span class="chip" style="background:${pcol(i)}"></span>${esc(p.type)}</button>`});
+ $('mode').innerHTML=s;
+ if(mode==='danger'){$('pinfo').textContent=st.problems.length?'':'No avalanche problems listed.';}
+ else{const p=st.problems[+mode.slice(1)];$('pinfo').innerHTML=`${p.image?`<img class="pimg" src="${esc(p.image)}" alt="UAC's rose for this problem">`:''}<b>Likelihood:</b> ${LIKE[p.like]} · <b>Size:</b> ${SIZE[p.size]}${p.note?'<br>'+esc(p.note):''}${p.unsure?`<div class="warnline">Part of this rose was hard to read from UAC's image, so unclear sectors are shown as part of the problem. Compare with UAC's rose at right.</div>`:''}<div style="clear:both"></div>`}
+}
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;drawAll();refresh()});
+
+// ---------- rose ----------
+const R=[118,84,52,22];
+function pt(r,deg){const a=(deg-90)*Math.PI/180;return [(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)]}
+function drawRose(){
+ const g=curGrid(),pi=mode==='danger'?-1:+mode.slice(1);
+ let s='';
+ for(let b=0;b<3;b++){const ro=R[2-b],ri=R[3-b];
+  for(let i=0;i<8;i++){
+   const a0=i*45-22.5,a1=i*45+22.5,v=g[b][i],k=b+'-'+i;
+   const fill=pi<0?LEVELS[v].c:(v?pcol(pi):OFF);
+   const p=[pt(ro,a0),pt(ro,a1),pt(ri,a1),pt(ri,a0)].map(q=>q.join(',')).join(' L');
+   const cls=focus.size?(focus.has(k)?'sel':'dim'):'';
+   const tip=`${ASP[i]}, ${BANDS[b]}: ${pi<0?LEVELS[v].n:(v?'problem present':'no problem')}`;
+   s+=`<path d="M${p}Z" fill="${fill}" class="${cls}" data-b="${b}" data-i="${i}"><title>${tip}</title></path>`;
+  }}
+ s+=`<circle r="${R[3]}" fill="#fff" stroke="#d9ddd8"/>`;
+ ASP.forEach((a,i)=>{const [x,y]=pt(130,i*45);s+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${a}</text>`});
+ $('rose').innerHTML=s;
+ $('roseTitle').textContent=pi<0?'Danger rose':'Problem: '+st.problems[pi].type;
+}
+function drawBrush(){
+ const pi=mode==='danger'?-1:+mode.slice(1);
+ const opts=pi<0?LEVELS.map((l,i)=>({v:i,n:l.n,c:l.c})):[{v:1,n:'Problem present',c:pcol(pi)},{v:0,n:'None',c:OFF}];
+ if(!opts.some(o=>o.v===brush))brush=opts[0].v;
+ $('brush').innerHTML=opts.map(o=>`<button data-v="${o.v}" aria-pressed="${o.v===brush}"><span class="chip" style="background:${o.c}"></span>${o.n}</button>`).join('');
+ if(pi<0){$('probEdit').innerHTML='';return}
+ const p=st.problems[pi];
+ const sel=(id,arr,cur)=>`<select id="${id}">${arr.map((x,j)=>`<option value="${j}" ${j===cur?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ $('probEdit').innerHTML=`<div class="row"><label for="pType">Type</label>${sel('pType',PTYPES,PTYPES.indexOf(p.type))}</div>
+  <div class="row"><label for="pLike">Likelihood</label>${sel('pLike',LIKE,p.like)}<label for="pSize">Size</label>${sel('pSize',SIZE,p.size)}</div>
+  <div class="row"><label for="pNote" style="width:100%">Notes</label><textarea id="pNote">${esc(p.note||'')}</textarea></div>
+  <div class="row"><button class="btn" id="pDel">Remove this problem</button></div>`;
+}
+$('probEdit').addEventListener('change',e=>{
+ const p=st.problems[+mode.slice(1)];if(!p)return;
+ if(e.target.id==='pType')p.type=PTYPES[+e.target.value];
+ if(e.target.id==='pLike')p.like=+e.target.value;
+ if(e.target.id==='pSize')p.size=+e.target.value;
+ if(e.target.id==='pNote')p.note=e.target.value;
+ save();drawModes();drawRose();drawLegend();
+});
+$('probEdit').addEventListener('click',e=>{
+ if(e.target.id!=='pDel')return;
+ st.problems.splice(+mode.slice(1),1);mode='danger';save();drawAll();refresh();
+});
+$('addProb').addEventListener('click',()=>{
+ st.problems.push({type:'Wind drifted snow',like:1,size:1,note:'',rose:[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]});
+ mode='p'+(st.problems.length-1);brush=1;save();drawAll();refresh();
+});
+function drawLegend(){
+ let rows=[];
+ if(mode==='danger'){rows=LEVELS.slice(1).map(l=>[l.c,l.n]);if(showUnrated)rows.push([LEVELS[0].c,'Not rated (thin or no snow)'])}
+ else{const i=+mode.slice(1);rows=[[pcol(i),st.problems[i].type+' terrain']]}
+ if(focus.size)rows.push(['transparent','Showing '+focus.size+' focused sector'+(focus.size>1?'s':'')+' only']);
+ $('legend').innerHTML=rows.map(r=>`<span class="chip" style="background:${r[0]};${r[0]==='transparent'?'border:0':''}"></span><span>${esc(r[1])}</span>`).join('');
+}
+function drawFocusTag(){
+ const t=$('focusTag');
+ if(!focus.size){t.style.display='none';return}
+ const names=[...focus].map(k=>{const [b,i]=k.split('-').map(Number);return ASP[i]+' '+['upper','mid','low'][b]});
+ t.textContent=(focus.size<=3?names.join(', '):focus.size+' sectors')+' only · tap to show all';
+ t.style.display='block';
+}
+$('focusTag').addEventListener('click',()=>{focus.clear();drawAll();refresh()});
+function drawAll(){drawHeader();drawModes();drawRose();drawBrush();drawLegend();drawFocusTag()}
+
+$('rose').addEventListener('click',e=>{
+ const p=e.target.closest('path');if(!p)return;
+ const b=+p.dataset.b,i=+p.dataset.i,k=b+'-'+i;
+ if(tap==='focus'){focus.has(k)?focus.delete(k):focus.add(k)}
+ else{curGrid()[b][i]=brush;save()}
+ drawAll();refresh();
+});
+$('tapMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tap=b.dataset.t;
+ [...$('tapMode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('focusBox').hidden=tap!=='focus';$('editBox').hidden=tap!=='edit';});
+$('clearFocus').addEventListener('click',()=>{focus.clear();drawAll();refresh()});
+$('brush').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;brush=+b.dataset.v;drawBrush()});
+$('fillAll').addEventListener('click',()=>{curGrid().forEach(r=>r.fill(brush));save();drawAll();refresh()});
+$('reset').addEventListener('click',()=>{st=clone(FORECAST);delete st.summary;mode='danger';save();syncEdit();drawAll();refresh();checkLive()});
+$('overallSel').innerHTML=LEVELS.map((l,i)=>`<option value="${i}">${l.n}</option>`).join('');
+function syncEdit(){$('overallSel').value=st.overall;$('issuedIn').value=st.issued;$('sumIn').value=st.summary||''}
+$('sumIn').addEventListener('change',e=>{st.summary=e.target.value.trim();save();drawHeader()});
+function startUpdate(){
+ [...$('tabs').children].forEach(x=>{const on=x.dataset.tab==='tabMap';x.setAttribute('aria-pressed',on);$(x.dataset.tab).hidden=!on});
+ mode='danger';tap='edit';[...$('tapMode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='edit'));
+ $('focusBox').hidden=true;$('editBox').hidden=false;focus.clear();
+ $('panel').classList.remove('min');drawAll();refresh();
+ $('roseTitle').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('startUpdate').addEventListener('click',startUpdate);
+$('live').addEventListener('click',e=>{if(e.target.closest('#liveUpdate'))startUpdate()});
+$('overallSel').addEventListener('change',e=>{st.overall=+e.target.value;save();drawHeader()});
+$('issuedIn').addEventListener('change',e=>{st.issued=e.target.value;save();drawHeader()});
+let doneWarned=false;
+$('markToday').addEventListener('click',()=>{
+ if(!dirty&&!doneWarned){doneWarned=true;$('doneMsg').textContent='You haven\u2019t changed anything yet. Check every sector against today\u2019s rose first. If it already matches, tap Done again.';return}
+ doneWarned=false;$('doneMsg').textContent='';st.date=live&&live.date?live.date:localDate();save();drawHeader();checkLive();
+ tap='focus';[...$('tapMode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='focus'));$('focusBox').hidden=false;$('editBox').hidden=true;
+ $('live').scrollIntoView({behavior:'smooth',block:'center'})});
+$('minSlope').addEventListener('change',e=>{minSlope=+e.target.value;refresh()});
+$('minLevel').addEventListener('change',e=>{minLevel=+e.target.value;refresh()});
+$('showHaz').addEventListener('change',e=>{showHaz=e.target.checked;analyze()});
+$('unrated').addEventListener('change',e=>{showUnrated=e.target.checked;drawLegend();refresh()});
+$('op').addEventListener('input',e=>{opacity=e.target.value/100;overlay.setOpacity(opacity)});
+$('toggle').addEventListener('click',()=>{const m=$('panel').classList.toggle('min');$('toggle').textContent=m?'Show':'Hide';$('toggle').setAttribute('aria-expanded',!m);setTimeout(()=>map.invalidateSize(),300)});
+function localDate(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+// ---------- live check (avalanche.org public map layer: overall rating only) ----------
+let live=null;
+async function checkLive(){
+ const box=$('live');
+ try{
+  const j=await (await fetch('https://api.avalanche.org/v2/public/products/map-layer/UAC')).json();
+  const f=j.features.find(x=>/salt lake/i.test(x.properties.name));if(!f)throw 0;
+  const p=f.properties,lvl=Math.max(0,p.danger_level),d=p.start_date?p.start_date.slice(0,10):null;
+  live={date:d,level:lvl};
+  const when=d?new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}):'unknown date';
+  const stale=d&&d!==st.date, diff=lvl!==st.overall;
+  box.className=stale||diff?'':'ok';
+  box.innerHTML=stale||diff
+   ?`<b>New forecast out.</b> avalanche.org shows a Salt Lake forecast from ${esc(when)} rated <b>${esc(LEVELS[lvl].n)}</b>. This map's rose is from ${esc(st.date)}.<div class="row"><button class="btn dark" id="liveUpdate">Update the rose now</button></div>`
+   :`Rose matches the current forecast (${esc(when)}, overall ${esc(LEVELS[lvl].n)}).`;
+  box.style.display='block';
+ }catch(e){box.className='';box.textContent='Could not reach avalanche.org to check for a newer forecast. Confirm the date above before you go.';box.style.display='block'}
+}
+
+// ---------- map ----------
+const map=L.map('map').setView([40.605,-111.66],13);
+const ctAttr='Map &copy; <a href="https://caltopo.com" target="_blank" rel="noopener">CalTopo</a>';
+const bases={
+ 'CalTopo MapBuilder Topo':L.tileLayer('https://caltopo.com/tile/mbt/{z}/{x}/{y}.png',{maxNativeZoom:16,maxZoom:17,attribution:ctAttr}),
+ 'CalTopo USGS 7.5′ Topo':L.tileLayer('https://caltopo.s3.amazonaws.com/topo/{z}/{x}/{y}.png',{maxNativeZoom:16,maxZoom:17,attribution:ctAttr+', USGS'}),
+ 'USGS National Map Topo':L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:17,attribution:'USGS The National Map'}),
+ 'OpenTopoMap (backup)':L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:17,attribution:'&copy; OpenTopoMap, OpenStreetMap contributors'})
+};
+bases['CalTopo MapBuilder Topo'].addTo(map);
+
+// compass (the map is always north-up)
+const Compass=L.Control.extend({onAdd(){
+ const d=L.DomUtil.create('div','compass');
+ d.innerHTML=`<svg viewBox="-50 -50 100 100" width="100%" height="100%" aria-label="Compass, north is up">
+  <circle r="46" fill="rgba(255,255,255,.92)" stroke="#17222b" stroke-width="2"/>
+  <g stroke="#17222b" stroke-width="1.2">${[45,135,225,315].map(a=>`<line x1="0" y1="-30" x2="0" y2="-38" transform="rotate(${a})"/>`).join('')}</g>
+  <polygon points="0,-30 7,0 -7,0" fill="#d0312d"/><polygon points="0,30 7,0 -7,0" fill="#17222b"/>
+  <polygon points="30,0 0,6 0,-6" fill="#8a949b"/><polygon points="-30,0 0,6 0,-6" fill="#8a949b"/>
+  <circle r="3" fill="#fff" stroke="#17222b"/>
+  <g font-family="Barlow,sans-serif" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#17222b">
+   <text y="-39" fill="#d0312d">N</text><text y="39">S</text><text x="39">E</text><text x="-39">W</text></g></svg>`;
+ L.DomEvent.disableClickPropagation(d);return d}});
+new Compass({position:'bottomright'}).addTo(map);
+
+const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const demCache=new Map();
+function loadDem(z,x,y){
+ const k=z+'/'+x+'/'+y;
+ if(demCache.has(k))return demCache.get(k);
+ const p=new Promise((res,rej)=>{
+  const img=new Image();img.crossOrigin='anonymous';
+  img.onload=()=>{
+   const c=document.createElement('canvas');c.width=c.height=256;
+   const cx=c.getContext('2d');cx.drawImage(img,0,0);
+   const d=cx.getImageData(0,0,256,256).data,n=65536,elev=new Float32Array(n);
+   for(let i=0;i<n;i++)elev[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;
+   const lat=tileLat(y+.5,z),cell=156543.03392*Math.cos(lat*Math.PI/180)/2**z;
+   const slope=new Uint8Array(n),asp=new Uint8Array(n),band=new Uint8Array(n);
+   const E=(r,c)=>elev[Math.min(255,Math.max(0,r))*256+Math.min(255,Math.max(0,c))];
+   for(let r=0;r<256;r++)for(let c=0;c<256;c++){
+    const a=E(r-1,c-1),b=E(r-1,c),cc=E(r-1,c+1),dd=E(r,c-1),f=E(r,c+1),g=E(r+1,c-1),h=E(r+1,c),ii=E(r+1,c+1);
+    const dzdx=((cc+2*f+ii)-(a+2*dd+g))/(8*cell);   // + toward east
+    const dzdy=((g+2*h+ii)-(a+2*b+cc))/(8*cell);    // + toward south
+    const i=r*256+c;
+    slope[i]=Math.round(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);
+    let brg=Math.atan2(-dzdx,dzdy)*180/Math.PI;if(brg<0)brg+=360;   // direction the slope faces
+    asp[i]=Math.round(brg/45)%8;
+    const e=elev[i];band[i]=e>=B_HIGH?0:e>=B_LOW?1:2;
+   }
+   res({elev,slope,asp,band});
+  };
+  img.onerror=()=>rej(new Error('DEM tile failed'));
+  img.src=DEM.replace('{z}',z).replace('{x}',x).replace('{y}',y);
+ });
+ demCache.set(k,p);p.catch(()=>demCache.delete(k));
+ return p;
+}
+function tileLat(y,z){const n=Math.PI-2*Math.PI*y/2**z;return 180/Math.PI*Math.atan(Math.sinh(n))}
+function hex(c){const v=parseInt(c.slice(1),16);return [v>>16,(v>>8)&255,v&255]}
+function paint(d){
+ const c=document.createElement('canvas');c.width=c.height=256;
+ const cx=c.getContext('2d'),img=cx.createImageData(256,256),px=img.data;
+ const pi=mode==='danger'?-1:+mode.slice(1),g=curGrid();
+ const cols=LEVELS.map(l=>hex(l.c)),pc=pi<0?null:hex(pcol(pi));
+ const fmask=[];for(let b=0;b<3;b++)for(let i=0;i<8;i++)fmask[b*8+i]=!focus.size||focus.has(b+'-'+i);
+ for(let i=0;i<65536;i++){
+  const s=d.slope[i];if(s<minSlope)continue;
+  const b=d.band[i],a=d.asp[i];if(!fmask[b*8+a])continue;
+  const v=g[b][a];let col;
+  if(pi<0){if(v===0){if(!showUnrated)continue;col=cols[0]}else{if(v<minLevel)continue;col=cols[v]}}
+  else{if(!v)continue;col=pc}
+  px[i*4]=col[0];px[i*4+1]=col[1];px[i*4+2]=col[2];px[i*4+3]=s>=45?255:s>=38?230:200;
+ }
+ cx.putImageData(img,0,0);return c;
+}
+const Overlay=L.GridLayer.extend({
+ createTile(co,done){
+  const t=document.createElement('canvas');t.width=t.height=256;
+  if(co.z<11){setTimeout(()=>done(null,t));return t}
+  const zp=Math.min(co.z,15),dz=co.z-zp,px=co.x>>dz,py=co.y>>dz;
+  loadDem(zp,px,py).then(d=>{
+   const src=paint(d),size=256>>dz,sx=(co.x-(px<<dz))*size,sy=(co.y-(py<<dz))*size;
+   const cx=t.getContext('2d');cx.imageSmoothingEnabled=false;
+   cx.drawImage(src,sx,sy,size,size,0,0,256,256);done(null,t);
+  }).catch(()=>done(null,t));
+  return t;
+ }
+});
+const overlay=new Overlay({opacity,maxZoom:17,zIndex:5}).addTo(map);
+L.control.layers(bases,{'Avalanche terrain shading':overlay},{collapsed:true}).addTo(map);
+L.control.scale({imperial:true,metric:false,position:'bottomleft'}).addTo(map);
+function refresh(){overlay.redraw();if(typeof analyze==='function')analyze()}
+function hint(){$('hint').style.display=map.getZoom()<11&&map.hasLayer(overlay)?'block':'none'}
+map.on('zoomend overlayadd overlayremove',hint);hint();
+
+async function demAt(latDeg,lng){
+ const z=15,n=2**z,lat=latDeg*Math.PI/180;
+ const fx=(lng+180)/360*n,fy=(1-Math.log(Math.tan(lat)+1/Math.cos(lat))/Math.PI)/2*n;
+ const x=Math.floor(fx),y=Math.floor(fy),c=Math.min(255,Math.floor((fx-x)*256)),r=Math.min(255,Math.floor((fy-y)*256));
+ const d=await loadDem(z,x,y),i=r*256+c;
+ return {e:d.elev[i],s:d.slope[i],a:d.asp[i],b:d.band[i]};
+}
+map.on('click',async e=>{
+ if(dmode==='free')return;
+ if(dmode==='tap'){setRoute([...route,[+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)]]);return}
+ const pop=L.popup().setLatLng(e.latlng).setContent('Reading terrain…').openOn(map);
+ try{
+  const t=await demAt(e.latlng.lat,e.latlng.lng),b=t.b,a=t.a,v=st.danger[b][a];
+  const probs=st.problems.filter(p=>p.rose[b][a]).map(p=>esc(p.type));
+  pop.setContent(`<b>${Math.round(t.e/FT).toLocaleString()} ft</b> · ${t.s}° · faces ${ASP[a]}<br>${BANDS[b]}<br>Rating: <b>${LEVELS[v].n}</b><br>Problems here: ${probs.length?probs.join(', '):'none listed'}${t.s<30?'<br><span style="color:#5b6770">Under 30°, but check what is above and beside you.</span>':''}`);
+ }catch(err){pop.setContent('Could not load elevation here.')}
+});
+
+// ---------- planned route ----------
+let route=[],hist=[],dmode='off',stretches=[],items=[],prof=null,anaId=0,showHaz=true;
+const HZC={on:'#17222b',beside:'#6b4fa0',under:'#c47f17',trap:'#b3261e'};
+try{const r=JSON.parse(localStorage.getItem('avyroute'));if(Array.isArray(r))route=r.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]))}catch(e){}
+const saveRoute=()=>{try{localStorage.setItem('avyroute',JSON.stringify(route))}catch(e){}};
+map.createPane('runout');map.getPane('runout').style.zIndex=390;map.getPane('runout').style.pointerEvents='none';
+const routeLayer=L.layerGroup().addTo(map),stretchLayer=L.featureGroup().addTo(map),hazLayer=L.featureGroup().addTo(map);
+let casing=null,rline=null;
+function setRoute(r,push=true){if(push)hist.push(route.slice());if(hist.length>50)hist.shift();route=r;saveRoute();drawRoute();analyze()}
+function drawRoute(){
+ routeLayer.clearLayers();casing=rline=null;
+ if(!route.length)return;
+ casing=L.polyline(route,{color:'#fff',weight:8,opacity:.9,interactive:false}).addTo(routeLayer);
+ rline=L.polyline(route,{color:'#17222b',weight:3.5,interactive:false}).addTo(routeLayer);
+ L.circleMarker(route[0],{radius:6,color:'#fff',weight:2,fillColor:'#2e7d32',fillOpacity:1,interactive:false}).addTo(routeLayer);
+ if(route.length>1)L.circleMarker(route[route.length-1],{radius:6,color:'#fff',weight:2,fillColor:'#17222b',fillOpacity:1,interactive:false}).addTo(routeLayer);
+ stretchLayer.bringToFront();
+}
+const HELP={free:'Drag a finger, mouse or trackpad along your route. Each stroke joins the end of the last one. Map panning is paused while drawing.',
+ tap:'Tap or click the map to add points one at a time. You can still pan and zoom.',
+ off:'Draw your skin track or descent on the map. The page checks it against slope angle and today’s rose.'};
+function setDraw(m){
+ dmode=m;const mc=map.getContainer();
+ [...$('drawMode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===m));
+ $('drawHelp').textContent=HELP[m];
+ if(m==='free'){map.dragging.disable();map.touchZoom.disable();map.doubleClickZoom.disable();map.boxZoom.disable()}
+ else{map.dragging.enable();map.touchZoom.enable();map.boxZoom.enable();m==='tap'?map.doubleClickZoom.disable():map.doubleClickZoom.enable()}
+ mc.style.cursor=m==='off'?'':'crosshair';
+ $('drawTag').style.display=m==='off'?'none':'flex';
+ $('drawTagText').textContent=m==='free'?'Drawing route':'Tap to add points';
+ map.closePopup();
+}
+$('drawMode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDraw(b.dataset.d)});
+$('drawDone').addEventListener('click',()=>setDraw('off'));
+{
+ const mc=map.getContainer();let down=false;
+ const ptOf=e=>{const ll=map.mouseEventToLatLng(e);return [+ll.lat.toFixed(6),+ll.lng.toFixed(6)]};
+ mc.addEventListener('pointerdown',e=>{
+  if(dmode!=='free'||e.target.closest('.leaflet-control')||e.button>0)return;
+  down=true;try{mc.setPointerCapture(e.pointerId)}catch(_){}
+  hist.push(route.slice());route=[...route,ptOf(e)];drawRoute();e.preventDefault();
+ });
+ mc.addEventListener('pointermove',e=>{
+  if(!down)return;
+  const last=route[route.length-1],p=map.mouseEventToContainerPoint(e);
+  if(map.latLngToContainerPoint(last).distanceTo(p)<5)return;
+  route.push(ptOf(e));if(rline){rline.setLatLngs(route);casing.setLatLngs(route)}else drawRoute();
+ });
+ const up=()=>{if(!down)return;down=false;route=thin(route);saveRoute();drawRoute();analyze()};
+ mc.addEventListener('pointerup',up);mc.addEventListener('pointercancel',up);
+}
+function hav(a,b){const R=6371000,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t;
+ const h=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function thin(pts){if(pts.length<3)return pts;const o=[pts[0]];for(let i=1;i<pts.length-1;i++)if(hav(o[o.length-1],pts[i])>=8)o.push(pts[i]);o.push(pts[pts.length-1]);return o}
+$('rUndo').addEventListener('click',()=>{if(!hist.length)return;route=hist.pop();saveRoute();drawRoute();analyze()});
+$('rClear').addEventListener('click',()=>{if(route.length)setRoute([])});
+$('rExport').addEventListener('click',()=>{
+ if(route.length<2)return;
+ const gpx=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Wasatch avalanche terrain map" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>Planned route</name><trkseg>\n${route.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"></trkpt>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));
+ a.download='planned-route.gpx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+});
+$('rImportBtn').addEventListener('click',()=>$('rImport').click());
+$('rImport').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const doc=new DOMParser().parseFromString(await f.text(),'application/xml');
+  let pts=[...doc.getElementsByTagName('trkpt')];if(!pts.length)pts=[...doc.getElementsByTagName('rtept')];
+  const r=pts.map(p=>[+p.getAttribute('lat'),+p.getAttribute('lon')]).filter(p=>isFinite(p[0])&&isFinite(p[1]));
+  if(r.length<2)throw 0;
+  setRoute(thin(r));map.fitBounds(L.latLngBounds(r),{padding:[30,30]});
+ }catch(_){ $('rStats').textContent='That file has no track or route points the page can read.' }
+ e.target.value='';
+});
+
+const fmtFt=m=>Math.round(m/FT).toLocaleString()+' ft';
+const fmtDist=m=>m<160?Math.round(m/FT/10)*10+' ft':(m/1609.34).toFixed(m<1609?2:1)+' mi';
+async function analyze(){
+ const id=++anaId;stretchLayer.clearLayers();
+ if(route.length<2){hazLayer.clearLayers();items=[];stretches=[];prof=null;$('rStats').textContent=route.length?'Add more of the route to see the check.':'';$('rList').innerHTML='';$('prof').hidden=true;return}
+ let total=0;const segs=[];for(let i=1;i<route.length;i++){const d=hav(route[i-1],route[i]);segs.push(d);total+=d}
+ const step=Math.max(15,total/3000),S=[];let cum=0;
+ for(let i=1;i<route.length;i++){
+  const a=route[i-1],b=route[i],d=segs[i-1],n=Math.max(1,Math.ceil(d/step));
+  for(let k=0;k<n;k++){const f=k/n;S.push({lat:a[0]+(b[0]-a[0])*f,lng:a[1]+(b[1]-a[1])*f,dist:cum+d*f})}
+  cum+=d;
+ }
+ const lp=route[route.length-1];S.push({lat:lp[0],lng:lp[1],dist:total});
+ $('rStats').textContent='Checking route…';
+ let T;try{T=await Promise.all(S.map(p=>demAt(p.lat,p.lng)))}catch(_){if(id===anaId)$('rStats').textContent='Could not load elevation along part of the route.';return}
+ if(id!==anaId)return;
+ S.forEach((p,i)=>Object.assign(p,T[i]));
+ const sm=S.map((p,i)=>{let s=0,c=0;for(let j=Math.max(0,i-2);j<=Math.min(S.length-1,i+2);j++){s+=S[j].e;c++}return s/c});
+ let gain=0,loss=0;for(let i=1;i<sm.length;i++){const d=sm[i]-sm[i-1];d>0?gain+=d:loss-=d}
+ const hi=Math.max(...S.map(p=>p.e)),maxS=Math.max(...S.map(p=>p.s));
+ // group steep samples into stretches, bridging gaps of up to 2 samples
+ stretches=[];let cur=null,gap=0;
+ S.forEach((p,i)=>{
+  if(p.s>=minSlope){if(cur&&gap<=2){cur.to=i}else{if(cur)stretches.push(cur);cur={from:i,to:i}}gap=0}
+  else if(cur){gap++;if(gap>2){stretches.push(cur);cur=null;gap=0}}
+ });
+ if(cur)stretches.push(cur);
+ stretches=stretches.filter(s=>s.to>s.from).map(s=>{
+  const pts=S.slice(s.from,s.to+1),steep=pts.filter(p=>p.s>=minSlope),top=steep.reduce((m,p)=>p.s>m.s?p:m,steep[0]);
+  const cnt=new Array(8).fill(0);steep.forEach(p=>cnt[p.a]++);const asp=cnt.indexOf(Math.max(...cnt));
+  const worst=Math.max(...steep.map(p=>st.danger[p.b][p.a]));
+  const probs=st.problems.filter(pr=>steep.some(p=>pr.rose[p.b][p.a])).map(pr=>pr.type);
+  const pi=mode==='danger'?-1:+mode.slice(1),hitP=pi>=0&&steep.some(p=>st.problems[pi].rose[p.b][p.a]);
+  return {...s,pts,len:pts[pts.length-1].dist-pts[0].dist,start:pts[0].dist,maxS:top.s,asp,band:top.b,worst,probs,col:pi<0?LEVELS[worst].c:(hitP?pcol(pi):'#8a949b')};
+ });
+ let hz=null;
+ if(showHaz){
+  $('rStats').textContent='Tracing avalanche paths near the route…';
+  await new Promise(r=>setTimeout(r,30));
+  if(id!==anaId)return;
+  try{hz=await hazardScan(S,id)}catch(e){hz=null}
+  if(id!==anaId)return;
+ }
+ hazLayer.clearLayers();
+ // per-sample hazard flags
+ const onAt=new Int32Array(S.length).fill(-1);stretches.forEach((s,k)=>{for(let i=s.from;i<=s.to;i++)onAt[i]=k});
+ const tag=hz?hz.tag:new Array(S.length).fill(null);
+ const flagged=S.map((p,i)=>onAt[i]>=0||!!tag[i]);
+ // merge flagged samples into sections, bridging gaps shorter than about 80 m
+ const gapMax=Math.max(2,Math.round(80/step));
+ const secs=[];let sc=null,gp=0;
+ flagged.forEach((f,i)=>{
+  if(f){if(sc&&gp<=gapMax)sc.to=i;else{if(sc)secs.push(sc);sc={from:i,to:i}}gp=0}
+  else if(sc){gp++;if(gp>gapMax){secs.push(sc);sc=null;gp=0}}
+ });
+ if(sc)secs.push(sc);
+ items=secs.map(sec=>{
+  const it={from:sec.from,to:sec.to,pts:S.slice(sec.from,sec.to+1),start:S[sec.from].dist,len:Math.max(15,S[sec.to].dist-S[sec.from].dist),worst:0,probs:new Set(),lines:[],arrows:[],traps:[],srcs:[]};
+  const addSector=(b,a)=>{it.worst=Math.max(it.worst,st.danger[b][a]);st.problems.forEach(p=>{if(p.rose[b][a])it.probs.add(p.type)})};
+  // on steep terrain
+  const ons=[...new Set(it.pts.map((_,j)=>onAt[sec.from+j]).filter(k=>k>=0))].map(k=>stretches[k]);
+  if(ons.length){
+   const top=ons.reduce((m,s)=>s.maxS>m.maxS?s:m,ons[0]),len=ons.reduce((t,s)=>t+s.len,0);
+   it.lines.push(`<b>On steep terrain</b> for ${fmtDist(len)}: up to ${top.maxS}°, faces ${ASP[top.asp]}, ${BANDS[top.band]}`);
+   ons.forEach(s=>s.pts.filter(p=>p.s>=minSlope).forEach(p=>addSector(p.b,p.a)));it.on=true;
+  }
+  const tg=[];for(let i=sec.from;i<=sec.to;i++)if(tag[i])tg.push([i,tag[i]]);
+  // alongside start zones
+  const bs=tg.filter(x=>x[1].type==='beside');
+  if(bs.length){
+   const best=bs.reduce((m,x)=>hz.info(x[1].s).slope>hz.info(m[1].s).slope?x:m,bs[0]),inf=hz.info(best[1].s);
+   it.lines.push(`<b>Alongside a start zone</b> for ${fmtDist(bs.length*step)}: ${inf.slope}° slope facing ${ASP[inf.asp]}, ${BANDS[inf.band]}`);
+   bs.forEach(x=>{const f=hz.info(x[1].s);addSector(f.band,f.asp)});it.beside=true;
+   // dotted line for each run of beside samples
+   let run=[];bs.forEach((x,j)=>{if(j&&x[0]!==bs[j-1][0]+1){if(run.length>1)it.arrows.push({beside:run});run=[]}run.push([S[x[0]].lat,S[x[0]].lng])});if(run.length>1)it.arrows.push({beside:run});
+  }
+  // below avalanche paths
+  const us=tg.filter(x=>x[1].type==='under');
+  if(us.length){
+   const srcs=[];
+   us.sort((a,b)=>(hz.info(b[1].s).elev-S[b[0]].e)-(hz.info(a[1].s).elev-S[a[0]].e)).forEach(x=>{
+    const f=hz.info(x[1].s);if(srcs.length<3&&!srcs.some(o=>hav(o.f.ll,f.ll)<250))srcs.push({x,f});
+   });
+   const main=srcs[0];
+   const others=srcs.length>1?` and ${srcs.length-1} more path${srcs.length>2?'s':''}`:'';
+   it.lines.push(`<b>Below an avalanche path</b> for ${fmtDist(us.length*step)}: from a ${main.f.slope}° ${ASP[main.f.asp]} slope at ${fmtFt(main.f.elev)}, about ${fmtFt(Math.max(0,main.f.elev-S[main.x[0]].e))} above you${others}`);
+   us.forEach(x=>{const f=hz.info(x[1].s);addSector(f.band,f.asp)});
+   srcs.forEach(o=>{it.arrows.push({arrow:hz.arrow(o.x[1].s,o.x[1].cross,[S[o.x[0]].lat,S[o.x[0]].lng])});it.srcs.push(o.f.ll)});
+   const traps=us.filter(x=>x[1].trap);
+   if(traps.length){
+    const kinds=[...new Set(traps.map(x=>x[1].trap))].map(t=>t==='gully'?'gully or creek bed':'base of cliffs');
+    it.lines.push(`<b style="color:${HZC.trap}">Terrain trap:</b> ${kinds.join(', ')}`);
+    it.traps.push(S[traps[Math.floor(traps.length/2)][0]]);
+   }
+   it.under=true;
+  }
+  it.probs=[...it.probs];
+  it.type=it.traps.length?'trap':it.under?'under':it.on?'on':'beside';
+  return it;
+ });
+ items.forEach((it,k)=>{it.letter=letterOf(k);it.k=k});
+ stretches.forEach(s=>{
+  L.polyline(s.pts.map(p=>[p.lat,p.lng]),{color:'#17222b',weight:9,opacity:.85}).addTo(stretchLayer);
+  L.polyline(s.pts.map(p=>[p.lat,p.lng]),{color:s.col,weight:5.5,opacity:1}).addTo(stretchLayer)
+   .on('click',ev=>{L.DomEvent.stop(ev);const it=items.find(i=>s.from>=i.from&&s.from<=i.to);if(it)showItem(it.k)});
+ });
+ if(hz&&hz.img)L.imageOverlay(hz.img,hz.bounds,{pane:'runout',opacity:1,interactive:false}).addTo(hazLayer);
+ items.forEach(it=>{
+  it.arrows.forEach(a=>{
+   if(a.beside){L.polyline(a.beside,{color:HZC.beside,weight:5,opacity:.95,dashArray:'2 7',lineCap:'round',interactive:false}).addTo(hazLayer);return}
+   const ar=a.arrow;if(ar.length<2)return;
+   L.polyline(ar,{color:'#fff',weight:6,opacity:.8,interactive:false}).addTo(hazLayer);
+   L.polyline(ar,{color:HZC.under,weight:3.5,opacity:1,interactive:false}).addTo(hazLayer);
+   const p=ar[ar.length-2],q=ar[ar.length-1];
+   const deg=Math.atan2((q[1]-p[1])*Math.cos(q[0]*Math.PI/180),q[0]-p[0])*180/Math.PI;
+   L.marker(q,{interactive:false,icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
+    html:`<svg width="18" height="18" viewBox="-9 -9 18 18" style="transform:rotate(${deg.toFixed(0)}deg)"><path d="M0,-8 L6,6 L0,3 L-6,6Z" fill="${HZC.under}" stroke="#fff" stroke-width="1.2"/></svg>`})}).addTo(hazLayer);
+  });
+  it.traps.forEach(p=>L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',iconSize:[24,22],iconAnchor:[12,20],
+   html:`<svg width="24" height="22" viewBox="0 0 24 22"><path d="M12,1 L23,21 L1,21Z" fill="#fff" stroke="${HZC.trap}" stroke-width="2.4" stroke-linejoin="round"/><text x="12" y="18.5" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="12" fill="${HZC.trap}">!</text></svg>`})})
+   .addTo(hazLayer).on('click',()=>showItem(it.k)));
+  const p=it.pts[0];
+  L.marker([p.lat,p.lng],{zIndexOffset:500,icon:L.divIcon({className:'hzb',iconSize:[26,26],iconAnchor:[13,13],html:`<span style="border-color:${HZC[it.type]}">${it.letter}</span>`})})
+   .addTo(hazLayer).on('click',()=>showItem(it.k));
+ });
+ const steepLen=stretches.reduce((t,s)=>t+s.len,0),nTrap=items.filter(i=>i.traps.length).length,nUnder=items.filter(i=>i.under).length;
+ $('rStats').innerHTML=`<b>${fmtDist(total)}</b> · <b>+${fmtFt(gain)}</b> / −${fmtFt(loss)} · high point ${fmtFt(hi)} · steepest ${maxS}°<br>`+
+  (items.length?`<b>${items.length} hazard section${items.length>1?'s':''}</b>`+
+   (steepLen?` · ${fmtDist(steepLen)} on ${minSlope}°+ terrain`:'')+
+   (nUnder?` · ${nUnder} below avalanche paths`:'')+
+   (nTrap?` · <span style="color:${HZC.trap}">${nTrap} with terrain traps</span>`:'')
+   :`No ${minSlope}°+ terrain on, beside or above the line${showHaz?'':' (path tracing is off)'}.`)+
+  (hz&&hz.coarse?`<br><span class="sub">Long route: paths traced on coarser elevation data, so small features are less reliable.</span>`:'')+
+  (showHaz&&!hz?`<br><span class="sub">Could not trace avalanche paths for this area.</span>`:'');
+ $('rList').innerHTML=items.map(it=>`<button class="stretch" data-k="${it.k}"><span class="hzl" style="border-color:${HZC[it.type]}">${it.letter}</span><span>${itemText(it)}</span></button>`).join('');
+ prof={S,total};$('prof').hidden=false;drawProfile();
+ if(typeof drawAtes==='function')drawAtes();
+}
+function letterOf(k){let s='';k++;while(k>0){k--;s=String.fromCharCode(65+k%26)+s;k=Math.floor(k/26)}return s}
+function itemText(it){
+ const a=(it.start/1609.34).toFixed(1),b=((it.start+it.len)/1609.34).toFixed(1);
+ return `<b>${it.letter} · mile ${a===b?a:a+' to '+b}</b><br>${it.lines.join('<br>')}<br>Rating ${LEVELS[it.worst].n}${it.probs.length?' · '+it.probs.map(esc).join(', '):''}`;
+}
+function showItem(k){
+ const it=items[k];if(!it)return;
+ const ll=it.pts.map(p=>[p.lat,p.lng]).concat(it.srcs);
+ map.fitBounds(L.latLngBounds(ll),{padding:[60,60],maxZoom:16});
+ const m=it.pts[Math.floor(it.pts.length/2)];
+ L.popup({maxWidth:300}).setLatLng([m.lat,m.lng]).setContent(itemText(it)).openOn(map);
+}
+$('rList').addEventListener('click',e=>{const b=e.target.closest('.stretch');if(b)showItem(+b.dataset.k)});
+// ---------- avalanche paths and terrain traps near the route ----------
+const ALPHA=20; // degrees: debris is assumed to stop once the angle back up to the start zone falls below this
+const lon2t=(lng,z)=>(lng+180)/360*2**z;
+const lat2t=(lat,z)=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z};
+async function hazardScan(S,id){
+ let la0=Infinity,la1=-Infinity,ln0=Infinity,ln1=-Infinity;
+ S.forEach(p=>{la0=Math.min(la0,p.lat);la1=Math.max(la1,p.lat);ln0=Math.min(ln0,p.lng);ln1=Math.max(ln1,p.lng)});
+ const mlat=(la0+la1)/2,buf=1200,dLa=buf/111320,dLn=buf/(111320*Math.cos(mlat*Math.PI/180));
+ la0-=dLa;la1+=dLa;ln0-=dLn;ln1+=dLn;
+ let z,tx0,tx1,ty0,ty1;
+ for(z=13;z>=11;z--){tx0=Math.floor(lon2t(ln0,z));tx1=Math.floor(lon2t(ln1,z));ty0=Math.floor(lat2t(la1,z));ty1=Math.floor(lat2t(la0,z));if((tx1-tx0+1)*(ty1-ty0+1)<=25)break}
+ if(z<11)return null;
+ const tiles=[];for(let ty=ty0;ty<=ty1;ty++)for(let tx=tx0;tx<=tx1;tx++)tiles.push([tx,ty]);
+ const D=await Promise.all(tiles.map(([x,y])=>loadDem(z,x,y)));
+ if(id!==anaId)return null;
+ const W=(tx1-tx0+1)*256,H=(ty1-ty0+1)*256,N=W*H,E=new Float32Array(N);
+ tiles.forEach(([tx,ty],k)=>{const ox=(tx-tx0)*256,oy=(ty-ty0)*256,e=D[k].elev;for(let r=0;r<256;r++)E.set(e.subarray(r*256,r*256+256),(oy+r)*W+ox)});
+ const cell=156543.03392*Math.cos(mlat*Math.PI/180)/2**z;
+ const Sl=new Uint8Array(N),As=new Uint8Array(N),Bd=new Uint8Array(N);
+ const ix=(r,c)=>(r<0?0:r>=H?H-1:r)*W+(c<0?0:c>=W?W-1:c);
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+  const a=E[ix(r-1,c-1)],b=E[ix(r-1,c)],cc=E[ix(r-1,c+1)],dd=E[ix(r,c-1)],f=E[ix(r,c+1)],g=E[ix(r+1,c-1)],h=E[ix(r+1,c)],ii=E[ix(r+1,c+1)];
+  const dzdx=((cc+2*f+ii)-(a+2*dd+g))/(8*cell),dzdy=((g+2*h+ii)-(a+2*b+cc))/(8*cell),i=r*W+c;
+  Sl[i]=Math.round(Math.atan(Math.hypot(dzdx,dzdy))*180/Math.PI);
+  let brg=Math.atan2(-dzdx,dzdy)*180/Math.PI;if(brg<0)brg+=360;As[i]=Math.round(brg/45)%8;
+  Bd[i]=E[i]>=B_HIGH?0:E[i]>=B_LOW?1:2;
+ }
+ // steepest-descent neighbour for every cell
+ const DR=[-1,-1,-1,0,0,1,1,1],DC=[-1,0,1,-1,1,-1,0,1],DL=[1.4142,1,1.4142,1,1,1.4142,1,1.4142];
+ const down=new Int32Array(N).fill(-1),dlen=new Float32Array(N);
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){
+  const i=r*W+c;let best=0,bj=-1,bl=0;
+  for(let k=0;k<8;k++){const nr=r+DR[k],nc=c+DC[k];if(nr<0||nc<0||nr>=H||nc>=W)continue;const j=nr*W+nc,dr=(E[i]-E[j])/DL[k];if(dr>best){best=dr;bj=j;bl=DL[k]}}
+  down[i]=bj;dlen[i]=bl*cell;
+ }
+ // flow accumulation marks drainages (gullies, creek beds)
+ const ord=new Uint32Array(N);for(let i=0;i<N;i++)ord[i]=i;ord.sort((a,b)=>E[b]-E[a]);
+ const acc=new Float32Array(N).fill(1);for(let k=0;k<N;k++){const i=ord[k],d=down[i];if(d>=0)acc[d]+=acc[i]}
+ const chMin=8000/(cell*cell);
+ // start zones that match the forecast view
+ const pi=mode==='danger'?-1:+mode.slice(1),lvl=Math.max(1,minLevel),start=new Uint8Array(N);
+ for(let i=0;i<N;i++){if(Sl[i]<minSlope||Sl[i]>60)continue;const b=Bd[i],a=As[i];if(pi<0?st.danger[b][a]>=lvl:st.problems[pi].rose[b][a])start[i]=1}
+ // trace each start cell downhill until the alpha angle is reached
+ const src=new Int32Array(N).fill(-1),top=new Float32Array(N).fill(-1e9),tanA=Math.tan(ALPHA*Math.PI/180);
+ for(let s=0;s<N;s++){
+  if(!start[s])continue;let cur=s,dist=0,n=0;const es=E[s];
+  while(n++<900){const d=down[cur];if(d<0)break;dist+=dlen[cur];cur=d;if(es-E[cur]<dist*tanA)break;if(!start[cur]&&es>top[cur]){top[cur]=es;src[cur]=s}}
+ }
+ const toLL=i=>{const r=(i/W)|0,c=i%W,ll=map.unproject(L.point(tx0*256+c+.5,ty0*256+r+.5),z);return [ll.lat,ll.lng]};
+ const toIdx=(lat,lng)=>{const c=Math.floor(lon2t(lng,z)*256-tx0*256),r=Math.floor(lat2t(lat,z)*256-ty0*256);return c<0||r<0||c>=W||r>=H?-1:r*W+c};
+ const near=(i,rad,fn)=>{const r0=(i/W)|0,c0=i%W;let best=-1,bd=1e9;for(let dr=-rad;dr<=rad;dr++)for(let dc=-rad;dc<=rad;dc++){const r=r0+dr,c=c0+dc;if(r<0||c<0||r>=H||c>=W)continue;const j=r*W+c;if(fn(j)){const d=dr*dr+dc*dc;if(d<bd){bd=d;best=j}}}return best};
+ const cliffBase=x=>{if(Sl[x]>=40)return false;const r0=(x/W)|0,c0=x%W;for(let k=0;k<8;k++){const r=r0+DR[k],c=c0+DC[k];if(r<0||c<0||r>=H||c>=W)continue;const j=r*W+c;if(Sl[j]>=50&&E[j]>E[x]+cell*.8)return true}return false};
+ const inSt=new Uint8Array(S.length);stretches.forEach(s=>{for(let k=s.from;k<=s.to;k++)inSt[k]=1});
+ const rad=Math.max(1,Math.round(25/cell));
+ const tag=S.map((p,k)=>{
+  const i=toIdx(p.lat,p.lng);if(i<0||inSt[k])return null;
+  const sb=near(i,rad,j=>start[j]);if(sb>=0)return {type:'beside',s:sb};
+  const ru=near(i,1,j=>src[j]>=0);
+  if(ru>=0){
+   const tg=near(i,1,x=>src[x]>=0&&acc[x]>=chMin)>=0?'gully':(near(i,1,x=>src[x]>=0&&cliffBase(x))>=0?'cliff':null);
+   return {type:'under',s:src[ru],cross:ru,trap:tg};
+  }
+  return null;
+ });
+ const info=s=>({ll:toLL(s),slope:Sl[s],asp:As[s],band:Bd[s],elev:E[s]});
+ const arrow=(s,goal,end)=>{const out=[];let cur=s,n=0;while(n++<900&&cur>=0){if(n%2===1||cur===goal)out.push(toLL(cur));if(cur===goal)break;cur=down[cur]}out.push(end);return out};
+ // paint run-out zones as a light overlay
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const cx=cv.getContext('2d'),im=cx.createImageData(W,H),px=im.data;
+ for(let i=0;i<N;i++){if(src[i]<0)continue;const ch=acc[i]>=chMin;px[i*4]=ch?190:214;px[i*4+1]=ch?140:170;px[i*4+2]=ch?60:96;px[i*4+3]=ch?130:95}
+ cx.putImageData(im,0,0);
+ const nw=map.unproject(L.point(tx0*256,ty0*256),z),se=map.unproject(L.point((tx1+1)*256,(ty1+1)*256),z);
+ return {tag,info,arrow,img:cv.toDataURL(),bounds:L.latLngBounds(nw,se),coarse:z<13};
+}
+function drawProfile(){
+ const svg=$('profSvg');if(!prof||$('prof').hidden)return;
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const {S,total}=prof,es=S.map(p=>p.e/FT),lo=Math.min(...es),hi=Math.max(...es),pad=Math.max(50,(hi-lo)*.08);
+ const L0=44,R0=6,T0=8,B0=20,x=d=>L0+(W-L0-R0)*d/(total||1),y=f=>T0+(H-T0-B0)*(1-(f-(lo-pad))/((hi+pad)-(lo-pad)));
+ const line=S.map((p,i)=>`${x(p.dist).toFixed(1)},${y(es[i]).toFixed(1)}`).join(' L');
+ let s=`<path d="M${x(0)},${H-B0} L${line} L${x(total)},${H-B0}Z" fill="rgba(23,34,43,.08)"/><path d="M${line}" fill="none" stroke="#17222b" stroke-width="1.5"/>`;
+ stretches.forEach(t=>{s+=`<path d="M${t.pts.map(p=>`${x(p.dist).toFixed(1)},${y(p.e/FT).toFixed(1)}`).join(' L')}" fill="none" stroke="${t.col}" stroke-width="5" stroke-linecap="round"/>`});
+ s+=`<text x="4" y="${y(hi)+4}">${Math.round(hi).toLocaleString()}</text><text x="4" y="${y(lo)+4}">${Math.round(lo).toLocaleString()}</text>`;
+ s+=`<text x="${L0}" y="${H-4}">0</text><text x="${W-R0}" y="${H-4}" text-anchor="end">${(total/1609.34).toFixed(1)} mi</text>`;
+ svg.innerHTML=s;
+}
+const profRO=new ResizeObserver(drawProfile);profRO.observe($('profSvg'));
+drawRoute();
+
+$('guideLegend').innerHTML=LEVELS.slice(1).map(l=>`<span class="chip" style="background:${l.c}"></span><span>${l.n} danger</span>`).join('')+
+ `<span class="chip" style="background:${LEVELS[0].c}"></span><span>No rating (thin or no snow)</span>`+
+ `<span class="chip" style="background:${PCOL[0]}"></span><span>An avalanche problem's terrain (each problem has its own colour)</span>`;
+$('tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ [...$('tabs').children].forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.tab).hidden=x!==b});
+ $('panel').scrollTop=0;
+});
+
+// ---------- ATES ----------
+const ATESN=['Non-avalanche','Simple','Challenging','Complex','Extreme'];
+const ACHK=['I confirmed what area or route the ATES rating covers.','I traced the approach, descent and return, not just the objective.','I identified where we can avoid exposure or turn around.','I combined the rating with today\u2019s avalanche problem, recent observations and our group\u2019s capability.','We have a usable alternative with boundaries we can identify, and room to stop or change course before committing.','The return still works if conditions worsen during the day.'];
+let ates={cls:'',src:'',checks:[]};
+try{const a=JSON.parse(localStorage.getItem('avyates'));if(a&&Array.isArray(a.checks))ates=a}catch(e){}
+const saveAtes=()=>{try{localStorage.setItem('avyates',JSON.stringify(ates))}catch(e){}};
+function drawAtes(){
+ $('atesCls').value=ates.cls;$('atesSrc').value=ates.src;
+ $('atesChecks').innerHTML=ACHK.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${ates.checks[i]?'checked':''}><span>${t}</span></label>`).join('');
+ const done=ACHK.filter((_,i)=>ates.checks[i]).length;
+ $('atesNote').textContent=`${done} of ${ACHK.length} checked. Unrated terrain, or an uncoloured area on a map, does not mean Class 0.`;
+ const c=ates.cls===''?null:+ates.cls;
+ $('rAtes').innerHTML=c===null?'<span class="sub">ATES rating not set. Add one in the ATES tab.</span>':
+  `<b>ATES ${c} ${ATESN[c]}</b>${ates.src?' · '+esc(ates.src):''} · today's danger ${LEVELS[st.overall].n}${st.problems.length?', '+st.problems.map(p=>esc(p.type)).join(', '):''}${c<=1&&items.length?` <span style="color:${HZC.trap}">· this route check still found ${items.length} hazard section${items.length>1?'s':''}</span>`:''}`;
+}
+$('atesCls').addEventListener('change',e=>{ates.cls=e.target.value;saveAtes();drawAtes()});
+$('atesSrc').addEventListener('change',e=>{ates.src=e.target.value;saveAtes();drawAtes()});
+$('atesChecks').addEventListener('change',e=>{const i=+e.target.dataset.i;ates.checks[i]=e.target.checked;saveAtes();drawAtes()});
+
+// ---------- load today's forecast (forecast.json is written each morning by the GitHub job) ----------
+function applyForecast(j){
+ st={date:j.date,issued:j.issued,overall:j.overall,summary:j.summary,danger:j.danger,
+  problems:(j.problems||[]).map(p=>({type:p.type,like:p.like,size:p.size,note:p.note,rose:p.rose,image:p.image,unsure:p.unsure})),
+  roseImage:j.roseImage,dangerUnsure:j.dangerUnsure,base:FORECAST.issued,auto:true};
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ mode='danger';focus.clear();
+ tap='focus';[...$('tapMode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='focus'));$('focusBox').hidden=false;$('editBox').hidden=true;
+ syncEdit();drawAll();refresh();checkLive();
+}
+async function loadToday(auto){
+ const msg=$('loadMsg');
+ if(location.protocol==='file:'){if(!auto)msg.textContent='This button works on the website (clairemonrobinson.github.io/avy-map), not on a downloaded copy. Use Update by hand here.';return}
+ if(!auto)msg.textContent='Loading today\u2019s forecast\u2026';
+ try{
+  const r=await fetch('forecast.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+  const j=await r.json();
+  const when=new Date(j.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  if(auto&&j.date<st.date){return}
+  if(auto&&j.date===st.date&&st.auto){return}
+  if(auto&&j.date===st.date&&!st.auto&&dirtyToday()){msg.textContent=`Using your edits for ${when}. Tap Load today's forecast to replace them with UAC's.`;return}
+  applyForecast(j);
+  msg.textContent=`Loaded UAC's forecast for ${when}.`+(j.date<localDate()?' UAC hasn\u2019t posted a newer one yet, or the morning update hasn\u2019t run. Check the date before you go.':'');
+ }catch(e){if(!auto)msg.textContent='Could not load today\u2019s forecast. Use Update by hand instead.'}
+}
+function dirtyToday(){try{const s=JSON.parse(localStorage.getItem(KEY));return !!(s&&s.base===FORECAST.issued&&!s.auto)}catch(e){return false}}
+$('loadToday').addEventListener('click',()=>loadToday(false));
+syncEdit();drawAll();checkLive();analyze();drawAtes();loadToday(true);
+}
+</script>
+</body>
+</html>

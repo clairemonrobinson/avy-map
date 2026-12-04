@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-04",
+ "issued": "Issued by Greg Gagne on Friday morning, December 4, 2026",
+ "overall": 2,
+ "summary": "The avalanche danger will rise to MODERATE as accumulating snowfall and moderate to strong winds create sensitive soft slabs of storm snow and wind-blown snow at the upper elevations and on mid-elevation, north-facing slopes. Watch for cracking as signs of instability, especially during any period of heavy snowfall or wind-drifting. All other slopes have a Low danger.",
+ "danger": [[2,2,2,2,2,2,2,2],[2,2,1,1,1,1,1,2],[1,1,1,0,0,0,1,1]],
+ "dangerUnsure": 0,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261204-074736-0.png",
+ "problems": [
+  {"type": "New snow", "like": 1, "size": 1,
+   "note": "At the mid and upper elevations, you can expect to find sensitive soft slabs of storm snow and/or wind-drifted snow, especially during any period of heavy snowfall or moderate/strong winds.",
+   "rose": [[1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0]], "image": null, "unsure": 0},
+  {"type": "Persistent weak layer", "like": 0, "size": 1,
+   "note": "Most likely to be triggered where the snowpack is thinner: steep, rocky, northerly-facing terrain that has been recently wind-loaded.",
+   "rose": [[1,1,1,0,0,0,1,1],[1,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,0]], "image": null, "unsure": 0}
+ ],
+ "source": "https://utahavalanchecenter.org/forecast/salt-lake",
+ "fetched": "2026-12-04T18:45:00Z"
+}
