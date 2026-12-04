@@ -59,6 +59,13 @@ textarea{width:100%;min-height:60px;resize:vertical}
 .compass{width:64px;height:64px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .leaflet-popup-content{font:14px/1.45 Barlow,sans-serif}
 .pdetail{font-size:14px;margin-top:8px}
+#alpList label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:14.5px;color:var(--ink)}
+#alpList input{width:20px;height:20px;margin-top:2px;flex:none}
+#alpList .k{font:700 17px "Barlow Condensed",sans-serif;width:16px;flex:none}
+#alpList .auto{font-size:12.5px;color:var(--mute)}
+.alpc{margin-left:auto;font-size:16px;padding:2px 10px;border-radius:12px;background:#eef6ec;color:#1e5e2a}
+.alpc.red{background:#b3261e;color:#fff}
+#alpFlag .flag{margin-top:8px;padding:10px 12px;border-radius:8px;background:#fde7e5;border:1px solid #e0a39c;color:#7a1b14;font-size:14px}
 #uacRose figure{margin:10px 0 0;display:flex;gap:10px;align-items:center}
 #uacRose img{width:110px;height:auto;flex:none;border-radius:6px;background:#f0f0f0}
 #uacRose figcaption{font-size:13px;color:var(--mute)}
@@ -192,6 +199,12 @@ textarea{width:100%;min-height:60px;resize:vertical}
    <svg width="22" height="20" viewBox="0 0 24 22" aria-hidden="true"><path d="M12,1 L23,21 L1,21Z" fill="#fff" stroke="#b3261e" stroke-width="2.4" stroke-linejoin="round"/><text x="12" y="18.5" text-anchor="middle" font-weight="700" font-size="12" fill="#b3261e">!</text></svg><span>Terrain trap inside a path: gully, creek bed or base of cliffs.</span>
   </div>
   <div id="rAtes" class="pdetail"></div>
+  <div id="alp" class="card" style="margin-top:12px">
+   <div class="big" style="font-size:20px"><span>ALPTRUTH</span><span id="alpCount" class="alpc"></span></div>
+   <p class="sub">So, as a double check, we often run through ALPTRUTH before entering avalanche terrain. If we have 3 or more of these factors present, it triggers a red flag in our brain, and pushes us to reconsider whether our travel plan makes sense.</p>
+   <div id="alpList"></div>
+   <div id="alpFlag"></div>
+  </div>
   <div id="rList"></div>
   <details class="pdetail" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Choosing margin for the problem</summary>
    <p>Choose margin that fits the problem. Avoid drifted features for a wind-slab concern. For persistent problems, do not rely on a quiet slope or shallow observation to remove the concern. For wet problems, timing and warming matter, but the whole path and runout still count. Keep cornice and glide exposure out of the route when identified. Greater consequence or uncertainty requires broader terrain margins.</p>
@@ -256,6 +269,10 @@ textarea{width:100%;min-height:60px;resize:vertical}
 
   <h3>Choosing margin for the problem</h3>
   <p>Choose margin that fits the problem. Avoid drifted features for a wind-slab concern. For persistent problems, do not rely on a quiet slope or shallow observation to remove the concern. For wet problems, timing and warming matter, but the whole path and runout still count. Keep cornice and glide exposure out of the route when identified. Greater consequence or uncertainty requires broader terrain margins.</p>
+
+  <h3>ALPTRUTH</h3>
+  <p>So, as a double check, we often run through ALPTRUTH before entering avalanche terrain. If we have 3 or more of these factors present, it triggers a red flag in our brain, and pushes us to reconsider whether our travel plan makes sense.</p>
+  <p>The checklist sits under your route check. The map pre-ticks the factors it can see: Rating from today's forecast, and Path and Terrain traps from your route check. You tick the rest from the forecast and what you see in the field. Untick anything that doesn't apply.</p>
 
   <h3>Keeping it current</h3>
   <p>The map does not download the rose itself. UAC's data feed needs an API key, so you match the rose by hand. It takes about a minute. Do it each morning before you head out:</p>
@@ -732,7 +749,7 @@ const fmtFt=m=>Math.round(m/FT).toLocaleString()+' ft';
 const fmtDist=m=>m<160?Math.round(m/FT/10)*10+' ft':(m/1609.34).toFixed(m<1609?2:1)+' mi';
 async function analyze(){
  const id=++anaId;stretchLayer.clearLayers();
- if(route.length<2){hazLayer.clearLayers();items=[];stretches=[];prof=null;$('rStats').textContent=route.length?'Add more of the route to see the check.':'';$('rList').innerHTML='';$('prof').hidden=true;return}
+ if(route.length<2){hazLayer.clearLayers();items=[];stretches=[];if(typeof drawAlp==='function')drawAlp();prof=null;$('rStats').textContent=route.length?'Add more of the route to see the check.':'';$('rList').innerHTML='';$('prof').hidden=true;return}
  let total=0;const segs=[];for(let i=1;i<route.length;i++){const d=hav(route[i-1],route[i]);segs.push(d);total+=d}
  const step=Math.max(15,total/3000),S=[];let cum=0;
  for(let i=1;i<route.length;i++){
@@ -865,6 +882,7 @@ async function analyze(){
  $('rList').innerHTML=items.map(it=>`<button class="stretch" data-k="${it.k}"><span class="hzl" style="border-color:${HZC[it.type]}">${it.letter}</span><span>${itemText(it)}</span></button>`).join('');
  prof={S,total};$('prof').hidden=false;drawProfile();
  if(typeof drawAtes==='function')drawAtes();
+ if(typeof drawAlp==='function')drawAlp();
 }
 function letterOf(k){let s='';k++;while(k>0){k--;s=String.fromCharCode(65+k%26)+s;k=Math.floor(k/26)}return s}
 function itemText(it){
@@ -1004,7 +1022,7 @@ function applyForecast(j){
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
  mode='danger';focus.clear();
  tap='focus';[...$('tapMode').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='focus'));$('focusBox').hidden=false;$('editBox').hidden=true;
- syncEdit();drawAll();refresh();checkLive();
+ syncEdit();drawAll();refresh();checkLive();drawAlp();
 }
 async function loadToday(auto){
  const msg=$('loadMsg');
@@ -1023,7 +1041,40 @@ async function loadToday(auto){
 }
 function dirtyToday(){try{const s=JSON.parse(localStorage.getItem(KEY));return !!(s&&s.base===FORECAST.issued&&!s.auto)}catch(e){return false}}
 $('loadToday').addEventListener('click',()=>loadToday(false));
-syncEdit();drawAll();checkLive();analyze();drawAtes();loadToday(true);
+
+// ---------- ALPTRUTH ----------
+const ALP=[
+ ['A','Avalanches','Recent avalanches in the last 48 hours'],
+ ['L','Loading','Loading by wind, snow or rain in the last 48 hours'],
+ ['P','Path','An obvious avalanche path'],
+ ['T','Terrain traps','Gullies, creek beds, cliffs or trees below'],
+ ['R','Rating','Considerable or higher danger rating'],
+ ['U','Unstable snow','Collapsing, cracking or whumpfing'],
+ ['T','Thaw instability','Rapid warming, rain or wet snow']];
+let alp={date:'',set:{}};
+try{const a=JSON.parse(localStorage.getItem('avyalp'));if(a&&a.set)alp=a}catch(e){}
+function alpAuto(){
+ const rated=Math.max(st.overall||0,...(items||[]).map(i=>i.worst||0));
+ return {
+  2:{on:items.some(i=>i.under||i.on),why:items.some(i=>i.under||i.on)?'route check found steep terrain or a path above you':''},
+  3:{on:items.some(i=>i.traps&&i.traps.length),why:items.some(i=>i.traps&&i.traps.length)?'route check found a terrain trap':''},
+  4:{on:rated>=3,why:`today's highest rating is ${LEVELS[rated].n}`},
+ };
+}
+function drawAlp(){
+ if(alp.date!==st.date)alp={date:st.date,set:{}};
+ const auto=alpAuto();
+ let n=0;
+ $('alpList').innerHTML=ALP.map(([k,name,desc],i)=>{
+  const a=auto[i],on=i in alp.set?alp.set[i]:!!(a&&a.on);if(on)n++;
+  const note=a&&a.why?` <span class="auto">(${i in alp.set?'you set this':'from the map'}: ${a.why})</span>`:'';
+  return `<label><input type="checkbox" data-i="${i}" ${on?'checked':''}><span class="k">${k}</span><span><b>${name}</b>: ${desc}${note}</span></label>`;
+ }).join('');
+ const c=$('alpCount');c.textContent=`${n} of 7`;c.className='alpc'+(n>=3?' red':'');
+ $('alpFlag').innerHTML=n>=3?`<div class="flag"><b>Red flag: ${n} factors present.</b> Reconsider whether this travel plan makes sense. Look for lower-angle terrain, routes without terrain traps or paths overhead, or another day.</div>`:'';
+}
+$('alpList').addEventListener('change',e=>{const i=+e.target.dataset.i;alp.date=st.date;alp.set[i]=e.target.checked;try{localStorage.setItem('avyalp',JSON.stringify(alp))}catch(_){}drawAlp()});
+syncEdit();drawAll();checkLive();analyze();drawAtes();drawAlp();loadToday(true);
 }
 </script>
 </body>
