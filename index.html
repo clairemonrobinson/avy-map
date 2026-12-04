@@ -186,6 +186,7 @@ textarea{width:100%;min-height:60px;resize:vertical}
    <button class="btn" id="rUndo">Undo</button>
    <button class="btn" id="rClear">Clear</button>
    <button class="btn" id="rExport">Export GPX</button>
+   <button class="btn" id="rKml">Export for Google Earth</button>
    <button class="btn" id="rImportBtn">Import GPX</button>
    <input type="file" id="rImport" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
   </div>
@@ -254,7 +255,7 @@ textarea{width:100%;min-height:60px;resize:vertical}
    <li><b>Tap points</b>: tap to drop points one at a time. Panning and zooming still work.</li>
    <li><b>Done</b>, in the panel or on the black pill at the top of the map, returns to normal map use.</li>
   </ol>
-  <p>The check lists distance, gain, high point and steepest slope, then every stretch steeper than your cutoff with where it starts, its length, angle, aspect, elevation band, rating and problems. Tap a stretch to zoom to it. Undo, Clear, Export GPX and Import GPX (from CalTopo, Gaia or a watch) are under the route buttons. The route is saved in this browser.</p>
+  <p>The check lists distance, gain, high point and steepest slope, then every stretch steeper than your cutoff with where it starts, its length, angle, aspect, elevation band, rating and problems. Tap a stretch to zoom to it. Undo, Clear, Export GPX and Import GPX (from CalTopo, Gaia or a watch) are under the route buttons. <b>Export for Google Earth</b> saves a KML file with the route, steep stretches, lettered hazard sections, avalanche paths and terrain traps. Open it in Google Earth Pro (File, then Open) or Google Earth on the web (Projects, then New project, then Import KML file from computer) to fly the line in 3D. The route is saved in this browser.</p>
 
   <h3>Hazards along your route</h3>
   <p>Once a route is drawn, the page looks at the terrain around it (about 1.2 km on each side). Hazards that sit close together are grouped into one lettered section, in order along the route, and each section lists what it contains:</p>
@@ -1074,6 +1075,58 @@ function drawAlp(){
  $('alpFlag').innerHTML=n>=3?`<div class="flag"><b>Red flag: ${n} factors present.</b> Reconsider whether this travel plan makes sense. Look for lower-angle terrain, routes without terrain traps or paths overhead, or another day.</div>`:'';
 }
 $('alpList').addEventListener('change',e=>{const i=+e.target.dataset.i;alp.date=st.date;alp.set[i]=e.target.checked;try{localStorage.setItem('avyalp',JSON.stringify(alp))}catch(_){}drawAlp()});
+
+// ---------- Google Earth (KML) export ----------
+const kx=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const kcol=(hex,a='ff')=>{const h=hex.replace('#','');return a+h.slice(4,6)+h.slice(2,4)+h.slice(0,2)}; // KML uses aabbggrr
+const kco=pts=>pts.map(p=>`${(+p[1]).toFixed(6)},${(+p[0]).toFixed(6)},0`).join(' ');
+function downloadFile(name,text,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+$('rKml').addEventListener('click',()=>{
+ if(route.length<2){$('rStats').textContent='Draw or import a route first, then export it for Google Earth.';return}
+ const day=st.date||localDate(),styles=[],marks=[];
+ styles.push(`<Style id="route"><LineStyle><color>${kcol('#17222b')}</color><width>4</width></LineStyle></Style>`);
+ LEVELS.forEach((l,i)=>styles.push(`<Style id="steep${i}"><LineStyle><color>${kcol(l.c)}</color><width>7</width></LineStyle></Style>`));
+ styles.push(`<Style id="path"><LineStyle><color>${kcol('#c47f17')}</color><width>3</width></LineStyle></Style>`);
+ styles.push(`<Style id="beside"><LineStyle><color>${kcol('#6b4fa0')}</color><width>5</width></LineStyle></Style>`);
+ const pin=(id,color,scale=1.1)=>`<Style id="${id}"><IconStyle><color>${kcol(color)}</color><scale>${scale}</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>1</scale></LabelStyle></Style>`;
+ styles.push(pin('start','#2e7d32'),pin('end','#17222b'),pin('trap','#b3261e',1.2));
+ Object.entries(HZC).forEach(([k,c])=>styles.push(pin('hz_'+k,c)));
+ const plain=h=>h.replace(/<br\s*\/?>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+ // route line
+ const desc=plain($('rStats').innerHTML);
+ marks.push(`<Placemark><name>Planned route</name><description>${kx(desc)}</description><styleUrl>#route</styleUrl><LineString><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><coordinates>${kco(route)}</coordinates></LineString></Placemark>`);
+ marks.push(`<Placemark><name>Start</name><styleUrl>#start</styleUrl><Point><coordinates>${kco([route[0]])}</coordinates></Point></Placemark>`);
+ marks.push(`<Placemark><name>End</name><styleUrl>#end</styleUrl><Point><coordinates>${kco([route[route.length-1]])}</coordinates></Point></Placemark>`);
+ // steep stretches and hazard sections
+ const steep=stretches.map(s=>`<Placemark><name>${kx(LEVELS[s.worst].n)} rated steep terrain, up to ${s.maxS}°</name><styleUrl>#steep${s.worst}</styleUrl><LineString><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><coordinates>${kco(s.pts.map(p=>[p.lat,p.lng]))}</coordinates></LineString></Placemark>`);
+ const hz=[];
+ items.forEach(it=>{
+  const p=it.pts[0];
+  hz.push(`<Placemark><name>${kx(it.letter)}</name><description>${kx(plain(itemText(it)))}</description><styleUrl>#hz_${it.type}</styleUrl><Point><coordinates>${kco([[p.lat,p.lng]])}</coordinates></Point></Placemark>`);
+  it.arrows.forEach(a=>{
+   if(a.beside)hz.push(`<Placemark><name>${kx(it.letter)}: alongside a start zone</name><styleUrl>#beside</styleUrl><LineString><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><coordinates>${kco(a.beside)}</coordinates></LineString></Placemark>`);
+   else if(a.arrow&&a.arrow.length>1)hz.push(`<Placemark><name>${kx(it.letter)}: avalanche path above the route</name><styleUrl>#path</styleUrl><LineString><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><coordinates>${kco(a.arrow)}</coordinates></LineString></Placemark>`);
+  });
+  it.traps.forEach(t=>hz.push(`<Placemark><name>${kx(it.letter)}: terrain trap</name><styleUrl>#trap</styleUrl><Point><coordinates>${kco([[t.lat,t.lng]])}</coordinates></Point></Placemark>`));
+ });
+ const fc=`Forecast ${day}: ${LEVELS[st.overall].n} overall${st.problems.length?'. Problems: '+st.problems.map(p=>p.type).join(', '):''}. ${st.issued||''}`;
+ const kml=`<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>Planned route ${kx(day)}</name>
+<description>${kx(fc+'\nMade with the Wasatch avalanche terrain map. A planning aid only: read the full UAC forecast and check terrain in the field.')}</description>
+${styles.join('\n')}
+<Folder><name>Route</name>${marks.join('\n')}</Folder>
+${steep.length?`<Folder><name>Steep terrain on the route</name>${steep.join('\n')}</Folder>`:''}
+${hz.length?`<Folder><name>Hazard sections</name>${hz.join('\n')}</Folder>`:''}
+</Document>
+</kml>
+`;
+ downloadFile(`planned-route-${day}.kml`,kml,'application/vnd.google-earth.kml+xml');
+});
 syncEdit();drawAll();checkLive();analyze();drawAtes();drawAlp();loadToday(true);
 }
 </script>
