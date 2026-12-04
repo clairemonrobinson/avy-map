@@ -2,9 +2,9 @@ name: Fetch today's avalanche forecast
 
 on:
   schedule:
-    # every 20 minutes from 6:00 to 8:00 am Mountain Standard Time (13:00 to 15:00 UTC).
+    # every 5 minutes from 6:00 to 8:00 am Mountain Standard Time (13:00 to 15:00 UTC).
     # UAC posts the forecast around 7 am. During daylight time this shifts to 7 to 9 am.
-    - cron: '*/20 13-14 * * *'
+    - cron: '*/5 13-14 * * *'
     - cron: '0 15 * * *'
   workflow_dispatch: {}
 
