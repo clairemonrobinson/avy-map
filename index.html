@@ -59,6 +59,11 @@ textarea{width:100%;min-height:60px;resize:vertical}
 .compass{width:64px;height:64px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 .leaflet-popup-content{font:14px/1.45 Barlow,sans-serif}
 .pdetail{font-size:14px;margin-top:8px}
+#notice{position:fixed;inset:0;z-index:2000;background:rgba(23,34,43,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+#notice[hidden]{display:none}
+#notice .nbox{background:var(--card);border-radius:14px;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#notice ol{padding-left:20px}#notice li{margin:6px 0;font-size:15px}
+#noticeGo:disabled{opacity:.45;cursor:not-allowed}
 #uacList{display:grid;gap:6px;margin:8px 0}
 #uacList h4{margin:10px 0 2px;font:700 15px "Barlow Condensed",sans-serif}
 .uacr{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font:14px Barlow,sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
@@ -306,6 +311,7 @@ textarea{width:100%;min-height:60px;resize:vertical}
    <li><b>Elevation bands are lines on a map.</b> Conditions change gradually near 8,000 and 9,500 ft, so treat terrain near a boundary as being in the worse band.</li>
    <li><b>Use it to plan, not to decide in the moment.</b> Signs of instability on the snow (recent avalanches, cracking, collapsing) outrank the map.</li>
   </ol>
+  <p><button class="btn" onclick="document.getElementById('notice').hidden=false">Show the first-visit notice again</button></p>
   <p class="note">The forecast comes from the Utah Avalanche Center. Base map from CalTopo, elevation data from AWS Terrain Tiles, and the overall-rating check from avalanche.org. This page doesn't replace avalanche training, rescue gear, or a partner who has both.</p>
  </div>
 
@@ -368,7 +374,21 @@ textarea{width:100%;min-height:60px;resize:vertical}
    <b>onX Backcountry</b><span>Great for slope and aspect shading, with satellite and topo views.</span><span class="url">onxmaps.com</span></a>
  </div>
 </aside>
-<div id="mapwrap"><div id="map"></div><div id="hint">Zoom in to see slope shading</div><div id="focusTag" role="button" tabindex="0"></div><div id="refPanel" role="dialog" aria-label="UAC route map"></div><div id="drawTag"><span id="drawTagText"></span><button id="drawDone">Done</button></div></div>
+<div id="mapwrap"><div id="map"></div><div id="hint">Zoom in to see slope shading</div><div id="focusTag" role="button" tabindex="0"></div><div id="refPanel" role="dialog" aria-label="UAC route map"></div>
+<div id="notice" role="dialog" aria-modal="true" aria-labelledby="noticeT" hidden>
+ <div class="nbox">
+  <h2 id="noticeT" style="margin-top:0">Before you use this map</h2>
+  <p>This is a personal planning aid built on public data. It is <b>not</b> an official product of the Utah Avalanche Center, and it can be wrong.</p>
+  <ol>
+   <li><b>Read the full UAC forecast</b> every day. The coloured shading only summarises the danger rose and can be out of date or misread.</li>
+   <li><b>Slope angles, paths and terrain traps are estimates</b> from coarse elevation data. Small cliffs, gullies and wind-loaded pockets will be missed.</li>
+   <li><b>Unshaded ground is not safe ground.</b> Avalanches run onto gentle terrain from slopes above.</li>
+   <li><b>Nothing here replaces</b> avalanche training, rescue gear, a capable partner, and your own observations in the field.</li>
+  </ol>
+  <label style="display:flex;gap:8px;align-items:flex-start;color:var(--ink);margin:10px 0"><input type="checkbox" id="noticeOk" style="width:20px;height:20px;margin-top:2px;flex:none"> I understand this map is a planning aid and I'm responsible for my own decisions in avalanche terrain.</label>
+  <button class="btn dark" id="noticeGo" disabled style="width:100%">Open the map</button>
+ </div>
+</div><div id="drawTag"><span id="drawTagText"></span><button id="drawDone">Done</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -1168,6 +1188,14 @@ function openUacRoute(i){
   p.classList.remove('big');setDraw('free');
   $('drawTagText').textContent='Tracing '+r.name;
  };
+}
+
+// ---------- first-visit notice ----------
+{
+ const N='avynotice1';let seen=false;try{seen=localStorage.getItem(N)==='yes'}catch(e){}
+ if(!seen){$('notice').hidden=false;}
+ $('noticeOk').addEventListener('change',e=>{$('noticeGo').disabled=!e.target.checked});
+ $('noticeGo').addEventListener('click',()=>{try{localStorage.setItem(N,'yes')}catch(e){}$('notice').hidden=true;map.invalidateSize()});
 }
 syncEdit();drawAll();checkLive();analyze();drawAtes();drawAlp();loadToday(true);
 }
