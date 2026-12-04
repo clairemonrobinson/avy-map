@@ -113,6 +113,19 @@ textarea{width:100%;min-height:60px;resize:vertical}
 .stretch .chip{margin-top:3px}
 #drawTag{position:absolute;z-index:600;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 8px 8px 14px;border-radius:24px;font-size:14px;display:none;align-items:center;gap:10px;white-space:nowrap}
 #drawTag button{border:0;border-radius:16px;background:#fff;color:var(--ink);font:600 14px Barlow,sans-serif;padding:6px 12px;cursor:pointer}
+.srch{background:var(--card);border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.35);width:min(320px,calc(100vw - 80px))}
+.srch form{display:flex;gap:0}
+.srch input{flex:1;min-width:0;border:0;border-radius:8px 0 0 8px;padding:9px 10px;font:15px Barlow,sans-serif;color:var(--ink);background:transparent}
+.srch input:focus{outline:2px solid var(--acc);outline-offset:-2px}
+.srch button{border:0;border-left:1px solid var(--line);background:var(--ink);color:#fff;border-radius:0 8px 8px 0;padding:0 12px;font:600 14px Barlow,sans-serif;cursor:pointer;min-height:38px}
+.srch ol{list-style:none;margin:0;padding:0 0 4px;border-top:1px solid var(--line);max-height:260px;overflow:auto}
+.srch ol:empty{display:none}
+.srch li button{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:0;border-radius:0;padding:8px 10px;font:14px/1.3 Barlow,sans-serif;min-height:0}
+.srch li button:hover,.srch li button:focus-visible{background:#eef1f3}
+.srch li small{display:block;color:var(--mute);font-size:12.5px}
+.srch .msg{padding:8px 10px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+.srch .msg:empty{display:none}
+.cpy{border:1px solid var(--line);background:#fff;border-radius:5px;padding:1px 7px;font:12.5px Barlow,sans-serif;cursor:pointer;margin-left:4px}
 @media(max-width:760px){
  body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
  #mapwrap{grid-row:1}#map{height:100%}
@@ -263,7 +276,9 @@ textarea{width:100%;min-height:60px;resize:vertical}
   <p><b>Danger rating</b> shows the overall rose. Each avalanche problem in the forecast (wind slab, persistent weak layer, wet snow and so on) gets its own button and colour, and its own rose showing where that problem exists. Choose one to see only its terrain, with its likelihood, size and notes below. On busy days, check each problem: the danger rose can be Moderate everywhere while one problem sits on only a few aspects.</p>
 
   <h3>Tap the map</h3>
-  <p>Tap anywhere for elevation, slope angle, the direction it faces, its elevation band, its rating and any problems listed there. While you are drawing a route, tapping adds route points instead.</p>
+  <p>Tap anywhere for elevation, slope angle, the direction it faces, its elevation band, its rating and any problems listed there. While you are drawing a route, tapping adds route points instead. Each reading also shows that spot's coordinates with a Copy button, handy for sending a meeting spot to a partner.</p>
+  <h3>Go to a place</h3>
+  <p>Type in the box at the top left of the map and press Go. It takes a street address, a trailhead or peak name, one of UAC's rated routes, or coordinates in any common form: decimal (40.5921, -111.667), degrees and minutes (40 35.53 N, 111 40.02 W), degrees, minutes and seconds, or UTM (12T 443617 4493866). The map drops a pin there with the same terrain reading as a tap. If you type a longitude without the minus sign, the map reads it as west.</p>
 
   <h3>Planned route</h3>
   <ol>
@@ -609,6 +624,93 @@ const Compass=L.Control.extend({onAdd(){
  L.DomEvent.disableClickPropagation(d);return d}});
 new Compass({position:'bottomright'}).addTo(map);
 
+// ---------- go to an address, place or coordinates ----------
+function utmToLL(zone,north,E,N){
+ const a=6378137,f=1/298.257223563,k0=.9996,e2=f*(2-f),ep2=e2/(1-e2);
+ const x=E-500000,y=north?N:N-10000000,m=y/k0;
+ const mu=m/(a*(1-e2/4-3*e2*e2/64-5*e2**3/256)),e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+ const p1=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu)+(1097*e1**4/512)*Math.sin(8*mu);
+ const c1=ep2*Math.cos(p1)**2,t1=Math.tan(p1)**2,n1=a/Math.sqrt(1-e2*Math.sin(p1)**2),r1=a*(1-e2)/(1-e2*Math.sin(p1)**2)**1.5,d=x/(n1*k0);
+ const lat=p1-(n1*Math.tan(p1)/r1)*(d*d/2-(5+3*t1+10*c1-4*c1*c1-9*ep2)*d**4/24+(61+90*t1+298*c1+45*t1*t1-252*ep2-3*c1*c1)*d**6/720);
+ const lon=(d-(1+2*t1+c1)*d**3/6+(5-2*c1+28*t1-3*c1*c1+8*ep2+24*t1*t1)*d**5/120)/Math.cos(p1);
+ return [lat*180/Math.PI,(zone-1)*6-180+3+lon*180/Math.PI];
+}
+function parseCoords(q){
+ q=q.trim();let note='';
+ // UTM, e.g. "12T 449000 4496000" or "12 449000E 4496000N"
+ let m=q.match(/^(\d{1,2})\s*([C-HJ-NP-X])?\s+(\d{5,7}(?:\.\d+)?)\s*m?\s*E?[\s,]+(\d{6,8}(?:\.\d+)?)\s*m?\s*N?$/i);
+ if(m){const z=+m[1],band=(m[2]||'T').toUpperCase(),ll=utmToLL(z,band>='N',+m[3],+m[4]);if(isFinite(ll[0])&&Math.abs(ll[0])<=84)return{ll,note:'UTM zone '+z+(m[2]?band:'')}}
+ // degrees, minutes, seconds in any mix, with optional N S E W
+ const nums=q.replace(/[°º˚'′’"″”]/g,' ').replace(/,/g,' ').trim();
+ const parts=nums.match(/[+-]?\d+(?:\.\d+)?|[NSEW]/gi);
+ if(!parts||/[a-df-mo-rt-vx-z]/i.test(nums.replace(/[NSEW]/gi,'')))return null;
+ const groups=[];let cur={v:[],h:null};const pre=/^[NSEW]$/i.test(parts[0]);
+ for(const t of parts){
+  if(/^[NSEW]$/i.test(t)){
+   if(pre){if(cur.v.length||cur.h)groups.push(cur);cur={v:[],h:t.toUpperCase()}}
+   else if(cur.v.length){cur.h=t.toUpperCase();groups.push(cur);cur={v:[],h:null}}else return null;
+   continue}
+  cur.v.push(+t);
+ }
+ if(cur.v.length)groups.push(cur);
+ if(groups.some(g=>!g.v.length))return null;
+ let g=groups;
+ if(g.length===1&&g[0].v.length%2===0&&g[0].v.length<=6){const v=g[0].v,h=v.length/2;g=[{v:v.slice(0,h),h:g[0].h},{v:v.slice(h),h:null}]}
+ if(g.length!==2)return null;
+ const toDeg=gr=>{const [d,mi=0,se=0]=gr.v;if(gr.v.length>3||mi<0||mi>=60||se<0||se>=60)return NaN;const sg=d<0||Object.is(d,-0)?-1:1;return sg*(Math.abs(d)+mi/60+se/3600)};
+ let a=toDeg(g[0]),b=toDeg(g[1]);if(!isFinite(a)||!isFinite(b))return null;
+ const ha=g[0].h,hb=g[1].h;
+ if(ha==='S'||ha==='W')a=-Math.abs(a);if(hb==='S'||hb==='W')b=-Math.abs(b);
+ let lat=a,lng=b;
+ if(ha==='E'||ha==='W'||hb==='N'||hb==='S'||(Math.abs(a)>90&&Math.abs(b)<=90)){lat=b;lng=a}
+ if(Math.abs(lat)>90||Math.abs(lng)>180)return null;
+ if(!ha&&!hb&&lat>0&&lng>100&&lng<125){lng=-lng;note='Read as west longitude'}
+ return{ll:[lat,lng],note};
+}
+const fmtLL=ll=>ll[0].toFixed(5)+', '+ll[1].toFixed(5);
+let goMarker=null;
+function goTo(ll,title,sub){
+ if(goMarker)map.removeLayer(goMarker);
+ map.setView(ll,Math.max(map.getZoom(),15));
+ goMarker=L.marker(ll,{title}).addTo(map);
+ const head=`<b>${esc(title)}</b>${sub?`<br><span style="color:#5b6770">${esc(sub)}</span>`:''}`;
+ goMarker.bindPopup(head+'<br>Reading terrain…').openPopup();
+ terrainHtml(L.latLng(ll)).then(h=>{goMarker.setPopupContent(head+'<br>'+h+`<br><a href="#" data-rm>Remove pin</a>`)});
+}
+map.on('popupopen',e=>{const a=e.popup.getElement()&&e.popup.getElement().querySelector('[data-rm]');if(a)a.onclick=ev=>{ev.preventDefault();if(goMarker){map.removeLayer(goMarker);goMarker=null}}});
+document.addEventListener('click',e=>{const b=e.target.closest('.cpy');if(!b)return;e.preventDefault();const t=b.dataset.c;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{b.textContent=t})});
+const Search=L.Control.extend({onAdd(){
+ const d=L.DomUtil.create('div','srch');
+ d.innerHTML=`<form role="search"><input type="search" placeholder="Address, place or coordinates" aria-label="Go to an address, place or coordinates" autocomplete="off" enterkeyhint="search"><button type="submit">Go</button></form><div class="msg" aria-live="polite"></div><ol></ol>`;
+ L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+ const f=d.querySelector('form'),inp=d.querySelector('input'),msg=d.querySelector('.msg'),ol=d.querySelector('ol');
+ let seq=0;
+ const list=rs=>{ol.innerHTML='';rs.forEach(r=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`${esc(r.name)}<small>${esc(r.sub||'')}</small>`;b.onclick=()=>{ol.innerHTML='';msg.textContent='';r.go()};li.appendChild(b);ol.appendChild(li)})};
+ inp.addEventListener('input',()=>{if(!inp.value.trim()){ol.innerHTML='';msg.textContent=''}});
+ inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';ol.innerHTML='';msg.textContent='';inp.blur()}});
+ f.onsubmit=async e=>{
+  e.preventDefault();const q=inp.value.trim();if(!q)return;const my=++seq;ol.innerHTML='';
+  const c=parseCoords(q);
+  if(c){msg.textContent=c.note||'';inp.blur();goTo(c.ll,fmtLL(c.ll),c.note);return}
+  const ql=q.toLowerCase(),rs=[];
+  UAC_ROUTES.forEach((r,i)=>{if(r.lat!=null&&r.name.toLowerCase().includes(ql))rs.push({name:r.name,sub:'UAC rated route · '+r.canyon,go:()=>{map.setView([r.lat,r.lng],15);openUacRoute(i)}})});
+  msg.textContent='Searching…';
+  try{
+   const u='https://photon.komoot.io/api/?limit=7&lat=40.62&lon=-111.66&q='+encodeURIComponent(q);
+   const j=await (await fetch(u)).json();if(my!==seq)return;
+   (j.features||[]).forEach(ft=>{const p=ft.properties||{},co=ft.geometry&&ft.geometry.coordinates;if(!co)return;
+    const name=p.name||[p.housenumber,p.street].filter(Boolean).join(' ')||p.city||'Result';
+    const sub=[p.name&&p.street?[p.housenumber,p.street].filter(Boolean).join(' '):'',p.city||p.county,p.state].filter(Boolean).join(', ');
+    const kind=p.osm_value&&p.osm_value!=='yes'?p.osm_value.replace(/_/g,' '):'';
+    rs.push({name,sub:[kind,sub].filter(Boolean).join(' · '),go:()=>{inp.blur();goTo([co[1],co[0]],name,sub)}})});
+   msg.textContent=rs.length?'':'No matches. Try adding a town or "Utah", or paste coordinates.';
+  }catch(err){if(my!==seq)return;msg.textContent=rs.length?'':'Address search is unavailable right now. Coordinates still work.'}
+  if(rs.length===1){rs[0].go();msg.textContent=''}else list(rs);
+ };
+ return d}});
+new Search({position:'topleft'}).addTo(map);
+
 const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const demCache=new Map();
 function loadDem(z,x,y){
@@ -687,15 +789,19 @@ async function demAt(latDeg,lng){
  const d=await loadDem(z,x,y),i=r*256+c;
  return {e:d.elev[i],s:d.slope[i],a:d.asp[i],b:d.band[i]};
 }
+async function terrainHtml(ll){
+ const co=fmtLL([ll.lat,ll.lng]),cl=`<span style="color:#5b6770">${co}</span><button class="cpy" data-c="${co}">Copy</button>`;
+ try{
+  const t=await demAt(ll.lat,ll.lng),b=t.b,a=t.a,v=st.danger[b][a];
+  const probs=st.problems.filter(p=>p.rose[b][a]).map(p=>esc(p.type));
+  return `<b>${Math.round(t.e/FT).toLocaleString()} ft</b> · ${t.s}° · faces ${ASP[a]}<br>${BANDS[b]}<br>Rating: <b>${LEVELS[v].n}</b><br>Problems here: ${probs.length?probs.join(', '):'none listed'}${t.s<30?'<br><span style="color:#5b6770">Under 30°, but check what is above and beside you.</span>':''}<br>${cl}`;
+ }catch(err){return 'Could not load elevation here.<br>'+cl}
+}
 map.on('click',async e=>{
  if(dmode==='free')return;
  if(dmode==='tap'){setRoute([...route,[+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)]]);return}
  const pop=L.popup().setLatLng(e.latlng).setContent('Reading terrain…').openOn(map);
- try{
-  const t=await demAt(e.latlng.lat,e.latlng.lng),b=t.b,a=t.a,v=st.danger[b][a];
-  const probs=st.problems.filter(p=>p.rose[b][a]).map(p=>esc(p.type));
-  pop.setContent(`<b>${Math.round(t.e/FT).toLocaleString()} ft</b> · ${t.s}° · faces ${ASP[a]}<br>${BANDS[b]}<br>Rating: <b>${LEVELS[v].n}</b><br>Problems here: ${probs.length?probs.join(', '):'none listed'}${t.s<30?'<br><span style="color:#5b6770">Under 30°, but check what is above and beside you.</span>':''}`);
- }catch(err){pop.setContent('Could not load elevation here.')}
+ pop.setContent(await terrainHtml(e.latlng));
 });
 
 // ---------- planned route ----------
