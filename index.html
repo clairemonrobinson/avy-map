@@ -126,6 +126,12 @@ textarea{width:100%;min-height:60px;resize:vertical}
 .srch .msg{padding:8px 10px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
 .srch .msg:empty{display:none}
 .cpy{border:1px solid var(--line);background:#fff;border-radius:5px;padding:1px 7px;font:12.5px Barlow,sans-serif;cursor:pointer;margin-left:4px}
+.alb{background:none;border:0}
+.alb span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:italic 600 13px/1.1 Barlow,sans-serif;color:#17222b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 1px #fff;pointer-events:auto;cursor:pointer}
+.alb.d span{color:#14507a}
+.alb.p span{font-size:12px;font-style:normal;font-weight:500}
+.alb.p span:before{content:"\2194  "}
+.leaflet-container.lowz .alb{display:none}
 @media(max-width:760px){
  body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
  #mapwrap{grid-row:1}#map{height:100%}
@@ -279,6 +285,8 @@ textarea{width:100%;min-height:60px;resize:vertical}
   <p>Tap anywhere for elevation, slope angle, the direction it faces, its elevation band, its rating and any problems listed there. While you are drawing a route, tapping adds route points instead. Each reading also shows that spot's coordinates with a Copy button, handy for sending a meeting spot to a partner.</p>
   <h3>Go to a place</h3>
   <p>Type in the box at the top left of the map and press Go. It takes a street address, a trailhead or peak name, one of UAC's rated routes, or coordinates in any common form: decimal (40.5921, -111.667), degrees and minutes (40 35.53 N, 111 40.02 W), degrees, minutes and seconds, or UTM (12T 443617 4493866). The map drops a pin there with the same terrain reading as a tap. If you type a longitude without the minus sign, the map reads it as west.</p>
+  <h3>Area and drainage names</h3>
+  <p>Turn on "Area and drainage names" in the Layers menu (the stacked squares at the top right) to label the main forks, gulches, basins and passes, such as Days Fork, Cardiff Fork, Grizzly Gulch and Catherine Pass. Labels appear once you zoom in past canyon level. Blue names are drainages, dark names are basins and other areas, and passes have a small arrow. Each one is also searchable, and tapping a label pins it with a terrain reading. Locations come from USGS and OpenStreetMap. Drainage labels sit about halfway up the drainage, not at a particular slope. Individual run names are left out on purpose.</p>
 
   <h3>Planned route</h3>
   <ol>
@@ -695,6 +703,7 @@ const Search=L.Control.extend({onAdd(){
   const c=parseCoords(q);
   if(c){msg.textContent=c.note||'';inp.blur();goTo(c.ll,fmtLL(c.ll),c.note);return}
   const ql=q.toLowerCase(),rs=[];
+  AREAS.forEach(a=>{if((a.n+' '+a.aka).toLowerCase().includes(ql))rs.push({name:a.n,sub:AKIND[a.k]+(a.aka?' · also called '+a.aka:''),go:()=>{inp.blur();goTo([a.lat,a.lng],a.n,AKIND[a.k]+(a.aka?' · also called '+a.aka:''))}})});
   UAC_ROUTES.forEach((r,i)=>{if(r.lat!=null&&r.name.toLowerCase().includes(ql))rs.push({name:r.name,sub:'UAC rated route · '+r.canyon,go:()=>{map.setView([r.lat,r.lng],15);openUacRoute(i)}})});
   msg.textContent='Searching…';
   try{
@@ -711,6 +720,7 @@ const Search=L.Control.extend({onAdd(){
  };
  return d}});
 new Search({position:'topleft'}).addTo(map);
+
 
 const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const demCache=new Map();
@@ -778,6 +788,22 @@ const Overlay=L.GridLayer.extend({
 });
 const overlay=new Overlay({opacity,maxZoom:17,zIndex:5}).addTo(map);
 const lc=L.control.layers(bases,{'Avalanche terrain shading':overlay},{collapsed:true}).addTo(map);
+// ---------- area and drainage names (USGS GNIS and OpenStreetMap) ----------
+const AREAS=[{"n":"Days Fork","k":"d","lat":40.621,"lng":-111.6363,"aka":""},{"n":"Silver Fork","k":"d","lat":40.6166,"lng":-111.6206,"aka":""},{"n":"Cardiff Fork","k":"d","lat":40.6207,"lng":-111.6545,"aka":"Mill D South Fork"},{"n":"Mineral Fork","k":"d","lat":40.6189,"lng":-111.6841,"aka":""},{"n":"Mill B South Fork","k":"d","lat":40.6118,"lng":-111.7025,"aka":"Lake Blanche"},{"n":"Broads Fork","k":"d","lat":40.6193,"lng":-111.7226,"aka":""},{"n":"Stairs Gulch","k":"d","lat":40.6146,"lng":-111.737,"aka":""},{"n":"Mill A Gulch","k":"d","lat":40.6535,"lng":-111.6787,"aka":""},{"n":"Butler Fork","k":"d","lat":40.6601,"lng":-111.663,"aka":""},{"n":"Mill D North Fork","k":"d","lat":40.6613,"lng":-111.6291,"aka":""},{"n":"Beartrap Fork","k":"d","lat":40.6482,"lng":-111.6094,"aka":""},{"n":"Mill F South Fork","k":"d","lat":40.6112,"lng":-111.5987,"aka":""},{"n":"Mill F East Fork","k":"d","lat":40.6131,"lng":-111.576,"aka":""},{"n":"Grizzly Gulch","k":"d","lat":40.595,"lng":-111.6219,"aka":""},{"n":"White Pine","k":"d","lat":40.5536,"lng":-111.6804,"aka":"White Pine Fork"},{"n":"Red Pine","k":"d","lat":40.5556,"lng":-111.6974,"aka":"Red Pine Fork"},{"n":"Maybird Gulch","k":"d","lat":40.5571,"lng":-111.7049,"aka":""},{"n":"Hogum Fork","k":"d","lat":40.5499,"lng":-111.72,"aka":""},{"n":"Coalpit Gulch","k":"d","lat":40.5603,"lng":-111.7335,"aka":""},{"n":"Tanner Gulch","k":"d","lat":40.5809,"lng":-111.7029,"aka":"Tanners"},{"n":"Porter Fork","k":"d","lat":40.683,"lng":-111.7084,"aka":""},{"n":"Bowman Fork","k":"d","lat":40.6943,"lng":-111.6985,"aka":""},{"n":"Big Water Gulch","k":"d","lat":40.6764,"lng":-111.6457,"aka":""},{"n":"Albion Basin","k":"a","lat":40.5772,"lng":-111.6185,"aka":""},{"n":"Greens Basin","k":"a","lat":40.6313,"lng":-111.6272,"aka":""},{"n":"Mats Basin","k":"a","lat":40.6283,"lng":-111.6194,"aka":""},{"n":"Willow Heights","k":"a","lat":40.6369,"lng":-111.5958,"aka":""},{"n":"Maxfield Basin","k":"a","lat":40.6516,"lng":-111.6974,"aka":""},{"n":"Mill A Basin","k":"a","lat":40.6594,"lng":-111.6936,"aka":""},{"n":"Alexander Basin","k":"a","lat":40.6819,"lng":-111.6766,"aka":""},{"n":"Reed and Benson Ridge","k":"a","lat":40.6049,"lng":-111.6446,"aka":""},{"n":"Honeycomb Cliffs","k":"a","lat":40.6005,"lng":-111.6116,"aka":""},{"n":"Devils Castle","k":"a","lat":40.5658,"lng":-111.6147,"aka":""},{"n":"Lone Peak Cirque","k":"a","lat":40.5258,"lng":-111.7582,"aka":""},{"n":"Big Willow Cirque","k":"a","lat":40.5313,"lng":-111.76,"aka":""},{"n":"Cardiff Pass","k":"p","lat":40.596,"lng":-111.6514,"aka":""},{"n":"Twin Lakes Pass","k":"p","lat":40.5946,"lng":-111.6092,"aka":""},{"n":"Catherine Pass","k":"p","lat":40.5807,"lng":-111.5986,"aka":""},{"n":"Sunset Pass","k":"p","lat":40.5777,"lng":-111.5968,"aka":""},{"n":"Guardsman Pass","k":"p","lat":40.6063,"lng":-111.5549,"aka":""},{"n":"Scotts Pass","k":"p","lat":40.6166,"lng":-111.558,"aka":""},{"n":"White Fir Pass","k":"p","lat":40.6894,"lng":-111.698,"aka":""},{"n":"Bakers Pass","k":"p","lat":40.6643,"lng":-111.6938,"aka":""}];
+const AKIND={d:'Drainage',a:'Area',p:'Pass'};
+const areaLayer=L.layerGroup();
+AREAS.forEach(a=>{
+ const m=L.marker([a.lat,a.lng],{icon:L.divIcon({className:'alb '+a.k,html:`<span>${esc(a.n)}</span>`,iconSize:[0,0]}),keyboard:false,zIndexOffset:-500});
+ m.on('click',()=>goTo([a.lat,a.lng],a.n,AKIND[a.k]+(a.aka?' · also called '+a.aka:'')));
+ areaLayer.addLayer(m);
+});
+const AREA_ATTR='Area names: USGS GNIS, &copy; OpenStreetMap contributors';
+areaLayer.on('add',()=>{map.attributionControl.addAttribution(AREA_ATTR);try{localStorage.setItem('avyareas','1')}catch(e){}});
+areaLayer.on('remove',()=>{map.attributionControl.removeAttribution(AREA_ATTR);try{localStorage.setItem('avyareas','0')}catch(e){}});
+lc.addOverlay(areaLayer,'Area and drainage names');
+const lowz=()=>map.getContainer().classList.toggle('lowz',map.getZoom()<13);
+map.on('zoomend',lowz);lowz();
+try{if(localStorage.getItem('avyareas')==='1')areaLayer.addTo(map)}catch(e){}
 L.control.scale({imperial:true,metric:false,position:'bottomleft'}).addTo(map);
 function refresh(){overlay.redraw();if(typeof analyze==='function')analyze()}
 function hint(){$('hint').style.display=map.getZoom()<11&&map.hasLayer(overlay)?'block':'none'}
