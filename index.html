@@ -667,6 +667,7 @@ function parseCoords(q){
  if(!ha&&!hb&&lat>0&&lng>100&&lng<125){lng=-lng;note='Read as west longitude'}
  return{ll:[lat,lng],note};
 }
+L.Popup.prototype.options.autoPanPaddingTopLeft=L.point(16,64);
 const fmtLL=ll=>ll[0].toFixed(5)+', '+ll[1].toFixed(5);
 let goMarker=null;
 function goTo(ll,title,sub){
@@ -686,7 +687,7 @@ const Search=L.Control.extend({onAdd(){
  L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
  const f=d.querySelector('form'),inp=d.querySelector('input'),msg=d.querySelector('.msg'),ol=d.querySelector('ol');
  let seq=0;
- const list=rs=>{ol.innerHTML='';rs.forEach(r=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`${esc(r.name)}<small>${esc(r.sub||'')}</small>`;b.onclick=()=>{ol.innerHTML='';msg.textContent='';r.go()};li.appendChild(b);ol.appendChild(li)})};
+ const list=rs=>{ol.innerHTML='';rs.forEach(r=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`${esc(r.name)}<small>${esc(r.sub||'')}</small>`;b.onclick=ev=>{ev.stopPropagation();msg.textContent='';r.go();setTimeout(()=>{ol.innerHTML=''},0)};li.appendChild(b);ol.appendChild(li)})};
  inp.addEventListener('input',()=>{if(!inp.value.trim()){ol.innerHTML='';msg.textContent=''}});
  inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';ol.innerHTML='';msg.textContent='';inp.blur()}});
  f.onsubmit=async e=>{
