@@ -1,10 +1,20 @@
 {
- "date": "2026-12-04",
- "issued": "Issued by Greg Gagne on Friday morning, December 4, 2026",
- "overall": 2,
- "summary": "The avalanche danger will rise to MODERATE as accumulating snowfall and moderate to strong winds create sensitive soft slabs of storm snow and wind-blown snow at the upper elevations and on mid-elevation, north-facing slopes. Watch for cracking as signs of instability, especially during any period of heavy snowfall or wind-drifting. All other slopes have a Low danger.",
+ "date": "2026-12-05",
+ "issued": "Issued by Nikki Champion on Saturday morning, December 5, 2026",
+ "overall": 3,
+ "summary": "Today, the avalanche danger is CONSIDERABLE at upper elevations. Sensitive slabs of new and wind-drifted snow have formed and will continue to grow through the day. Avalanches are most likely on north-facing slopes, which have received the most wind-loading. As winds shift to the northwest this afternoon, fresh drifts may start forming on southeast-facing slopes as well. Watch for cracking, especially during periods of heavier snowfall or stronger wind. Dangerous avalanche conditions exist. Careful snowpack evaluation, cautious route-finding, and conservative decision-making are essential. At mid-elevations, the danger is MODERATE, with heightened avalanche conditions on north-facing terrain features. Below 8,000 feet, where less snow has fallen and winds have been lighter, the danger is LOW. Triggering an avalanche on the persistent weak layer near the ground is still unlikely, but some uncertainty remains as new snow and wind-drifting add weight. Steep, rocky, wind-loaded northerly terrain with a thin snowpack is the most suspect.",
  "danger": [
   [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  [
    2,
    2,
    2,
@@ -15,34 +25,64 @@
    2
   ],
   [
-   2,
-   2,
    1,
    1,
    1,
    1,
    1,
-   2
-  ],
-  [
    1,
-   1,
-   1,
-   0,
-   0,
-   0,
    1,
    1
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261204-074736-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261205-070349-0.png",
  "problems": [
   {
-   "type": "New snow",
-   "like": 1,
+   "type": "Wind drifted snow",
+   "like": 2,
    "size": 1,
-   "note": "At the mid and upper elevations, you can expect to find sensitive soft slabs of storm snow and/or wind-drifted snow, especially during any period of heavy snowfall or moderate/strong winds. These slabs should be shallow - four to eight inches - with deeper drifts along upper-elevation ridgelines. Watch for cracking as an indication of sensitivity, and perform quick hand pits to observe how the new snow is bonding to the old snow surface.",
+   "note": "Strong winds and fresh snow continue to build sensitive wind slabs, which are likely on all upper-elevation slopes and on mid-elevation terrain features where drifting snow collects. There is now 10–15\" of new snow available for wind to move, with another 1–9\" on the way. Overnight, gusts reached 50 mph on the highest peaks. These moderate to strong west-southwest winds will keep drifting snow mainly onto leeward north- and east-facing slopes, and winds this strong will likely cross-load other slopes as well. Around noon, winds shift to the northwest and will start building fresh drifts on oth",
+   "rose": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261205-070349-3.png",
+   "unsure": 2
+  },
+  {
+   "type": "New snow",
+   "like": 2,
+   "size": 1,
+   "note": "The ongoing storm will keep adding snow throughout the day. Expect shallow new-snow avalanches in the backcountry as totals climb, especially in sheltered terrain away from the wind, where yesterday's storm snow is still sensitive. Fast-running sluffs and shallow soft slabs are likely. Watch for signs of instability like cracking and sluffing. Even a small slide can be serious in steep terrain or above cliffs.",
    "rose": [
     [
      1,
@@ -75,14 +115,14 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261204-074736-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261205-070349-5.png",
    "unsure": 0
   },
   {
    "type": "Persistent weak layer",
    "like": 0,
    "size": 1,
-   "note": "One to two feet of snow sits above several inches of old, sugary, faceted snow (a persistent weak layer) down near the ground. The last reported backcountry avalanche that failed on this persistent weak layer occurred nearly two weeks ago, and field observations indicate this layer is mostly stable. Although I do not expect today's snowfall to affect this deeply-buried layer, the type of location where you could trigger an avalanche failing on this layer is an area with a thinner snowpack, especially steep, rocky, northerly-facing terrain that has been recently wind-loaded.",
+   "note": "A persistent weak layer of old, sugary, faceted snow sits down near the ground. The last reported backcountry avalanche on this layer was nearly two weeks ago, and field observations suggest it's mostly stable. No avalanches have failed on it during this storm so far, but as new snow and wind drifts keep adding weight, it's less certain that it will stay quiet. Triggering an avalanche on this layer is still unlikely. The most suspect terrain is wind-loaded, north-facing slopes at upper elevations, especially steep, rocky areas with a thinner snowpack, where a wind slab could step down into the",
    "rose": [
     [
      1,
@@ -115,10 +155,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261204-074736-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261205-070349-7.png",
    "unsure": 3
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-04T22:52:19.449Z"
+ "fetched": "2026-12-05T14:03:59.253Z"
 }
