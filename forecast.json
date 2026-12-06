@@ -1,8 +1,8 @@
 {
- "date": "2026-12-05",
- "issued": "Issued by Nikki Champion on Saturday morning, December 5, 2026",
+ "date": "2026-12-06",
+ "issued": "Issued by Nikki Champion on Sunday morning, December 6, 2026",
  "overall": 3,
- "summary": "Today, the avalanche danger is CONSIDERABLE at upper elevations. Sensitive slabs of new and wind-drifted snow have formed and will continue to grow through the day. Avalanches are most likely on north-facing slopes, which have received the most wind-loading. As winds shift to the northwest this afternoon, fresh drifts may start forming on southeast-facing slopes as well. Watch for cracking, especially during periods of heavier snowfall or stronger wind. Dangerous avalanche conditions exist. Careful snowpack evaluation, cautious route-finding, and conservative decision-making are essential. At mid-elevations, the danger is MODERATE, with heightened avalanche conditions on north-facing terrain features. Below 8,000 feet, where less snow has fallen and winds have been lighter, the danger is LOW. Triggering an avalanche on the persistent weak layer near the ground is still unlikely, but some uncertainty remains as new snow and wind-drifting add weight. Steep, rocky, wind-loaded northerly terrain with a thin snowpack is the most suspect.",
+ "summary": "Today, the avalanche danger is CONSIDERABLE at upper elevations. Sensitive slabs of new and wind-drifted snow have formed and will continue to grow through the day. So far, avalanches have mostly occurred on north-facing slopes, which received the most wind loading early in the storm. Since then, winds have shifted to the northwest and, more unusually, to the east-northeast, an odd direction for the Wasatch. Expect fresh drifts around the compass, including on unusual terrain features. Although sensitivity may decrease today, dangerous avalanche conditions still exist. We had a very close call yesterday, and the clear skies may seem enticing. Careful snowpack evaluation, cautious route-finding, and conservative decision-making are going to remain essential. At mid-elevations, the danger is MODERATE. Below 8,000 feet, where less snow has fallen and winds have been lighter, the danger is LOW. Triggering an avalanche on the persistent weak layer near the ground remains unlikely, but some uncertainty lingers as new snow and wind drifting add weight. We haven't seen avalanches break into the old snow yet, but as skies clear and more reports trickle in, that could change. Steep, rocky, wind-loaded northerly terrain with a thin snowpack is the most suspect. Higher in the snowpack, a thin crust with facets could allow any avalanche to break wider and larger than expected.",
  "danger": [
   [
    3,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-005603-16.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-065913-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 2,
    "size": 1,
-   "note": "Strong winds and fresh snow continue to build sensitive wind slabs, which are likely on all upper-elevation slopes and on mid-elevation terrain features where drifting snow collects. There is now 10–15\" of new snow available for wind to move, with another 1–9\" on the way. Overnight, gusts reached 50 mph on the highest peaks. These moderate to strong west-southwest winds will keep drifting snow mainly onto leeward north- and east-facing slopes, and winds this strong will likely cross-load other slopes as well. Around noon, winds shift to the northwest and will start building fresh drifts on oth",
+   "note": "Strong winds and fresh snow continue to build sensitive wind slabs. Expect them on all upper-elevation slopes and on mid-elevation terrain features where drifting snow collects. Over the last 72 hours, winds have blown from nearly every direction, including an east-northeast flow that could load west- and south-facing slopes. Expect fresh drifts on any aspect. As we move further from the initial loading event, slabs may become harder to trigger but larger when they do. That means you might get farther out onto a slope before it breaks. Look for signs of wind-drifted snow, like smooth, pillow-s",
    "rose": [
     [
      1,
@@ -58,9 +58,9 @@
      1,
      1,
      1,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
      1,
      1
     ],
@@ -75,14 +75,14 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-005603-19.png",
-   "unsure": 2
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-065913-3.png",
+   "unsure": 0
   },
   {
    "type": "New snow",
-   "like": 2,
+   "like": 1,
    "size": 1,
-   "note": "The ongoing storm will keep adding snow throughout the day. Expect shallow new-snow avalanches in the backcountry as totals climb, especially in sheltered terrain away from the wind, where yesterday's storm snow is still sensitive. Fast-running sluffs and shallow soft slabs are likely. Watch for signs of instability like cracking and sluffing. Even a small slide can be serious in steep terrain or above cliffs.",
+   "note": "Outside the wind zone, in sheltered terrain, yesterday's storm snow may remain sensitive. Fast-running sluffs and shallow soft slabs are possible. Watch for signs of instability such as cracking. Even a small slide can have serious consequences in steep terrain or above cliffs.",
    "rose": [
     [
      1,
@@ -115,14 +115,14 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-005603-21.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-065913-5.png",
    "unsure": 0
   },
   {
    "type": "Persistent weak layer",
    "like": 0,
    "size": 1,
-   "note": "A persistent weak layer of old, sugary, faceted snow sits down near the ground. The last reported backcountry avalanche on this layer was nearly two weeks ago, and field observations suggest it's mostly stable. No avalanches have failed on it during this storm so far, but as new snow and wind drifts keep adding weight, it's less certain that it will stay quiet. Triggering an avalanche on this layer is still unlikely. The most suspect terrain is wind-loaded, north-facing slopes at upper elevations, especially steep, rocky areas with a thinner snowpack, where a wind slab could step down into the",
+   "note": "Triggering an avalanche on the persistent weak layer of old, sugary, faceted snow near the ground remains unlikely. The last reported backcountry avalanche on this layer was nearly two weeks ago, and field observations suggest it's mostly stable. We haven't seen any avalanches break into it during this storm, but new snow and continued wind loading keep adding weight. As skies clear and more reports trickle in, that story could change. We're also tracking a newer weak layer: a thin crust with small-grained facets that formed Thursday, December 3, from rime, rain, and surface melting before Fri",
    "rose": [
     [
      1,
@@ -155,10 +155,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-005603-23.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-065913-7.png",
    "unsure": 3
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-06T13:58:30.706Z"
+ "fetched": "2026-12-06T14:51:25.302Z"
 }
