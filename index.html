@@ -113,6 +113,8 @@ textarea{width:100%;min-height:60px;resize:vertical}
 .stretch .chip{margin-top:3px}
 #drawTag{position:absolute;z-index:600;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 8px 8px 14px;border-radius:24px;font-size:14px;display:none;align-items:center;gap:10px;white-space:nowrap}
 #drawTag button{border:0;border-radius:16px;background:#fff;color:var(--ink);font:600 14px Barlow,sans-serif;padding:6px 12px;cursor:pointer}
+.wbs a{display:block;background:var(--card);border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.35);padding:8px 11px;font:600 14px Barlow,sans-serif;color:var(--ink);text-decoration:none;min-height:38px;box-sizing:border-box;line-height:22px}
+.wbs a:hover,.wbs a:focus-visible{outline:2px solid var(--acc)}
 .srch{background:var(--card);border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.35);width:min(320px,calc(100vw - 80px))}
 .srch form{display:flex;gap:0}
 .srch input{flex:1;min-width:0;border:0;border-radius:8px 0 0 8px;padding:9px 10px;font:15px Barlow,sans-serif;color:var(--ink);background:transparent}
@@ -390,7 +392,7 @@ textarea{width:100%;min-height:60px;resize:vertical}
 
   <h2>Maps to use</h2>
   <a class="res" href="https://wbskiing.com/desktop.php" target="_blank" rel="noopener">
-   <b>Wasatch Backcountry Skiing Map</b><span>A map of backcountry touring terrain across the Wasatch Range.</span><span class="url">wbskiing.com</span></a>
+   <b>Wasatch Backcountry Skiing Map</b><span>Local run names across the Wasatch Range. Also opens from the <b>Run names</b> button on the map.</span><span class="url">wbskiing.com</span></a>
   <a class="res" href="https://caltopo.com/map.html" target="_blank" rel="noopener">
    <b>CalTopo</b><span>Best for detailed slope angle shading.</span><span class="url">caltopo.com</span></a>
   <a class="res" href="https://www.onxmaps.com/backcountry/app" target="_blank" rel="noopener">
@@ -788,6 +790,12 @@ const Overlay=L.GridLayer.extend({
 });
 const overlay=new Overlay({opacity,maxZoom:17,zIndex:5}).addTo(map);
 const lc=L.control.layers(bases,{'Avalanche terrain shading':overlay},{collapsed:true}).addTo(map);
+// link to the Wasatch Backcountry Skiing map for run names (its data can't be copied here)
+const WbsLink=L.Control.extend({onAdd(){
+ const d=L.DomUtil.create('div','wbs');
+ d.innerHTML='<a href="https://wbskiing.com/desktop.php" target="_blank" rel="noopener" title="Open the Wasatch Backcountry Skiing map in a new tab for local run names">Run names &#8599;</a>';
+ L.DomEvent.disableClickPropagation(d);return d}});
+new WbsLink({position:'topright'}).addTo(map);
 // ---------- area and drainage names (USGS GNIS and OpenStreetMap) ----------
 const AREAS=[{"n":"Days Fork","k":"d","lat":40.621,"lng":-111.6363,"aka":""},{"n":"Silver Fork","k":"d","lat":40.6166,"lng":-111.6206,"aka":""},{"n":"Cardiff Fork","k":"d","lat":40.6207,"lng":-111.6545,"aka":"Mill D South Fork"},{"n":"Mineral Fork","k":"d","lat":40.6189,"lng":-111.6841,"aka":""},{"n":"Mill B South Fork","k":"d","lat":40.6118,"lng":-111.7025,"aka":"Lake Blanche"},{"n":"Broads Fork","k":"d","lat":40.6193,"lng":-111.7226,"aka":""},{"n":"Stairs Gulch","k":"d","lat":40.6146,"lng":-111.737,"aka":""},{"n":"Mill A Gulch","k":"d","lat":40.6535,"lng":-111.6787,"aka":""},{"n":"Butler Fork","k":"d","lat":40.6601,"lng":-111.663,"aka":""},{"n":"Mill D North Fork","k":"d","lat":40.6613,"lng":-111.6291,"aka":""},{"n":"Beartrap Fork","k":"d","lat":40.6482,"lng":-111.6094,"aka":""},{"n":"Mill F South Fork","k":"d","lat":40.6112,"lng":-111.5987,"aka":""},{"n":"Mill F East Fork","k":"d","lat":40.6131,"lng":-111.576,"aka":""},{"n":"Grizzly Gulch","k":"d","lat":40.595,"lng":-111.6219,"aka":""},{"n":"White Pine","k":"d","lat":40.5536,"lng":-111.6804,"aka":"White Pine Fork"},{"n":"Red Pine","k":"d","lat":40.5556,"lng":-111.6974,"aka":"Red Pine Fork"},{"n":"Maybird Gulch","k":"d","lat":40.5571,"lng":-111.7049,"aka":""},{"n":"Hogum Fork","k":"d","lat":40.5499,"lng":-111.72,"aka":""},{"n":"Coalpit Gulch","k":"d","lat":40.5603,"lng":-111.7335,"aka":""},{"n":"Tanner Gulch","k":"d","lat":40.5809,"lng":-111.7029,"aka":"Tanners"},{"n":"Porter Fork","k":"d","lat":40.683,"lng":-111.7084,"aka":""},{"n":"Bowman Fork","k":"d","lat":40.6943,"lng":-111.6985,"aka":""},{"n":"Big Water Gulch","k":"d","lat":40.6764,"lng":-111.6457,"aka":""},{"n":"Albion Basin","k":"a","lat":40.5772,"lng":-111.6185,"aka":""},{"n":"Greens Basin","k":"a","lat":40.6313,"lng":-111.6272,"aka":""},{"n":"Mats Basin","k":"a","lat":40.6283,"lng":-111.6194,"aka":""},{"n":"Willow Heights","k":"a","lat":40.6369,"lng":-111.5958,"aka":""},{"n":"Maxfield Basin","k":"a","lat":40.6516,"lng":-111.6974,"aka":""},{"n":"Mill A Basin","k":"a","lat":40.6594,"lng":-111.6936,"aka":""},{"n":"Alexander Basin","k":"a","lat":40.6819,"lng":-111.6766,"aka":""},{"n":"Reed and Benson Ridge","k":"a","lat":40.6049,"lng":-111.6446,"aka":""},{"n":"Honeycomb Cliffs","k":"a","lat":40.6005,"lng":-111.6116,"aka":""},{"n":"Devils Castle","k":"a","lat":40.5658,"lng":-111.6147,"aka":""},{"n":"Lone Peak Cirque","k":"a","lat":40.5258,"lng":-111.7582,"aka":""},{"n":"Big Willow Cirque","k":"a","lat":40.5313,"lng":-111.76,"aka":""},{"n":"Cardiff Pass","k":"p","lat":40.596,"lng":-111.6514,"aka":""},{"n":"Twin Lakes Pass","k":"p","lat":40.5946,"lng":-111.6092,"aka":""},{"n":"Catherine Pass","k":"p","lat":40.5807,"lng":-111.5986,"aka":""},{"n":"Sunset Pass","k":"p","lat":40.5777,"lng":-111.5968,"aka":""},{"n":"Guardsman Pass","k":"p","lat":40.6063,"lng":-111.5549,"aka":""},{"n":"Scotts Pass","k":"p","lat":40.6166,"lng":-111.558,"aka":""},{"n":"White Fir Pass","k":"p","lat":40.6894,"lng":-111.698,"aka":""},{"n":"Bakers Pass","k":"p","lat":40.6643,"lng":-111.6938,"aka":""}];
 const AKIND={d:'Drainage',a:'Area',p:'Pass'};
