@@ -1,26 +1,26 @@
 {
- "date": "2026-12-06",
- "issued": "Issued by Nikki Champion on Sunday morning, December 6, 2026",
- "overall": 3,
- "summary": "Today, the avalanche danger is CONSIDERABLE at upper elevations. Sensitive slabs of new and wind-drifted snow have formed and will continue to grow through the day. So far, avalanches have mostly occurred on north-facing slopes, which received the most wind loading early in the storm. Since then, winds have shifted to the northwest and, more unusually, to the east-northeast, an odd direction for the Wasatch. Expect fresh drifts around the compass, including on unusual terrain features. Although sensitivity may decrease today, dangerous avalanche conditions still exist. We had a very close call yesterday, and the clear skies may seem enticing. Careful snowpack evaluation, cautious route-finding, and conservative decision-making are going to remain essential. At mid-elevations, the danger is MODERATE. Below 8,000 feet, where less snow has fallen and winds have been lighter, the danger is LOW. Triggering an avalanche on the persistent weak layer near the ground remains unlikely, but some uncertainty lingers as new snow and wind drifting add weight. We haven't seen avalanches break into the old snow yet, but as skies clear and more reports trickle in, that could change. Steep, rocky, wind-loaded northerly terrain with a thin snowpack is the most suspect. Higher in the snowpack, a thin crust with facets could allow any avalanche to break wider and larger than expected.",
+ "date": "2026-12-07",
+ "issued": "Issued by Drew Hardesty on Monday morning, December 7, 2026",
+ "overall": 2,
+ "summary": "Pockets of MODERATE avalanche danger exist in the mid and upper elevations. You can still trigger a soft slab up to 18\" thick and these will be most prevalent in the windier high elevation bands along the north side of the compass. It's unlikely but not impossible that an avalanche may step down into older weak sugary faceted snow or along a healing *structural interface* formed within the last week or two. Normal caution and safe travel protocol remain strongly advised.",
  "danger": [
   [
-   3,
-   3,
-   3,
-   3,
-   3,
-   3,
-   3,
-   3
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
   ],
   [
    2,
    2,
    2,
-   2,
-   2,
-   2,
+   1,
+   1,
+   1,
    2,
    2
   ],
@@ -36,53 +36,13 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-081411-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261207-071708-0.png",
  "problems": [
-  {
-   "type": "Wind drifted snow",
-   "like": 2,
-   "size": 1,
-   "note": "Strong winds and fresh snow continue to build sensitive wind slabs. Expect them on all upper-elevation slopes and on mid-elevation terrain features where drifting snow collects. Over the last 72 hours, winds have blown from nearly every direction, including an east-northeast flow that could load west- and south-facing slopes. Expect fresh drifts on any aspect. As we move further from the initial loading event, slabs may become harder to trigger but larger when they do. That means you might get farther out onto a slope before it breaks. Look for signs of wind-drifted snow, like smooth, pillow-s",
-   "rose": [
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-081411-3.png",
-   "unsure": 0
-  },
   {
    "type": "New snow",
    "like": 1,
    "size": 1,
-   "note": "Outside the wind zone, in sheltered terrain, yesterday's storm snow may remain sensitive. Fast-running sluffs and shallow soft slabs are possible. Watch for signs of instability such as cracking. Even a small slide can have serious consequences in steep terrain or above cliffs.",
+   "note": "While the likelihood is diminishing, you may still be able to trigger a lingering soft slab avalanche from the recent storm snow in steep terrain today. Soft slabs will be more prevalent in the higher elevation bands where there was more blowing and drifting of snow around the compass. The newest soft slabs are developing on the north and west side of the compass this morning along the 10 and 11,000' level. Trend: more stable overall but keep an eye on developing slabs along the higher elevations.",
    "rose": [
     [
      1,
@@ -115,14 +75,14 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-081411-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261207-071708-3.png",
    "unsure": 0
   },
   {
    "type": "Persistent weak layer",
-   "like": 0,
+   "like": 1,
    "size": 1,
-   "note": "Triggering an avalanche on the persistent weak layer of old, sugary, faceted snow near the ground remains unlikely. The last reported backcountry avalanche on this layer was nearly two weeks ago, and field observations suggest it's mostly stable. We haven't seen any avalanches break into it during this storm, but new snow and continued wind loading keep adding weight. As skies clear and more reports trickle in, that story could change. We're also tracking a newer weak layer: a thin crust with small-grained facets that formed Thursday, December 3, from rime, rain, and surface melting before Fri",
+   "note": "Saturday's avalanche accident near Sunset Peak failed along a weak sugary faceted layer formed early season, but it may have been a repeater avalanche - one that previously avalanched with the storms Nov 20th. I mention this because we haven't heard of any other avalanches on this layering and repeater avalanches involve thinner slabs an lingering facets that often remain weak, loose, and prone to avalanching (sometimes again and again). I view this as a good thing and my sense is that these older weaker layers continue to trend toward dormancy. Bottom Line here is that - because of the signif",
    "rose": [
     [
      1,
@@ -155,10 +115,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261206-081411-7.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261207-071708-5.png",
    "unsure": 3
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-06T15:36:35.762Z"
+ "fetched": "2026-12-07T14:27:36.883Z"
 }
