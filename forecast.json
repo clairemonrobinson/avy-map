@@ -1,8 +1,8 @@
 {
- "date": "2026-12-07",
- "issued": "Issued by Drew Hardesty on Monday morning, December 7, 2026",
+ "date": "2026-12-08",
+ "issued": "Issued by Drew Hardesty on Tuesday morning, December 8, 2026",
  "overall": 2,
- "summary": "Pockets of MODERATE avalanche danger exist in the mid and upper elevations. You can still trigger a soft slab up to 18\" thick and these will be most prevalent in the windier high elevation bands along the north side of the compass. It's unlikely but not impossible that an avalanche may step down into older weak sugary faceted snow or along a healing *structural interface* formed within the last week or two. Normal caution and safe travel protocol remain strongly advised.",
+ "summary": "Most terrain has a LOW avalanche danger. Along the highest elevation bands, however, you'll find pockets of MODERATE for lingering and recently developed slabs of wind drifted snow. Remember that terrain amplifies your overall RISK - there's a difference, per se, in getting caught and carried in the Heart of Darkness versus getting caught near the Mickey Mouse Mine. (-look them up-). It's unlikely but not impossible that an avalanche may step down into older weak sugary faceted snow or along a healing *structural interface* formed within the last week or two. Normal caution and safe travel protocol remain strongly advised.",
  "danger": [
   [
    2,
@@ -15,14 +15,14 @@
    2
   ],
   [
-   2,
-   2,
-   2,
    1,
    1,
    1,
-   2,
-   2
+   1,
+   1,
+   1,
+   1,
+   1
   ],
   [
    1,
@@ -36,24 +36,14 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261207-071708-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261208-062657-0.png",
  "problems": [
   {
-   "type": "New snow",
+   "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "While the likelihood is diminishing, you may still be able to trigger a lingering soft slab avalanche from the recent storm snow in steep terrain today. Soft slabs will be more prevalent in the higher elevation bands where there was more blowing and drifting of snow around the compass. The newest soft slabs are developing on the north and west side of the compass this morning along the 10 and 11,000' level. Trend: more stable overall but keep an eye on developing slabs along the higher elevations.",
+   "note": "Now with the winds from the northwest, you may find pockets of sensitive wind slabs around the compass along the higher elevation bands. These will be 1-2' deep soft slabs and not widely propagating, but they may be particularly sensitive on the east and south facing slopes this morning. You may find that you can trigger them at a distance. Remember that wind slabs look rounded and pillowy and just to the lee of ridgelines and other terrain features.",
    "rose": [
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
     [
      1,
      1,
@@ -73,16 +63,26 @@
      0,
      0,
      0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261207-071708-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261208-062657-3.png",
    "unsure": 0
   },
   {
    "type": "Persistent weak layer",
-   "like": 1,
+   "like": 0,
    "size": 1,
-   "note": "Saturday's avalanche accident near Sunset Peak failed along a weak sugary faceted layer formed early season, but it may have been a repeater avalanche - one that previously avalanched with the storms Nov 20th. I mention this because we haven't heard of any other avalanches on this layering and repeater avalanches involve thinner slabs an lingering facets that often remain weak, loose, and prone to avalanching (sometimes again and again). I view this as a good thing and my sense is that these older weaker layers continue to trend toward dormancy. Bottom Line here is that - because of the signif",
+   "note": "Saturday's avalanche accident near Sunset Peak failed along a weak sugary faceted layer formed early season, but it may have been a repeater avalanche - one that previously avalanched with the storms Nov 20th. I mention this because we haven't heard of any other avalanches on this layering (possibly the Santiago Ridge over the weekend) and repeater avalanches involve thinner slabs an lingering facets that often remain weak, loose, and prone to avalanching (sometimes again and again). I view this as a good thing and my sense is that these older weaker layers continue to trend toward dormancy. B",
    "rose": [
     [
      1,
@@ -115,10 +115,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261207-071708-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261208-062657-5.png",
    "unsure": 3
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-07T14:27:36.883Z"
+ "fetched": "2026-12-08T14:17:53.560Z"
 }
