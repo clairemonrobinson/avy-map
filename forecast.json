@@ -1,8 +1,8 @@
 {
- "date": "2026-12-08",
- "issued": "Issued by Drew Hardesty on Tuesday morning, December 8, 2026",
+ "date": "2026-12-09",
+ "issued": "Issued by Brooke Maushund on Wednesday morning, December 9, 2026",
  "overall": 2,
- "summary": "Most terrain has a LOW avalanche danger. Along the highest elevation bands, however, you'll find pockets of MODERATE for lingering and recently developed slabs of wind drifted snow. Remember that terrain amplifies your overall RISK - there's a difference, per se, in getting caught and carried in the Heart of Darkness versus getting caught near the Mickey Mouse Mine. (-look them up-). It's unlikely but not impossible that an avalanche may step down into older weak sugary faceted snow or along a healing *structural interface* formed within the last week or two. Normal caution and safe travel protocol remain strongly advised.",
+ "summary": "Most terrain is at LOW avalanche danger. MODERATE danger exists on slopes above 9500' where you'll find slabs of wind drifted snow lingering from last weekend, and from our recent sustained winds in the past 2 days. While smaller, these slides can knock you off your feet or machine in more consequential high, exposed alpine terrain. Textured snow surfaces, cornices, and drifts are all signs the wind has been at work. It's unlikely but not impossible that an avalanche may break down into older, weak snow and cause a slide large enough to bury you. Safe travel protocols are always advised, especially when stepping out into new-to-you terrain for the season.",
  "danger": [
   [
    2,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261208-062657-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261209-072318-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Now with the winds from the northwest, you may find pockets of sensitive wind slabs around the compass along the higher elevation bands. These will be 1-2' deep soft slabs and not widely propagating, but they may be particularly sensitive on the east and south facing slopes this morning. You may find that you can trigger them at a distance. Remember that wind slabs look rounded and pillowy and just to the lee of ridgelines and other terrain features.",
+   "note": "Sustained moderate to strong winds shifted around the compass—E/SE to W/NW in the past 24 hours—to blow dry, cold snow into slabs at all aspects at upper elevations. While these are unlikely to propagate widely, expect them to break up to 1-2' deep, and be sensitive to triggering by a rider or skier. There was a report of a party remote-triggering one of these slides, or triggering it from a distance, yesterday in Dry Fork. Textured snow surfaces, drifts, dunes, and pillows are all signs the wind has been at work. The leeward sides of ridges are the most likely places to find a slab of wind-dr",
    "rose": [
     [
      1,
@@ -75,7 +75,7 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261208-062657-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261209-072318-3.png",
    "unsure": 0
   },
   {
@@ -115,10 +115,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261208-062657-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261209-072318-5.png",
    "unsure": 3
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-08T14:17:53.560Z"
+ "fetched": "2026-12-09T14:54:13.024Z"
 }
