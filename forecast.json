@@ -1,8 +1,8 @@
 {
- "date": "2026-12-09",
- "issued": "Issued by Brooke Maushund on Wednesday morning, December 9, 2026",
+ "date": "2026-12-10",
+ "issued": "Issued by Brooke Maushund on Thursday morning, December 10, 2026",
  "overall": 2,
- "summary": "Most terrain is at LOW avalanche danger. MODERATE danger exists on slopes above 9500' where you'll find slabs of wind drifted snow lingering from last weekend, and from our recent sustained winds in the past 2 days. While smaller, these slides can knock you off your feet or machine in more consequential high, exposed alpine terrain. Textured snow surfaces, cornices, and drifts are all signs the wind has been at work. It's unlikely but not impossible that an avalanche may break down into older, weak snow and cause a slide large enough to bury you. Safe travel protocols are always advised, especially when stepping out into new-to-you terrain for the season.",
+ "summary": "MODERATE danger exists on slopes above 9500' where sustained winds over the past three days built slabs up to 1-2' deep of wind drifted snow. Even smaller pockets of wind blown snow can knock you off your feet or machine in more consequential, exposed terrain above cliffs, or in confined features like couloirs. Textured snow surfaces, cornices, and drifts are all signs the wind has been at work. At low and mid elevations, the danger is LOW. It's unlikely but not impossible that an avalanche may break down into older, weak snow and cause a slide large enough to bury you.",
  "danger": [
   [
    2,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261209-072318-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261210-073710-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Sustained moderate to strong winds shifted around the compass—E/SE to W/NW in the past 24 hours—to blow dry, cold snow into slabs at all aspects at upper elevations. While these are unlikely to propagate widely, expect them to break up to 1-2' deep, and be sensitive to triggering by a rider or skier. There was a report of a party remote-triggering one of these slides, or triggering it from a distance, yesterday in Dry Fork. Textured snow surfaces, drifts, dunes, and pillows are all signs the wind has been at work. The leeward sides of ridges are the most likely places to find a slab of wind-dr",
+   "note": "Sustained moderate to extreme winds since Tuesday shifted around the compass to blow dry, cold snow into slabs at all aspects at upper elevations. While these are unlikely to propagate widely, expect them to break up to 1-2' deep, and be sensitive to triggering by a rider or skier. There was a report of a party remote-triggering one of these slides, or triggering it from a distance Tuesday in Dry Fork. Textured snow surfaces, drifts, dunes, and pillows are all signs the wind has been at work. Leeward sides of ridges are the most likely places to find wind-drifted snow. Mid-slope rolls, convexi",
    "rose": [
     [
      1,
@@ -75,19 +75,19 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261209-072318-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261210-073710-3.png",
    "unsure": 0
   },
   {
    "type": "Persistent weak layer",
    "like": 0,
    "size": 1,
-   "note": "Saturday's avalanche accident near Sunset Peak failed along a weak sugary faceted layer formed early season, but it may have been a repeater avalanche - one that previously avalanched with the storms Nov 20th. I mention this because we haven't heard of any other avalanches on this layering (possibly the Santiago Ridge over the weekend) and repeater avalanches involve thinner slabs an lingering facets that often remain weak, loose, and prone to avalanching (sometimes again and again). I view this as a good thing and my sense is that these older weaker layers continue to trend toward dormancy. B",
+   "note": "We are moving towards dropping the Early Season (October/November) PWL from the forecast. The Sunset Peak avalanche (NW, 10,400') that mostly buried a solo skier on Saturday and possibly the Santiago Ridge avalanche (NE, 10,400') may have broken on this layer, but these are outlier events in our eyes. The Sunset slide may have been a repeater—as the path likely previously avalanched on Nov 20th. Repeated avalanches on the same lingering weak layer do not give the snow in the path the same opportunity to stabilize as the rest of the snowpack around the path. So, they're less representative of t",
    "rose": [
     [
      1,
      1,
-     1,
+     0,
      0,
      0,
      0,
@@ -95,14 +95,14 @@
      1
     ],
     [
-     1,
-     1,
-     1,
      0,
      0,
      0,
-     1,
-     1
+     0,
+     0,
+     0,
+     0,
+     0
     ],
     [
      0,
@@ -115,10 +115,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261209-072318-5.png",
-   "unsure": 3
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261210-073710-5.png",
+   "unsure": 1
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-09T14:54:13.024Z"
+ "fetched": "2026-12-10T14:53:52.912Z"
 }
