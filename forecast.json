@@ -1,9 +1,19 @@
 {
- "date": "2026-12-11",
- "issued": "Issued by Greg Gagne on Friday morning, December 11, 2026",
- "overall": 2,
- "summary": "There is a MODERATE avalanche danger on any upper-elevation slope that is wind-loaded. Slabs of wind-drifted snow 6-12 inches deep can be found on any aspect, but will be most common on northerly-facing slopes. Sensitive, fresh wind drifts may also be found lower down on slopes. All other slopes have a LOW danger.",
+ "date": "2026-12-12",
+ "issued": "Issued by Dave Kelly on Saturday morning, December 12, 2026",
+ "overall": 3,
+ "summary": "There is a CONSIDERABLE avalanche danger in upper elevation terrain where it will be likely for humans to trigger a new or wind-drifted snow avalanche. There is a MODERATE danger at mid elevations and a LOW avalanche danger in lower elevation terrain. There will be great riding to be had on lower angle slopes less than 30 ° in steepness. Steeper slopes above tree line are where you are likely to trigger a new or wind-drifted snow avalanche. These new or wind drifted snow avalanches could be 12\"-24\" deep.",
  "danger": [
+  [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
   [
    2,
    2,
@@ -23,27 +33,27 @@
    1,
    1,
    1
-  ],
-  [
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261211-072000-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261212-060144-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
-   "like": 1,
+   "like": 2,
    "size": 1,
-   "note": "Moderate to strong winds blowing from the west/southwest overnight and into today will create pockets of wind-drifted snow at the upper elevations. Current wind speeds are ideal for transporting snow, and you may find fresh drifts well down off of ridgelines. Fresh wind drifts may be sensitive if they are deposited on top of surface hoar - particularly lower down on slopes where the surface hoar may have been preserved.",
+   "note": "Strong winds combined with 6% fluff is a recipe for wind-drifted snow avalanches. Winds blowing from the west-northwest in the 30's gusting into the 50's and 60's MPH at the highest ridge lines have already been transporting the new snow into soft drifts. Look for and avoid steep slopes with pillowy wind slabs and stay off of slopes that are recently wind-loaded particularly if you see signs such as cracking and collapsing in the new snow. There will be new cornice growth along ridge lines and these fresh cornices will be a sign that the slope below has been wind-loaded. You may unintentionall",
    "rose": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
     [
      1,
      1,
@@ -63,26 +73,56 @@
      0,
      0,
      0
-    ],
-    [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261211-072001-0.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261212-060144-3.png",
+   "unsure": 0
+  },
+  {
+   "type": "New snow",
+   "like": 1,
+   "size": 1,
+   "note": "The new snow may not bond well to the old snow surface which was made up of crusts, wind board, and surface hoar. In many locations the surface hoar was destroyed by sun and wind prior to the new snow falling, but there are places where the surface hoar was buried intact, and sheltered north facing slopes below treeline (I think of Powder Park and Mill D) are likely places where you could trigger a new snow avalanche failing at the new/old interface. The tricky nature of surface hoar means that these avalanches can be triggered remotely and on slopes that you may not consider \"steep\". Take a m",
+   "rose": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261212-060144-5.png",
    "unsure": 0
   },
   {
    "type": "Persistent weak layer",
    "like": 0,
    "size": 1,
-   "note": "We are moving towards dropping the Early Season (October/November) PWL from the forecast. The Sunset Peak avalanche (NW, 10,400') that mostly buried a solo skier on Saturday and possibly the Santiago Ridge avalanche (NE, 10,400') may have broken on this layer, but these are outlier events in our eyes. Aside from these outliers, the October/November facets remain in the snowpack but otherwise have shown minimal reactivity. It is quite unlikely, but not impossible, to trigger a slide that breaks down to this weak old snow. The most suspect terrain is high elevation, northerly slopes with a thinn",
+   "note": "We are moving towards dropping the early season (October/November) persistent weak layer from the forecast. The Sunset Peak accident that mostly buried a solo skier last week may have broken on this layer and I am still wary of steep rocky zones above treeline with a thinner snowpack. This storm will be a good test of this weak layer as most of our recent observations have noted that the facets near the ground are gaining strength. It is unlikely, but not impossible, to trigger an avalanche that breaks down to this weak old snow. The most suspect terrain is high elevation, northerly slopes wit",
    "rose": [
     [
      1,
@@ -115,10 +155,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261211-072001-2.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261212-060144-7.png",
    "unsure": 1
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-11T14:46:50.127Z"
+ "fetched": "2026-12-12T14:24:34.034Z"
 }
