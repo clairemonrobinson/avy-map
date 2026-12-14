@@ -1,18 +1,18 @@
 {
- "date": "2026-12-13",
- "issued": "Issued by Dave Kelly on Sunday morning, December 13, 2026",
- "overall": 3,
- "summary": "In upper elevation terrain there is a CONSIDERABLE avalanche danger where it will be likely for humans to trigger new or wind-drifted snow avalanches. There is a MODERATE avalanche danger in mid elevation terrain and a LOW danger in lower elevation terrain. Avalanches failing into wind-drifted snow may be 1'-3' deep and up to 100' wide. Out of the wind zone the new snow alone is enough to create an avalanche 1'-2' deep failing on the new/old snow interface. Dig down to see how well the new snow is bonded to the old snow surface and itself before committing to a slope.",
+ "date": "2026-12-14",
+ "issued": "Issued by Drew Hardesty on Monday morning, December 14, 2026",
+ "overall": 2,
+ "summary": "Pockets of MODERATE avalanche danger exist for lingering and freshly developing soft slabs of wind drifted snow up to 1-2 feet thick. These may be found around the compass at the mid and upper elevations and may be found well off the ridgelines. Some of these soft drifts may be triggered at a distance. Loose dry sluffs may also be triggered in the steepest terrain.",
  "danger": [
   [
-   3,
-   3,
-   3,
-   3,
-   3,
-   3,
-   3,
-   3
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
   ],
   [
    2,
@@ -35,14 +35,14 @@
    1
   ]
  ],
- "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261213-064432-0.png",
+ "dangerUnsure": 0,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261214-070740-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
-   "like": 2,
+   "like": 1,
    "size": 1,
-   "note": "Steady winds combined with a healthy dose of new snow is a recipe for wind-drifted snow avalanches. Winds continued blowing during the storm and overnight whipping the new snow into soft drifts. Look for and avoid steep slopes with pillowy wind slabs and stay off of slopes that are recently wind-loaded particularly if you see signs such as cracking and collapsing in the new snow. There will be new cornice growth along ridge lines and these fresh cornices will be a sign that the slope below has been wind-loaded. You may unintentionally trigger an avalanche in one of these wind drifts from a dis",
+   "note": "Steady, unceasing northwest winds have continued to erode and drift snow around the compass, even at the mid elevations. And there's plenty of low density snow to blow around. Look for wind whales, and rounded, sculpted features, even to the lee of sub-ridges and other terrain features well off the ridgelines. Prototypical lee terrain will be on east to southeast facing terrain, but - as you can see from Brian Babbitt's photo below - drifting is occurring across the landscape. I think these soft slabs will be pockety, though scattershot across the terrain at the mid and upper elevations.",
    "rose": [
     [
      1,
@@ -75,54 +75,14 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261213-064432-3.png",
-   "unsure": 0
-  },
-  {
-   "type": "New snow",
-   "like": 1,
-   "size": 1,
-   "note": "The new snow may not bond well to the old snow surface which was made up of crusts, wind board, and surface hoar. In many locations the surface hoar was destroyed by sun and wind prior to the new snow falling, but there are places where the surface hoar was buried intact, and sheltered north facing slopes below treeline are likely places where you could trigger a new snow avalanche failing at the new/old interface. The tricky nature of surface hoar means that these avalanches can be triggered remotely and on slopes that you may not consider \"steep\". The new snow packs enough of a punch that yo",
-   "rose": [
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ]
-   ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261213-064432-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261214-070740-3.png",
    "unsure": 0
   },
   {
    "type": "Persistent weak layer",
    "like": 0,
    "size": 1,
-   "note": "We are moving towards dropping the early season (October/November) persistent weak layer from the forecast. The Sunset Peak accident that mostly buried a solo skier last week may have broken on this layer and I am still wary of steep rocky zones above treeline with a thinner snowpack. This storm will be a good test of this weak layer as most of our recent observations have noted that the facets near the ground are gaining strength. It is unlikely, but not impossible, to trigger an avalanche that breaks down to this weak old snow. The most suspect terrain is high elevation, northerly slopes wit",
+   "note": "We are moving towards dropping the early season (October/November) persistent weak layer from the forecast. Most of our recent observations have noted that the facets near the ground are gaining strength. To our knowledge, the last avalanche that stepped into these old persistent weak layers was on December 5th. We may be dragging our feet with this, but a quick straw poll amongst avalanche professionals had everyone's hands in the air when asked if they had ever been burned or surprised by buried persistent layers before. But we're close. So - it is unlikely, but not impossible, to trigger an",
    "rose": [
     [
      1,
@@ -155,10 +115,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261213-064432-7.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261214-070740-5.png",
    "unsure": 1
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-13T14:26:24.301Z"
+ "fetched": "2026-12-14T14:53:02.125Z"
 }
