@@ -1,8 +1,8 @@
 {
- "date": "2026-12-14",
- "issued": "Issued by Drew Hardesty on Monday morning, December 14, 2026",
+ "date": "2026-12-15",
+ "issued": "Issued by Drew Hardesty on Tuesday morning, December 15, 2026",
  "overall": 2,
- "summary": "Pockets of MODERATE avalanche danger exist for lingering and freshly developing soft slabs of wind drifted snow up to 1-2 feet thick. These may be found around the compass at the mid and upper elevations and may be found well off the ridgelines. Some of these soft drifts may be triggered at a distance. Loose dry sluffs may also be triggered in the steepest terrain.",
+ "summary": "Pockets of MODERATE avalanche danger exist for lingering and freshly developing soft and hard slabs of wind drifted snow up to 1-2 feet thick. These may be found around the compass at the mid and upper elevations and may be found well off the ridgelines. Some of these soft drifts may be triggered at a distance.",
  "danger": [
   [
    2,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261214-070740-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261215-052050-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Steady, unceasing northwest winds have continued to erode and drift snow around the compass, even at the mid elevations. And there's plenty of low density snow to blow around. Look for wind whales, and rounded, sculpted features, even to the lee of sub-ridges and other terrain features well off the ridgelines. Prototypical lee terrain will be on east to southeast facing terrain, but - as you can see from Brian Babbitt's photo below - drifting is occurring across the landscape. I think these soft slabs will be pockety, though scattershot across the terrain at the mid and upper elevations.",
+   "note": "Steady, unceasing northwest winds have continued to erode and drift snow around the compass, even at the mid elevations. And there's plenty of low density snow to blow around. Look for wind whales, and rounded, sculpted features, even to the lee of sub-ridges and other terrain features well off the ridgelines. The very strong winds today will produce areas of hard wind slab, even well off the ridgelines. Remember that with soft slabs, you're generally \"in\" the slab and they commonly break at your feet or sled. With hard slabs, you're generally \"on\" the slab and these hard slabs have a nasty ha",
    "rose": [
     [
      1,
@@ -75,7 +75,7 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261214-070740-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261215-052050-3.png",
    "unsure": 0
   },
   {
@@ -115,10 +115,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261214-070740-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261215-052050-5.png",
    "unsure": 1
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-14T14:53:02.125Z"
+ "fetched": "2026-12-15T14:49:38.105Z"
 }
