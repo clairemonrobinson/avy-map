@@ -1,8 +1,8 @@
 {
- "date": "2026-12-16",
- "issued": "Issued by Nikki Champion on Wednesday morning, December 16, 2026",
+ "date": "2026-12-17",
+ "issued": "Issued by Nikki Champion on Thursday morning, December 17, 2026",
  "overall": 2,
- "summary": "The avalanche danger is overall MODERATE at mid and upper elevations. In the most heavily wind-loaded upper-elevation terrain, conditions could be approaching CONSIDERABLE. Strong northwest winds have formed sensitive soft and hard slabs of wind-drifted snow on almost all aspects, and human-triggered avalanches are possible on any steep slope with recent drifting. In isolated areas, these drifts sit on weak near-surface facets and/or surface hoar, and could be triggered remotely or from below. Look for slopes with any signs of wind-drifted snow, such as cracking, collapsing or pillowy snow, and avoid those slopes. Give extra caution to ridgelines, sub-ridges and other features that could act as a catch for the wind. Evaluate snow and terrain carefully today. The avalanche danger is LOW at lower elevations, where less wind and snow have affected the snowpack.",
+ "summary": "The avalanche danger is MODERATE at mid- and upper elevations. Strong winds have formed sensitive soft and hard slabs of wind-drifted snow on almost all aspects, and human-triggered avalanches are possible on any steep slope with recent drifting. In isolated areas, these drifts sit on weak near-surface facets and/or surface hoar, where avalanches could be triggered remotely or from below. Look for slopes with any signs of wind-drifted snow, such as pillowy snow, cracking or collapsing, and avoid those slopes. Evaluate snow and terrain carefully today. The avalanche danger is LOW at lower elevations, where wind and new snow have had less effect on the snowpack.",
  "danger": [
   [
    2,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261216-063629-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261217-061628-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
-   "like": 2,
+   "like": 1,
    "size": 1,
-   "note": "Strong northwest winds continue to move snow at all elevations, and there's still plenty of soft, low-density snow available for transport. With such strong winds, expect sensitive soft and hard slabs of wind-drifted snow on upper-elevation slopes and mid-elevation terrain features where drifting snow accumulates. Winds swirl and change direction as they pass through the mountains, so cross-loading means these drifts can form on almost any aspect. Drifts may also sit much lower off the ridgelines than you'd expect: on the lee side of sub-ridges, along gully walls and below rollovers. Look for ",
+   "note": "Strong winds continue to move snow at all elevations, and there's still soft, low-density snow available for transport. Expect sensitive soft and hard slabs of wind-drifted snow on upper-elevation slopes and mid-elevation terrain features where drifting snow accumulates. Winds swirl and change direction as they pass through the mountains, and this cross-loading means drifts can form on almost any aspect. Drifts may also sit much lower off the ridgelines than you'd expect: on the lee side of sub-ridges, along gully walls and below rollovers. Look for slopes with any signs of wind-drifted snow, ",
    "rose": [
     [
      1,
@@ -75,10 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261216-063629-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261217-061628-3.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-16T13:51:33.206Z"
+ "fetched": "2026-12-17T13:52:45.753Z"
 }
