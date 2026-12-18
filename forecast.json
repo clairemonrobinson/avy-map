@@ -1,8 +1,8 @@
 {
- "date": "2026-12-17",
- "issued": "Issued by Nikki Champion on Thursday morning, December 17, 2026",
+ "date": "2026-12-18",
+ "issued": "Issued by Greg Gagne on Friday morning, December 18, 2026",
  "overall": 2,
- "summary": "The avalanche danger is MODERATE at mid- and upper elevations. Strong winds have formed sensitive soft and hard slabs of wind-drifted snow on almost all aspects, and human-triggered avalanches are possible on any steep slope with recent drifting. In isolated areas, these drifts sit on weak near-surface facets and/or surface hoar, where avalanches could be triggered remotely or from below. Look for slopes with any signs of wind-drifted snow, such as pillowy snow, cracking or collapsing, and avoid those slopes. Evaluate snow and terrain carefully today. The avalanche danger is LOW at lower elevations, where wind and new snow have had less effect on the snowpack.",
+ "summary": "There is a MODERATE avalanche danger on mid and upper elevation slopes where sustained winds over the past several days have created soft and hard slabs of wind-drifted snow. Wind drifts will be most prominent on slopes facing north through east, although they can be found on any aspect, including well down off of ridgelines. Watch for evidence of wind-drifted snow, such as rounded, dense pillows of snow; cracking or collapsing are signs of instability. The avalanche danger is LOW at lower elevations.",
  "danger": [
   [
    2,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261217-061628-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261218-064225-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Strong winds continue to move snow at all elevations, and there's still soft, low-density snow available for transport. Expect sensitive soft and hard slabs of wind-drifted snow on upper-elevation slopes and mid-elevation terrain features where drifting snow accumulates. Winds swirl and change direction as they pass through the mountains, and this cross-loading means drifts can form on almost any aspect. Drifts may also sit much lower off the ridgelines than you'd expect: on the lee side of sub-ridges, along gully walls and below rollovers. Look for slopes with any signs of wind-drifted snow, ",
+   "note": "Several days of moderate to strong winds blowing from westerly directions have created soft and hard slabs of wind-drifted snow at the mid and upper elevations. Although most wind drifts can be found on leeward* aspects facing north and east, strong winds can drift snow onto any aspect, especially around terrain features such as sub-ridges and gully walls. Wind drifts can also be found well-down off of ridgelines, and they may be sensitive if they are sitting on top of weaker snow buried down 6-18\" down from the snow surface - see below for more details. (*A leeward aspect is opposite of the w",
    "rose": [
     [
      1,
@@ -75,10 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261217-061628-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261218-064226-0.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-17T13:52:45.753Z"
+ "fetched": "2026-12-18T13:47:14.728Z"
 }
