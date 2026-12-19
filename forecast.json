@@ -1,8 +1,8 @@
 {
- "date": "2026-12-18",
- "issued": "Issued by Greg Gagne on Friday morning, December 18, 2026",
+ "date": "2026-12-19",
+ "issued": "Issued by Brooke Maushund on Saturday morning, December 19, 2026",
  "overall": 2,
- "summary": "There is a MODERATE avalanche danger on mid and upper elevation slopes where sustained winds over the past several days have created soft and hard slabs of wind-drifted snow. Wind drifts will be most prominent on slopes facing north through east, although they can be found on any aspect, including well down off of ridgelines. Watch for evidence of wind-drifted snow, such as rounded, dense pillows of snow; cracking or collapsing are signs of instability. The avalanche danger is LOW at lower elevations.",
+ "summary": "While you will find a LOW avalanche danger in much terrain, there is an overall pockety MODERATE on mid and upper elevation slopes. Here, sustained winds have created soft and hard slabs of wind-drifted snow that are possible for you to trigger with your machine, board, or skis. Drifts, dunes, pillows, and textured snow surfaces are a sign the wind has been at work. What do we mean by \"pockety\"? See the Forecaster's Corner at the bottom for more information.",
  "danger": [
   [
    2,
@@ -20,9 +20,9 @@
    2,
    2,
    2,
-   2,
-   2,
-   2
+   1,
+   1,
+   1
   ],
   [
    1,
@@ -35,14 +35,14 @@
    1
   ]
  ],
- "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261219-005603-8.png",
+ "dangerUnsure": 1,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261219-070328-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Several days of moderate to strong winds blowing from westerly directions have created soft and hard slabs of wind-drifted snow at the mid and upper elevations. Although most wind drifts can be found on leeward* aspects facing north and east, strong winds can drift snow onto any aspect, especially around terrain features such as sub-ridges and gully walls. Wind drifts can also be found well-down off of ridgelines, and they may be sensitive if they are sitting on top of weaker snow buried down 6-18\" down from the snow surface - see below for more details. (*A leeward aspect is opposite of the w",
+   "note": "The winds have been the main story of the snowpack over the course of the past four days. Sustained moderate to strong winds from the west have built hard and soft slabs of wind-drifted snow up to 1.5 feet deep at upper and mid-elevations. You are most likely to find these drifts on slopes just below ridgeline facing N-E-SE, however winds can drift snow onto any aspects around terrain features such as sub-ridges, gullies, and mid-slope rollovers. Drifts, dunes, pillows, and textured snow surfaces are signs the wind has been at work. Wind-textured snow surfaces in Broads Fork. (Photo: Grainger)",
    "rose": [
     [
      1,
@@ -60,9 +60,9 @@
      1,
      1,
      1,
-     1,
-     1,
-     1
+     0,
+     0,
+     0
     ],
     [
      0,
@@ -75,10 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261219-005603-11.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261219-070328-3.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-19T13:36:15.057Z"
+ "fetched": "2026-12-19T14:09:58.632Z"
 }
