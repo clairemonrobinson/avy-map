@@ -2,7 +2,7 @@
  "date": "2026-12-20",
  "issued": "Issued by Brooke Maushund on Sunday morning, December 20, 2026",
  "overall": 2,
- "summary": "While you will find a LOW avalanche danger in most terrain, there is an overall pockety MODERATE danger on upper elevation slopes. Here, sustained winds created slabs of wind-drifted snow that you could trigger with your machine, board, or skis. Drifts, dunes, pillows, and textured snow surfaces signs the wind has been at work. What do we mean by \"pockety\"? See the Forecaster's Corner at the bottom for more information.",
+ "summary": "While you will find a LOW avalanche danger in most terrain, there is an overall pockety MODERATE danger on upper elevation slopes. Here, sustained winds created slabs of wind-drifted snow that you could trigger with your machine, board, or skis. Drifts, dunes, pillows, and textured snow surfaces are signs the wind has been at work. What do we mean by \"pockety\"? See the Forecaster's Corner at the bottom for more information.",
  "danger": [
   [
    2,
@@ -36,7 +36,7 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261220-064545-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261220-070542-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
@@ -75,10 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261220-064545-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261220-070542-3.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-20T13:48:19.336Z"
+ "fetched": "2026-12-20T14:35:27.623Z"
 }
