@@ -1,9 +1,19 @@
 {
- "date": "2026-12-20",
- "issued": "Issued by Brooke Maushund on Sunday morning, December 20, 2026",
+ "date": "2026-12-21",
+ "issued": "Issued by Trent Meisenheimer on Monday morning, December 21, 2026",
  "overall": 2,
- "summary": "While you will find a LOW avalanche danger in most terrain, there is an overall pockety MODERATE danger on upper elevation slopes. Here, sustained winds created slabs of wind-drifted snow that you could trigger with your machine, board, or skis. Drifts, dunes, pillows, and textured snow surfaces are signs the wind has been at work. What do we mean by \"pockety\"? See the Forecaster's Corner at the bottom for more information.",
+ "summary": "Today, the avalanche danger will rise to MODERATE on all steep slopes at the mid and upper elevations due to recent strong winds and new snowfall. Human-triggered avalanches are possible in both old and fresh slabs of wind-drifted snow and could break 1–2 feet deep. As the snow stacks up throughout the day, also watch for dry-loose avalanches and shallow soft slabs failing within the new snow. Avoid steep, wind-loaded slopes and be mindful of increasing avalanche danger as the storm progresses.",
  "danger": [
+  [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
   [
    2,
    2,
@@ -23,27 +33,27 @@
    1,
    1,
    1
-  ],
-  [
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1
   ]
  ],
- "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261220-070542-0.png",
+ "dangerUnsure": 0,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261221-064153-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "The winds have been the main story of the snowpack over the course of the past week. Sustained moderate to strong winds from the west built slabs of wind drifted snow up to 1.5 feet deep at upper and mid-elevations. You are most likely to find these drifts on slopes just below ridgeline facing N-E-SE, however be on the look out at the upper end of mid-elevations around terrain features such as sub-ridges, gullies, and mid-slope rollovers. Drifts, dunes, pillows, and textured snow surfaces are signs the wind has been at work. Wind-textured snow surfaces in Broads Fork. (Photo: Grainger) While i",
+   "note": "I'm always surprised by how much the wind can change the mountain landscape. Even with seemingly little snow available for transport, the wind always seems to find something to move and somewhere to deposit it. Over the past several days, we've seen strong northwesterly winds, followed by a round of strong southerly winds that continues this morning. There are three things on my mind today: Old wind drifts: Strong northwest winds earlier in the week created hard slabs of wind-drifted snow. These older slabs may be stubborn to trigger but could break well above you once initiated. Fresh wind dr",
    "rose": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
     [
      1,
      1,
@@ -63,22 +73,52 @@
      0,
      0,
      0
-    ],
-    [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261220-070542-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261221-064153-3.png",
+   "unsure": 0
+  },
+  {
+   "type": "New snow",
+   "like": 1,
+   "size": 1,
+   "note": "A burst of snowfall is expected this morning following the passage of the cold front. As the snow stacks up, I'd be on guard for dry-loose avalanches (sluffs) and shallow, soft slabs failing within the new snow or at the old-snow surface. Unlike wind-drifted snow, this problem can occur on any aspect where enough new snow accumulates. Shovel tilt tests and small, inconsequential test slopes are great tools for seeing how the new snow is behaving. Experienced riders can also use slope cuts to manage shallow new snow instabilities. Pay attention to what's below you, because even a small avalanch",
+   "rose": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261221-064153-5.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-20T14:35:27.623Z"
+ "fetched": "2026-12-21T13:56:26.720Z"
 }
