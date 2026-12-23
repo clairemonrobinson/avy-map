@@ -1,8 +1,8 @@
 {
- "date": "2026-12-22",
- "issued": "Issued by Trent Meisenheimer on Tuesday morning, December 22, 2026",
+ "date": "2026-12-23",
+ "issued": "Issued by Drew Hardesty on Wednesday morning, December 23, 2026",
  "overall": 2,
- "summary": "The avalanche danger is MODERATE on all steep mid- and upper-elevation slopes, where human-triggered avalanches involving wind-drifted snow are possible. Fresh wind drifts could be 1–2 feet deep and will grow in size and distribution as northwest winds increase throughout the day. On steep, sustained slopes of all aspects, expect dry-loose avalanches that could entrain enough snow to catch and carry you. Today is a great day to seek out sheltered, lower-angle terrain away from steeper slopes overhead. You'll reduce your avalanche exposure, likely find the best turning and riding conditions, and escape the bitter wind chills along the exposed ridgelines.",
+ "summary": "A MODERATE danger exists on many slopes in the backcountry. You can trigger both soft slabs and long running sluffs in steep terrain, particularly in - but not limited to - the higher elevation bands. My greatest UNCERTAINTY lies with a buried weak layer a couple feet down that has yet to produce avalanches. Cracking and especially collapsing are sure giveaways of unstable snow. Extra Caution should be observed where this layer exists. Today is a great day to seek out sheltered, lower-angle terrain. You'll reduce your avalanche exposure, likely find the best turning and riding conditions, and escape the bitter wind chills along the exposed ridgelines.",
  "danger": [
   [
    2,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261222-061431-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261223-064139-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Northwest winds are forecast to pick up by mid-morning, and there's plenty of low-density snow available for transport. Be on guard across the mid- and upper-elevation terrain and watch for fresh drifts of wind-blown snow. These soft slabs could be 1–2 feet deep, sensitive to human triggering, and will likely grow in size and distribution as the day progresses. Human-triggered avalanches are possible. Trend: Increasing danger There are two other concerns on my mind today: Old wind drifts: Strong southerly and northwesterly winds earlier this week created hard slabs of wind-drifted snow scatter",
+   "note": "Lingering soft slabs of wind drifted snow exist beneath the overnight snowfall on primarily north through east through south facing terrain. These soft drifts will be up to 2 feet thick in some areas and may still be sensitive to provocation. Note that the winds swirled and moved snow along many mid-elevation zones yesterday as well; don't let your guard down. My capital U Uncertainty lies with a layer of faceted snow and surface hoar that was buried on Friday December 11th. With all the subsequent storm snow, this layer sits uneasily 1.5-3 feet below the surface. It's quite easy to identify i",
    "rose": [
     [
      1,
@@ -60,9 +60,9 @@
      1,
      1,
      1,
-     1,
-     1,
-     1
+     0,
+     0,
+     0
     ],
     [
      0,
@@ -75,14 +75,14 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261222-061431-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261223-064139-3.png",
    "unsure": 0
   },
   {
    "type": "New snow",
    "like": 1,
    "size": 1,
-   "note": "Yesterday, many backcountry observers reported sensitive, dry-loose avalanches in the new, low-density snow. In steep, sustained terrain, these avalanches can entrain a surprising amount of snow, pack a punch, and become large enough to catch and carry a person. If you're riding steep terrain today, watch your sluff. Shovel tilt tests and small, low-consequence test slopes are great tools for assessing how the new snow is behaving. Experienced riders can also use slope cuts to manage shallow dry-loose instabilities. Pay close attention to what's below you, as even a small avalanche can carry y",
+   "note": "Sensitivity in the new snow will be less than yesterday, but you can still trigger areas of soft slab and/or - more likely - long running loose dry sluffs in steep and sustained terrain today. The good news is that these should break at your feet or ride; the bad news is that they may be big enough to knock you off your feet and drag you through steep and unforgiving terrain. Note all elevations are included as the low elevation bands picked up 6-12\" of storm snow. ^^^5 star snow research continues at the University of Utah - Ben Silberman, Travis Morrison - many others - have been researching",
    "rose": [
     [
      1,
@@ -115,10 +115,10 @@
      1
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261222-061431-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261223-064139-5.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-22T13:56:14.654Z"
+ "fetched": "2026-12-23T13:54:54.478Z"
 }
