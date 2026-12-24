@@ -1,19 +1,9 @@
 {
- "date": "2026-12-23",
- "issued": "Issued by Drew Hardesty on Wednesday morning, December 23, 2026",
+ "date": "2026-12-24",
+ "issued": "Issued by Drew Hardesty on Thursday morning, December 24, 2026",
  "overall": 2,
- "summary": "A MODERATE danger exists on many slopes in the backcountry. You can trigger both soft slabs and long running sluffs in steep terrain, particularly in - but not limited to - the higher elevation bands. My greatest UNCERTAINTY lies with a buried weak layer a couple feet down that has yet to produce avalanches. Cracking and especially collapsing are sure giveaways of unstable snow. Extra Caution should be observed where this layer exists. Today is a great day to seek out sheltered, lower-angle terrain. You'll reduce your avalanche exposure, likely find the best turning and riding conditions, and escape the bitter wind chills along the exposed ridgelines.",
+ "summary": "A great swath of terrain has LOW avalanche danger and excellent skiing and riding. IF you're looking for MODERATE, you'll find it on recently wind drifted slopes primarily in the upper elevation bands and more pronounced on north to east to south facing slopes. Consider shooting cracks or collapsing wind pillows a *STOP* sign. My greatest UNCERTAINTY lies with a buried weak layer a couple feet down that has yet to produce avalanches...you can avoid this uncertainty by riding solar aspects or be worry-free on low angle terrain.",
  "danger": [
-  [
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2
-  ],
   [
    2,
    2,
@@ -33,16 +23,26 @@
    1,
    1,
    1
+  ],
+  [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
   ]
  ],
- "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261223-082618-0.png",
+ "dangerUnsure": 1,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261224-055655-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Lingering soft slabs of wind drifted snow exist beneath the overnight snowfall on primarily north through east through south facing terrain. These soft drifts will be up to 2 feet thick in some areas and may still be sensitive to provocation. Note that the winds swirled and moved snow along many mid-elevation zones yesterday as well; don't let your guard down. My capital U Uncertainty lies with a layer of faceted snow and surface hoar that was buried on Friday December 11th. With all the subsequent storm snow, this layer sits uneasily 1.5-3 feet below the surface. It's quite easy to identify i",
+   "note": "If you're looking, you'll find soft slabs of wind drifted snow in steep terrain today. I don't think they'll be widespread, but pockety and inconsistent. Ski cuts and cornice drops can be effective (but not guaranteed) means of wind slab identification and mitigation; though these techniques are inherently dangerous. I would imagine the drifts would be more prevalent on north to east to south facing terrain, but - as always - terrain has a way of eddying and swirling the snow into unexpected patterns. My capital U Uncertainty lies with a layer of faceted snow and surface hoar that was buried o",
    "rose": [
     [
      1,
@@ -75,50 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261223-082619-2.png",
-   "unsure": 0
-  },
-  {
-   "type": "New snow",
-   "like": 1,
-   "size": 1,
-   "note": "Sensitivity in the new snow will be less than yesterday, but you can still trigger areas of soft slab and/or - more likely - long running loose dry sluffs in steep and sustained terrain today. The good news is that these should break at your feet or ride; the bad news is that they may be big enough to knock you off your feet and drag you through steep and unforgiving terrain. Note all elevations are included as the low elevation bands picked up 6-12\" of storm snow. ^^^5 star snow research continues at the University of Utah - Ben Silberman, Travis Morrison - many others - have been researching",
-   "rose": [
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
-    ]
-   ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261223-082619-4.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261224-055655-3.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-23T15:32:53.436Z"
+ "fetched": "2026-12-24T13:55:17.471Z"
 }
