@@ -1,8 +1,8 @@
 {
- "date": "2026-12-25",
- "issued": "Issued by Greg Gagne on Friday morning, December 25, 2026",
+ "date": "2026-12-26",
+ "issued": "Issued by Dave Kelly on Saturday morning, December 26, 2026",
  "overall": 2,
- "summary": "The avalanche danger is MODERATE on wind-loaded slopes at the upper-elevations, and on mid-elevation slopes facing north through east. Fresh slabs of wind-drifted snow 8-16\" deep can be found on any aspect, but primarily on slopes facing north through east. Watch for cracking as an indication of unstable snow. The avalanche danger is LOW at low elevations, and mid-elevation slopes facing west and south.",
+ "summary": "There is a MODERATE avalanche danger on all aspects above treeline where it will be possible for humans to trigger wind-drifted snow avalanches. The avalanche danger is LOW on all other aspects and elevations. Look for and avoid signs such as cracking and collapsing in the surface of the snow. You may also see snow drifting and new cornice formation near ridge tops. These cornices will be sensitive and are a sign that the slope below has been wind loaded.",
  "danger": [
   [
    2,
@@ -15,9 +15,9 @@
    2
   ],
   [
-   2,
-   2,
-   2,
+   1,
+   1,
+   1,
    1,
    1,
    1,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261225-073103-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261226-060936-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "Several days of moderate to strong winds have created pockets of wind drifted snow at the upper elevations, and increasing winds this morning blowing from the southwest will create fresh wind drifts 8-16\" that may be sensitive. While most of the drifting can be found above 10,000', you can find some drifting in open terrain as low as 9,000'. Although most wind drifted snow will be found on aspects facing north through east, fresh wind drifts can be found on any aspect at the highest elevations. I expect any avalanches involving fresh wind drifts will occur in soft snow just underneath the wind",
+   "note": "You will find drifts of new snow at and above tree line. While this is more likely to be found on slopes facing north-east-southeast, upper elevation winds have swirled and you could find drifted snow on all aspects above tree line. Yesterday, we saw drifting snow and shallow new cornices above 9,000' on Murdock Peak and another party reported harder wind slabs at 9,600' in Broads Fork. New snow drifts may be enough to take you off your feet and in steep rocky chutes or confined gullies could carry enough mass to bury a person. Photo from Zimmerman-Wall showing snow drifting near 11,000' from ",
    "rose": [
     [
      1,
@@ -55,14 +55,14 @@
      1
     ],
     [
-     1,
-     1,
-     1,
-     1,
      0,
      0,
      0,
-     1
+     0,
+     0,
+     0,
+     0,
+     0
     ],
     [
      0,
@@ -75,10 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261225-073103-3.png",
-   "unsure": 1
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261226-060936-3.png",
+   "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-25T14:36:16.053Z"
+ "fetched": "2026-12-26T13:40:31.222Z"
 }
