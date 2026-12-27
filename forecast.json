@@ -1,8 +1,8 @@
 {
- "date": "2026-12-26",
- "issued": "Issued by Dave Kelly on Saturday morning, December 26, 2026",
+ "date": "2026-12-27",
+ "issued": "Issued by Dave Kelly on Sunday morning, December 27, 2026",
  "overall": 2,
- "summary": "There is a MODERATE avalanche danger on all aspects above treeline where it will be possible for humans to trigger wind-drifted snow avalanches. The avalanche danger is LOW on all other aspects and elevations. Look for and avoid signs such as cracking and collapsing in the surface of the snow. You may also see snow drifting and new cornice formation near ridge tops. These cornices will be sensitive and are a sign that the slope below has been wind loaded.",
+ "summary": "There is a MODERATE avalanche danger on all aspects above treeline and a LOW danger on all other slopes. Steady winds have drifted new snow into sensitive wind drifts in upper elevation terrain. Look for and avoid signs such as cracking and collapsing in the surface of the snow. You may also see snow drifting and new cornice formation near ridge tops. These cornices will be sensitive and are a sign that the slope below has been wind loaded and is to be avoided.",
  "danger": [
   [
    2,
@@ -36,13 +36,13 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261226-060936-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261227-063636-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 1,
-   "note": "You will find drifts of new snow at and above tree line. While this is more likely to be found on slopes facing north-east-southeast, upper elevation winds have swirled and you could find drifted snow on all aspects above tree line. Yesterday, we saw drifting snow and shallow new cornices above 9,000' on Murdock Peak and another party reported harder wind slabs at 9,600' in Broads Fork. New snow drifts may be enough to take you off your feet and in steep rocky chutes or confined gullies could carry enough mass to bury a person. Photo from Zimmerman-Wall showing snow drifting near 11,000' from ",
+   "note": "Today, expect to find drifts of new snow at and above tree line. While this is more likely to be found on slopes facing northwest- north-east; upper elevation winds have swirled and you could find drifted snow on all aspects. Yesterday, there were multiple reports of wind drifting throughout the region including mention of harder wind drifts mid slope. These cross-loaded drifts can form on exposed slopes and on gully features. These harder wind drifts will allow you to get further on the slope before breaking above you and are the types of wind-drifts that can be quite pushy on steeper slopes,",
    "rose": [
     [
      1,
@@ -75,10 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261226-060936-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261227-063636-3.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-26T13:40:31.222Z"
+ "fetched": "2026-12-27T13:42:52.185Z"
 }
