@@ -1,18 +1,18 @@
 {
- "date": "2026-12-27",
- "issued": "Issued by Dave Kelly on Sunday morning, December 27, 2026",
- "overall": 2,
- "summary": "There is a MODERATE avalanche danger on all aspects above treeline and a LOW danger on all other slopes. Steady winds have drifted new snow into sensitive wind drifts in upper elevation terrain. Look for and avoid signs such as cracking and collapsing in the surface of the snow. You may also see snow drifting and new cornice formation near ridge tops. These cornices will be sensitive and are a sign that the slope below has been wind loaded and is to be avoided.",
+ "date": "2026-12-28",
+ "issued": "Issued by Drew Hardesty on Monday morning, December 28, 2026",
+ "overall": 1,
+ "summary": "The avalanche danger is LOW and the snow is generally stable. Anticipate wet loose sluffing in steep sunny terrain, very isolated pockets of hard and soft wind slab, and increasingly tender cornices along the ridgelines. Remember that RISK is inherent in mountain travel and caution is advised in steep terrain. *Any roof in a mountain neighborhood that is still holding onto snow may shed today. Keep an eye out for children playing or people shoveling near rooflines.*",
  "danger": [
   [
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2,
-   2
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
   ],
   [
    1,
@@ -35,14 +35,14 @@
    1
   ]
  ],
- "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261227-063636-0.png",
+ "dangerUnsure": 0,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261228-054733-0.png",
  "problems": [
   {
-   "type": "Wind drifted snow",
+   "type": "Normal Caution",
    "like": 1,
    "size": 1,
-   "note": "Today, expect to find drifts of new snow at and above tree line. While this is more likely to be found on slopes facing northwest- north-east; upper elevation winds have swirled and you could find drifted snow on all aspects. Yesterday, there were multiple reports of wind drifting throughout the region including mention of harder wind drifts mid slope. These cross-loaded drifts can form on exposed slopes and on gully features. These harder wind drifts will allow you to get further on the slope before breaking above you and are the types of wind-drifts that can be quite pushy on steeper slopes,",
+   "note": "This is not a specific avalanche problem. It is used by UAC forecasters most often when avalanche conditions are generally safe and there is no predominate avalanche problem. Any avalanche type is possible but the most common would be wind slab, loose wet, and loose dry avalanches and they would be expected to be small. Do not approach a Normal Caution avalanche problem as an “anything goes” situation. Continue to keep your guard up and look for any signs of snow instability. Evaluate snow and weather conditions as you travel. photo Kapacinskas & Gagne",
    "rose": [
     [
      1,
@@ -55,30 +55,30 @@
      1
     ],
     [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
     ],
     [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261227-063636-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261228-054733-3.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-27T13:42:52.185Z"
+ "fetched": "2026-12-28T13:59:06.008Z"
 }
