@@ -1,18 +1,18 @@
 {
- "date": "2026-12-28",
- "issued": "Issued by Drew Hardesty on Monday morning, December 28, 2026",
- "overall": 1,
- "summary": "The avalanche danger is LOW and the snow is generally stable. Anticipate wet loose sluffing in steep sunny terrain, very isolated pockets of hard and soft wind slab, and increasingly tender cornices along the ridgelines. Remember that RISK is inherent in mountain travel and caution is advised in steep terrain. *Any roof in a mountain neighborhood that is still holding onto snow may shed today. Keep an eye out for children playing or people shoveling near rooflines.*",
+ "date": "2026-12-29",
+ "issued": "Issued by Drew Hardesty on Tuesday morning, December 29, 2026",
+ "overall": 2,
+ "summary": "Most terrain continues to have an overall LOW avalanche danger. Areas of MODERATE, however, now exist for pockets of fresh wind drifts that may be sensitive to the weight of a person. These drifts will primarily be along the higher elevation bands and more pronounced on west to north to east facing slopes; even cross-loaded off subridges. Cornices will also be more sensitive and tender with the warm temps and strong wind. With a significant storm on the doorstep, we expect a rising avalanche danger over the next several days...",
  "danger": [
   [
+   2,
+   2,
    1,
    1,
    1,
    1,
    1,
-   1,
-   1,
-   1
+   2
   ],
   [
    1,
@@ -36,49 +36,49 @@
   ]
  ],
  "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261228-054733-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261229-061140-0.png",
  "problems": [
   {
-   "type": "Normal Caution",
+   "type": "Wind drifted snow",
    "like": 1,
-   "size": 1,
-   "note": "This is not a specific avalanche problem. It is used by UAC forecasters most often when avalanche conditions are generally safe and there is no predominate avalanche problem. Any avalanche type is possible but the most common would be wind slab, loose wet, and loose dry avalanches and they would be expected to be small. Do not approach a Normal Caution avalanche problem as an “anything goes” situation. Continue to keep your guard up and look for any signs of snow instability. Evaluate snow and weather conditions as you travel. photo Kapacinskas & Gagne",
+   "size": 0,
+   "note": "I am always impressed how searing winds can find any and all available snow and build cohesive and unstable slabs of snow. While most terrain continues to have an overall LOW avalanche danger; my forecast is that you'll find localized booby-traps of wind slab loaded and cross-loaded generally on west to north to east facing slopes and primarily (but not limited to) the higher elevation bands. These drifts will look smooth and rounded; sometimes scalloped and wavy. They may collapse or bark at you. Shooting cracks are clear signs of unstable snow.",
    "rose": [
     [
      1,
      1,
-     1,
-     1,
-     1,
-     1,
-     1,
+     0,
+     0,
+     0,
+     0,
+     0,
      1
     ],
     [
      1,
      1,
      1,
-     1,
-     1,
-     1,
+     0,
+     0,
+     0,
      1,
      1
     ],
     [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261228-054733-3.png",
-   "unsure": 0
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261229-061140-3.png",
+   "unsure": 2
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-28T13:59:06.008Z"
+ "fetched": "2026-12-29T13:55:37.014Z"
 }
