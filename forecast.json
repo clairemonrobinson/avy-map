@@ -1,17 +1,17 @@
 {
- "date": "2026-12-29",
- "issued": "Issued by Drew Hardesty on Tuesday morning, December 29, 2026",
+ "date": "2026-12-30",
+ "issued": "Issued by Nikki Champion on Wednesday morning, December 30, 2026",
  "overall": 2,
- "summary": "Most terrain continues to have an overall LOW avalanche danger. Areas of MODERATE, however, now exist for pockets of fresh wind drifts that may be sensitive to the weight of a person. These drifts will primarily be along the higher elevation bands and more pronounced on west to north to east facing slopes; even cross-loaded off subridges. Cornices will also be more sensitive and tender with the warm temps and strong wind. With a significant storm on the doorstep, we expect a rising avalanche danger over the next several days...",
+ "summary": "Ahead of the storm, the avalanche danger is generally LOW, with areas of MODERATE on upper-elevation slopes. It's possible to trigger an avalanche in isolated wind drifts. These drifts are most likely on slopes facing west to north to east, but with winds this strong, they could be found on any aspect and even on mid-elevation terrain features that catch blowing snow. Look for slopes with any signs of wind-drifted snow, and avoid those slopes. Give cornices, and slopes below cornices, a wide berth. Evaluate snow and terrain carefully today. The avalanche danger will rise tonight and Thursday with heavier, denser snow and continued strong winds. Pay attention to changing conditions.",
  "danger": [
   [
    2,
    2,
-   1,
-   1,
-   1,
-   1,
-   1,
+   2,
+   2,
+   2,
+   2,
+   2,
    2
   ],
   [
@@ -35,23 +35,23 @@
    1
   ]
  ],
- "dangerUnsure": 0,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261229-061140-0.png",
+ "dangerUnsure": 1,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261230-064002-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
    "size": 0,
-   "note": "I am always impressed how searing winds can find any and all available snow and build cohesive and unstable slabs of snow. While most terrain continues to have an overall LOW avalanche danger; my forecast is that you'll find localized booby-traps of wind slab loaded and cross-loaded generally on west to north to east facing slopes and primarily (but not limited to) the higher elevation bands. These drifts will look smooth and rounded; sometimes scalloped and wavy. They may collapse or bark at you. Shooting cracks are clear signs of unstable snow.",
+   "note": "The overall avalanche danger is LOW this morning as the storm begins to move in. The main concern for now is isolated slabs of wind-drifted snow. These drifts are most likely on upper-elevation slopes facing west through north through east, though similar pockets are possible on mid-elevation terrain features where drifting snow accumulates. Strong winds can cross-load terrain and form both soft and hard slabs on any aspect. Give extra caution to ridgelines, sub-ridges, gully walls, and other features that could act as a catch for the wind. Look for snow that appears smooth and rounded, or sca",
    "rose": [
     [
      1,
      1,
-     0,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
+     1,
      1
     ],
     [
@@ -75,10 +75,10 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261229-061140-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261230-064003-0.png",
    "unsure": 2
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-29T13:55:37.014Z"
+ "fetched": "2026-12-30T13:55:13.324Z"
 }
