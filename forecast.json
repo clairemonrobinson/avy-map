@@ -1,9 +1,19 @@
 {
- "date": "2026-12-30",
- "issued": "Issued by Nikki Champion on Wednesday morning, December 30, 2026",
- "overall": 2,
- "summary": "Ahead of the storm, the avalanche danger is generally LOW, with areas of MODERATE on upper-elevation slopes. It's possible to trigger an avalanche in isolated wind drifts. These drifts are most likely on slopes facing west to north to east, but with winds this strong, they could be found on any aspect and even on mid-elevation terrain features that catch blowing snow. Look for slopes with any signs of wind-drifted snow, and avoid those slopes. Give cornices, and slopes below cornices, a wide berth. Evaluate snow and terrain carefully today. The avalanche danger will rise tonight and Thursday with heavier, denser snow and continued strong winds. Pay attention to changing conditions.",
+ "date": "2026-12-31",
+ "issued": "Issued by Nikki Champion on Thursday morning, December 31, 2026",
+ "overall": 3,
+ "summary": "This morning, the avalanche danger is MODERATE on all upper-elevation slopes and on mid-elevation slopes facing west to north to east, where it's possible to trigger an avalanche in new or wind-drifted snow. As strong winds and heavy snowfall move in, the danger could rise by this afternoon and early evening. Upper-elevation slopes facing west to north to east could reach CONSIDERABLE, where human-triggered avalanches may become likely. The remaining mid-elevation slopes could rise to MODERATE. Leeward slopes will hold the most drifted snow, but with winds this strong, drifts could be found on any aspect. Avoid any steep slope with signs of wind-drifted snow, and watch for cracking, collapsing, and periods of high snowfall rates. Evaluate snow and terrain carefully today, and step back to lower-angled, wind-sheltered terrain as the danger rises. More snow and wind are expected overnight.",
  "danger": [
+  [
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3
+  ],
   [
    2,
    2,
@@ -23,26 +33,16 @@
    1,
    1,
    1
-  ],
-  [
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1
   ]
  ],
- "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261231-005604-8.png",
+ "dangerUnsure": 0,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261231-070208-0.png",
  "problems": [
   {
    "type": "Wind drifted snow",
    "like": 1,
-   "size": 0,
-   "note": "The overall avalanche danger is LOW this morning as the storm begins to move in. The main concern for now is isolated slabs of wind-drifted snow. These drifts are most likely on upper-elevation slopes facing west through north through east, though similar pockets are possible on mid-elevation terrain features where drifting snow accumulates. Strong winds can cross-load terrain and form both soft and hard slabs on any aspect. Give extra caution to ridgelines, sub-ridges, gully walls, and other features that could act as a catch for the wind. Look for snow that appears smooth and rounded, or sca",
+   "size": 1,
+   "note": "As new snow moves in, accompanied by strong winds, expect fresh slabs of wind-drifted snow to develop at mid- and upper elevations. Slabs will be most pronounced on leeward slopes, but cross-loading can build drifts on any aspect as winds swirl and change direction through the mountains. Give extra caution to ridgelines, sub-ridges, gully walls, and other features that could act as a catch for the wind. Watch for blowing and drifting snow, and avoid slopes where the surface looks smooth and rounded or scalloped and wavy. Wind-drifted snow may also sound hollow. Shooting cracks and collapsing a",
    "rose": [
     [
      1,
@@ -75,10 +75,50 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261231-005604-11.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261231-070209-0.png",
    "unsure": 2
+  },
+  {
+   "type": "New snow",
+   "like": 1,
+   "size": 0,
+   "note": "As snowfall totals increase, so will the avalanche danger. By tomorrow morning, the Wasatch could see 8–24\" of new snow, with multiple periods of high snowfall rates expected later this morning and overnight. When snowfall rates are high, generally greater than 1\" per hour, avalanches could be easier to trigger, and the new snow is more likely to act as a cohesive slab. Even out of the wind zone, new snow avalanches are possible on steep, sheltered slopes. Pay attention to changing conditions, especially increases in snowfall rates. Today, the type of avalanche, loose or soft slab, will come d",
+   "rose": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202612/20261231-070209-2.png",
+   "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2026-12-31T13:55:32.282Z"
+ "fetched": "2026-12-31T14:48:21.900Z"
 }
