@@ -1,9 +1,19 @@
 {
- "date": "2027-01-01",
- "issued": "Issued by Greg Gagne on Friday morning, January 1, 2027",
+ "date": "2027-01-02",
+ "issued": "Issued by Brooke Maushund on Saturday morning, January 2, 2027",
  "overall": 3,
- "summary": "Strong winds and heavy snowfall have created a CONSIDERABLE avalanche danger at the upper elevations where human-triggered avalanches are likely, and a MODERATE danger at mid elevations where human-triggered avalanches are possible. Avalanches are most likely to occur on wind-loaded slopes - particularly north-facing - at both the mid and upper elevations. Watch for signs of instability such as cracking and/or collapsing. The dense snow will provide superb riding conditions on wind-sheltered, low-angled slopes away from avalanche terrain. Although there is a Low danger at low elevations, small avalanches involving wet-loose snow can occur on steep, northerly slopes below 8,000'",
+ "summary": "Dangerous, complex, and tricky avalanche conditions exist. The avalanche danger is CONSIDERABLE in mid and upper elevation terrain where weak snow from earlier in the season is buried. You may not see any warning signs in terrain you are traveling through before triggering a slide 2-4’ deep, potentially from a distance. Avalanches are most likely to occur on slopes where the wind has drifted snow. Another storm with more wind will increase danger throughout the day. *The danger is even more pronounced on the periphery of the Cottonwoods and in thinner snowpack areas* We have high uncertainty in the snowpack. Today is the day someone may get tragically surprised. It's time to take a step back and increase our margins. If the storm overproduces, we may reach HIGH danger by later tonight.",
  "danger": [
+  [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
   [
    3,
    3,
@@ -23,26 +33,56 @@
    2,
    2,
    2
-  ],
-  [
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1,
-   1
   ]
  ],
- "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-005604-6.png",
+ "dangerUnsure": 0,
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-071928-0.png",
  "problems": [
+  {
+   "type": "Persistent weak layer",
+   "like": 1,
+   "size": 1,
+   "note": "Today we add the PWL problem back to our forecast. There are multiple weak layers buried both in the middle and at the base of our snowpack, and they are both spatially variable—making them hard to predict. If you get one thing out the forecast today, let it be this: things are tricky, dangerous, and complex in the mountains. You may not see any warning signs in terrain you are travelling through before triggering a slide 2-4’ deep, potentially from a distance. Today is the day that someone may get tragically surprised. These will be most likely in somewhat sheltered areas with thinner snowpac",
+   "rose": [
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-071928-3.png",
+   "unsure": 1
+  },
   {
    "type": "Wind drifted snow",
    "like": 2,
    "size": 1,
-   "note": "Moderate to strong winds blowing from the south will persist throughout the day, blowing at ideal speeds to create fresh soft slabs of wind-drifted snow. Any recent or fresh wind drifts may be sensitive and up to 1-2 feet deep, possibly deeper along exposed ridgelines. Wind drifted snow will be found at both the mid and upper elevations, and although most drifts will be found on northerly aspects, terrain features such as sub-ridges and gullies can shift wind directions that can create wind drifts on any aspect. Brooke's video below highlights the windy conditions in exposed terrain. Any avala",
+   "note": "Moderate to strong winds blowing from the south will persist throughout the day, blowing at ideal speeds to create fresh soft slabs of wind-drifted snow, as up to 12\" of new snow falls throughout the day. Any recent or fresh wind drifts may be sensitive and up to 1-3 feet deep, possibly deeper along exposed ridgelines. Wind-drifted snow will be found at both the mid and upper elevations, and although most drifts will be found on north and east aspects, terrain features such as sub-ridges and gullies can shift wind directions that can create wind drifts on any aspect. Feeling the snow become st",
    "rose": [
     [
      1,
@@ -65,24 +105,24 @@
      1
     ],
     [
+     1,
+     1,
+     1,
      0,
      0,
      0,
      0,
-     0,
-     0,
-     0,
-     0
+     1
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-005604-9.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-071928-5.png",
    "unsure": 0
   },
   {
    "type": "New snow",
    "like": 1,
    "size": 1,
-   "note": "Outside of wind-drifted terrain, the 1-2' of storm snow should settle out and become less reactive, and field reports from Thursday indicate the storm snow has bonded well to the old snow surface. But I would expect to find soft slabs of storm snow to remain reactive, especially on steep northerly-facing slopes at the upper elevations where the storm snow fell on a colder/drier snow surface. Any avalanche that starts in new or wind-drifted snow could step down into older, weak snow, especially in areas with a shallower and weaker snowpack outside of the upper Cottonwoods. With warm temperature",
+   "note": "Another pulse today brings up to another 12\" of snow to favored areas. This is in addition to the the 1-2' of storm snow from two days ago. I would expect to find soft slabs of storm snow to remain reactive, especially on steep north and east-facing slopes at the mid upper elevations where the storm snow fell on a colder/drier snow surface. Be on the lookout for loose dry avalanches running in steep terrain.",
    "rose": [
     [
      1,
@@ -107,18 +147,18 @@
     [
      1,
      1,
+     1,
      0,
      0,
      0,
-     0,
-     0,
+     1,
      1
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-005604-11.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-071928-7.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2027-01-02T13:42:07.633Z"
+ "fetched": "2027-01-02T14:21:23.173Z"
 }
