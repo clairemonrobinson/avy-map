@@ -36,7 +36,7 @@
   ]
  ],
  "dangerUnsure": 1,
- "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270101-064840-0.png",
+ "roseImage": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-005604-6.png",
  "problems": [
   {
    "type": "Wind drifted snow",
@@ -75,7 +75,7 @@
      0
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270101-064840-3.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-005604-9.png",
    "unsure": 0
   },
   {
@@ -115,10 +115,10 @@
      1
     ]
    ],
-   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270101-064840-5.png",
+   "image": "https://utahavalanchecenter.org/sites/default/files/forecast/202701/20270102-005604-11.png",
    "unsure": 0
   }
  ],
  "source": "https://utahavalanchecenter.org/forecast/salt-lake",
- "fetched": "2027-01-01T13:52:50.219Z"
+ "fetched": "2027-01-02T13:42:07.633Z"
 }
